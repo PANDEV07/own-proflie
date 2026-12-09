@@ -1,0 +1,3414 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kartu Identitas Profil</title>
+  <meta name="description" content="Website profil diri bergaya kartu identitas dengan palet biru-kuning, timeline pendidikan & pengalaman, SQLite, dan fitur import CV." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Crect x='8' y='12' width='48' height='8' rx='4' fill='%23facc15'/%3E%3Ccircle cx='22' cy='38' r='8' fill='%23ffffff'/%3E%3Crect x='35' y='32' width='20' height='4' rx='2' fill='%23ffffff'/%3E%3Crect x='35' y='40' width='14' height='4' rx='2' fill='%23fde047'/%3E%3C/svg%3E" />
+
+  <!-- Anti-FOUC: muat tema tersimpan sebelum halaman dirender -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('profil_theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    /* =====================================================================
+       PALET WARNA BIRU-KUNING (MODE TERANG & GELAP)
+       ===================================================================== */
+    :root {
+      --blue-950: #172554;
+      --blue-900: #1e3a8a;
+      --blue-800: #1e40af;
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --blue-200: #bfdbfe;
+      --blue-100: #dbeafe;
+      --blue-50: #eff6ff;
+
+      --yellow-600: #ca8a04;
+      --yellow-500: #eab308;
+      --yellow-400: #facc15;
+      --yellow-300: #fde047;
+      --yellow-100: #fef9c3;
+      --yellow-950: #422006;
+
+      --bg-page: #edf3fc;
+      --bg-pattern: rgba(29, 78, 216, 0.06);
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-elevated: #ffffff;
+      --border: #dbe4f3;
+      --border-strong: #bfdbfe;
+
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+
+      --card-header-bg: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #2563eb 100%);
+      --card-shadow: 0 20px 50px -15px rgba(30, 58, 138, 0.22), 0 4px 16px -4px rgba(15, 23, 42, 0.08);
+      --pill-blue-bg: #dbeafe;
+      --pill-blue-text: #1e40af;
+      --pill-yellow-bg: #fef9c3;
+      --pill-yellow-text: #854d0e;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --transition: 0.22s ease;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #091022;
+      --bg-pattern: rgba(96, 165, 250, 0.07);
+      --surface: #111b33;
+      --surface-soft: #162341;
+      --surface-elevated: #19284a;
+      --border: #24365e;
+      --border-strong: #324a7d;
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --card-header-bg: linear-gradient(135deg, #0f1d45 0%, #1e3a8a 58%, #1d4ed8 100%);
+      --card-shadow: 0 24px 60px -16px rgba(2, 6, 23, 0.78), 0 6px 20px -4px rgba(2, 6, 23, 0.5);
+      --pill-blue-bg: rgba(59, 130, 246, 0.2);
+      --pill-blue-text: #93c5fd;
+      --pill-yellow-bg: rgba(250, 204, 21, 0.16);
+      --pill-yellow-text: #fde047;
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --success: #4ade80;
+      --success-soft: rgba(34, 197, 94, 0.16);
+    }
+
+    /* =====================================================================
+       RESET & BASE
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(250, 204, 21, 0.16), transparent 34%),
+        radial-gradient(circle at 88% 18%, rgba(37, 99, 235, 0.16), transparent 38%),
+        radial-gradient(var(--bg-pattern) 1.2px, transparent 1.2px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color var(--transition), color var(--transition);
+      padding: 18px 16px 48px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* =====================================================================
+       TOP ACTION BAR
+       ===================================================================== */
+    .page-shell {
+      width: 100%;
+      max-width: 940px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .topbar-left,
+    .topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .db-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: border-color var(--transition), transform var(--transition), background-color var(--transition);
+    }
+
+    .db-pill:hover {
+      border-color: var(--blue-500);
+      transform: translateY(-1px);
+    }
+
+    .db-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--yellow-400);
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.28);
+      flex-shrink: 0;
+    }
+
+    .db-dot.ready {
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.24);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: transform var(--transition), background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--blue-500);
+      transform: translateY(-1px);
+    }
+
+    .btn:focus-visible,
+    .db-pill:focus-visible,
+    .tab-btn:focus-visible,
+    .timeline-filter-btn:focus-visible {
+      outline: 2px solid var(--yellow-400);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--blue-700);
+      border-color: var(--blue-700);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-800);
+      border-color: var(--blue-800);
+    }
+
+    .btn-accent {
+      background: var(--yellow-400);
+      border-color: var(--yellow-500);
+      color: var(--yellow-950);
+    }
+
+    .btn-accent:hover {
+      background: var(--yellow-300);
+      border-color: var(--yellow-400);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: transparent;
+      color: var(--danger);
+    }
+
+    .btn-danger:hover {
+      border-color: var(--danger);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    /* =====================================================================
+       KARTU IDENTITAS (ID CARD)
+       ===================================================================== */
+    .id-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .id-card-header {
+      position: relative;
+      background: var(--card-header-bg);
+      color: #ffffff;
+      padding: 20px 28px 28px;
+      overflow: hidden;
+    }
+
+    .id-card-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 92% 16%, rgba(250, 204, 21, 0.28), transparent 34%),
+        radial-gradient(circle at 12% 95%, rgba(96, 165, 250, 0.25), transparent 36%);
+      pointer-events: none;
+    }
+
+    .id-card-header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--yellow-400) 0%, var(--yellow-300) 50%, var(--yellow-500) 100%);
+    }
+
+    .lanyard-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .id-badge-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--yellow-300);
+    }
+
+    .lanyard-slot {
+      width: 66px;
+      height: 11px;
+      border-radius: 999px;
+      background: rgba(9, 16, 34, 0.42);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+
+    .id-chip {
+      width: 34px;
+      height: 24px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #fde047 0%, #eab308 55%, #ca8a04 100%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      position: relative;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    }
+
+    .id-chip::before,
+    .id-chip::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(66, 32, 6, 0.35);
+    }
+
+    .id-chip::before {
+      inset: 5px 9px;
+      border-radius: 2px;
+    }
+
+    .id-chip::after {
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 0;
+      border-width: 1px 0 0 0;
+    }
+
+    .identity-hero {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .photo-frame {
+      width: 112px;
+      height: 112px;
+      border-radius: 18px;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--yellow-400), #ffffff);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.32);
+      flex-shrink: 0;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+      background: var(--blue-900);
+    }
+
+    .identity-meta {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .name-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .identity-name {
+      margin: 0;
+      font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: #ffffff;
+    }
+
+    .nickname-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--yellow-400);
+      color: var(--yellow-950);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(6px);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .identity-tagline {
+      margin: 12px 0 0;
+      font-size: 0.98rem;
+      color: rgba(241, 245, 249, 0.92);
+      max-width: 64ch;
+    }
+
+    .cv-banner {
+      position: relative;
+      z-index: 1;
+      margin-top: 18px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cv-banner-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: #f8fafc;
+      min-width: 0;
+    }
+
+    .cv-banner-info strong {
+      color: var(--yellow-300);
+      word-break: break-word;
+    }
+
+    .cv-banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* =====================================================================
+       BODY KARTU & SECTION
+       ===================================================================== */
+    .id-card-body {
+      padding: 26px 28px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 2px dashed var(--border-strong);
+    }
+
+    .empty-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: var(--pill-blue-bg);
+      color: var(--pill-blue-text);
+      display: grid;
+      place-items: center;
+    }
+
+    .empty-state h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+    }
+
+    .empty-state p {
+      margin: 0 auto 20px;
+      max-width: 52ch;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .empty-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .section-accent-bar {
+      width: 6px;
+      height: 20px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--blue-600) 0%, var(--yellow-400) 100%);
+      flex-shrink: 0;
+    }
+
+    .about-text {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.97rem;
+      white-space: pre-line;
+    }
+
+    /* Keahlian */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--pill-blue-bg);
+      color: var(--pill-blue-text);
+      border: 1px solid transparent;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .skill-chip:nth-child(3n) {
+      background: var(--pill-yellow-bg);
+      color: var(--pill-yellow-text);
+    }
+
+    .skill-chip:hover {
+      transform: translateY(-1px);
+      border-color: var(--blue-500);
+    }
+
+    /* Timeline Pendidikan & Pengalaman */
+    .timeline-filters {
+      display: inline-flex;
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .timeline-filter-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .timeline-filter-btn.active {
+      background: var(--blue-700);
+      color: #ffffff;
+    }
+
+    .timeline-list {
+      position: relative;
+      margin: 4px 0 0;
+      padding: 0 0 0 28px;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .timeline-list::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 8px;
+      bottom: 8px;
+      width: 2.5px;
+      background: linear-gradient(180deg, var(--blue-600), var(--yellow-400));
+      border-radius: 999px;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .timeline-item:hover {
+      border-color: var(--blue-500);
+      transform: translateX(2px);
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -25px;
+      top: 18px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--blue-600);
+      border: 3px solid var(--surface);
+      box-shadow: 0 0 0 2px var(--blue-600);
+    }
+
+    .timeline-item.is-pengalaman .timeline-dot {
+      background: var(--yellow-400);
+      box-shadow: 0 0 0 2px var(--yellow-500);
+    }
+
+    .timeline-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .timeline-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--pill-blue-bg);
+      color: var(--pill-blue-text);
+    }
+
+    .timeline-item.is-pengalaman .timeline-badge {
+      background: var(--pill-yellow-bg);
+      color: var(--pill-yellow-text);
+    }
+
+    .timeline-period {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .timeline-role {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .timeline-org {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--blue-600);
+    }
+
+    [data-theme="dark"] .timeline-org {
+      color: #93c5fd;
+    }
+
+    .timeline-desc {
+      margin: 8px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      white-space: pre-line;
+    }
+
+    /* Proyek */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 14px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue-500);
+      box-shadow: 0 10px 24px -14px rgba(29, 78, 216, 0.38);
+    }
+
+    .project-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .project-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--blue-700);
+      width: fit-content;
+    }
+
+    [data-theme="dark"] .project-link {
+      color: var(--yellow-300);
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Kontak */
+    .contacts-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: border-color var(--transition), transform var(--transition), background-color var(--transition);
+    }
+
+    .contact-chip:hover {
+      border-color: var(--yellow-500);
+      background: var(--pill-blue-bg);
+      transform: translateY(-1px);
+    }
+
+    .contact-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--yellow-400);
+      color: var(--yellow-950);
+    }
+
+    /* Footer */
+    .page-footer {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding: 0 4px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .text-link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--blue-700);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    [data-theme="dark"] .text-link-btn {
+      color: var(--yellow-300);
+    }
+
+    .text-link-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* =====================================================================
+       MODALS
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(9, 16, 34, 0.68);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-dialog.wide {
+      max-width: 820px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      background: var(--card-header-bg);
+      color: #ffffff;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .tab-btn.active {
+      background: var(--blue-700);
+      border-color: var(--blue-700);
+      color: #ffffff;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .input,
+    .textarea,
+    .select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+    }
+
+    .input:focus,
+    .textarea:focus,
+    .select:focus {
+      outline: none;
+      border-color: var(--blue-500);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+    }
+
+    .textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .repeater-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .repeater-card {
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .repeater-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    /* Dropzone Import CV */
+    .dropzone {
+      border: 2px dashed var(--blue-500);
+      border-radius: 16px;
+      padding: 28px 18px;
+      text-align: center;
+      background: var(--surface-soft);
+      transition: background-color var(--transition), border-color var(--transition);
+      cursor: pointer;
+    }
+
+    .dropzone.dragover {
+      background: var(--pill-blue-bg);
+      border-color: var(--yellow-500);
+    }
+
+    .dropzone h3 {
+      margin: 8px 0 4px;
+      font-size: 1rem;
+    }
+
+    .dropzone p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .check-row input {
+      margin-top: 4px;
+      accent-color: var(--blue-700);
+    }
+
+    .info-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .sql-output {
+      width: 100%;
+      max-height: 220px;
+      overflow: auto;
+      padding: 12px;
+      border-radius: 10px;
+      background: #0b1120;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .cv-preview-frame {
+      width: 100%;
+      height: 62vh;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-soft);
+    }
+
+    .cv-preview-text {
+      width: 100%;
+      max-height: 62vh;
+      overflow: auto;
+      margin: 0;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      white-space: pre-wrap;
+      color: var(--text-primary);
+    }
+
+    /* Toast */
+    .toast-stack {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+    }
+
+    .toast {
+      padding: 11px 15px;
+      border-radius: 12px;
+      background: var(--blue-950);
+      color: #ffffff;
+      border-left: 4px solid var(--yellow-400);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      font-size: 0.86rem;
+      font-weight: 600;
+      animation: slideUp 0.22s ease;
+    }
+
+    .toast.error {
+      border-left-color: #f87171;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       RESPONSIVE MOBILE
+       ===================================================================== */
+    @media (max-width: 640px) {
+      body {
+        padding: 12px 10px 36px;
+      }
+
+      .id-card-header {
+        padding: 16px 18px 22px;
+      }
+
+      .id-card-body {
+        padding: 20px 18px 24px;
+        gap: 22px;
+      }
+
+      .lanyard-slot {
+        display: none;
+      }
+
+      .photo-frame {
+        width: 88px;
+        height: 88px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        justify-content: center;
+      }
+
+      .topbar-left,
+      .topbar-right {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- TOP BAR -->
+    <header class="topbar" aria-label="Navigasi utilitas">
+      <div class="topbar-left">
+        <button type="button" id="btnOpenDb" class="db-pill" title="Buka inspector & ekspor database SQLite">
+          <span id="dbStatusDot" class="db-dot" aria-hidden="true"></span>
+          <span id="dbStatusText">Memuat SQLite...</span>
+        </button>
+      </div>
+      <div class="topbar-right">
+        <button type="button" id="btnOpenImportCv" class="btn btn-accent">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Import CV</span>
+        </button>
+        <button type="button" id="btnOpenEdit" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>Edit Profil</span>
+        </button>
+        <button type="button" id="btnToggleTheme" class="btn" aria-pressed="false" title="Ganti mode terang / gelap">
+          <span id="themeIcon" aria-hidden="true"></span>
+          <span id="themeLabel">Mode Gelap</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- KARTU IDENTITAS UTAMA -->
+    <main class="id-card" aria-label="Kartu Identitas Profil">
+      <section class="id-card-header">
+        <div class="lanyard-row">
+          <span class="id-badge-label">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M15 9h3"/><path d="M15 13h3"/><path d="M6.5 16c.8-1.4 2-2 2.5-2s1.7.6 2.5 2"/></svg>
+            <span>KARTU IDENTITAS</span>
+          </span>
+          <span class="lanyard-slot" aria-hidden="true"></span>
+          <span class="id-chip" title="Smart ID Badge" aria-hidden="true"></span>
+        </div>
+
+        <div id="identityHero" class="identity-hero">
+          <div id="photoWrap" class="photo-frame hidden">
+            <img id="profilePhoto" alt="Foto profil" />
+          </div>
+          <div class="identity-meta">
+            <div id="nameRow" class="name-row hidden">
+              <h1 id="profileFullName" class="identity-name"></h1>
+              <span id="profileNickName" class="nickname-badge hidden"></span>
+            </div>
+            <div id="metaChips" class="meta-chips hidden">
+              <span id="profileRole" class="meta-chip hidden"></span>
+              <span id="profileLocation" class="meta-chip hidden"></span>
+            </div>
+            <p id="profileTagline" class="identity-tagline hidden"></p>
+          </div>
+        </div>
+
+        <!-- Banner CV tersimpan di SQLite -->
+        <div id="cvBanner" class="cv-banner hidden">
+          <div class="cv-banner-info">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <div>
+              <span>CV Tersimpan: </span>
+              <strong id="cvFileName"></strong>
+              <span id="cvFileMeta"></span>
+            </div>
+          </div>
+          <div class="cv-banner-actions">
+            <button type="button" id="btnViewCv" class="btn btn-sm btn-accent">Lihat CV</button>
+            <button type="button" id="btnDownloadCv" class="btn btn-sm">Unduh CV</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="id-card-body">
+        <!-- Empty state saat seluruh objek profil masih kosong -->
+        <section id="emptyState" class="empty-state hidden" aria-live="polite">
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <h2>Belum Ada Data Profil</h2>
+          <p>
+            Sesuai aturan, bagian yang kosong disembunyikan tanpa data karangan.
+            Mulai dengan mengimpor file CV (PDF, TXT, atau JSON), mengisi form profil,
+            atau memuat file database <code>.sqlite</code> Anda.
+          </p>
+          <div class="empty-actions">
+            <button type="button" id="btnEmptyImportCv" class="btn btn-accent">Import CV (PDF / TXT / JSON)</button>
+            <button type="button" id="btnEmptyEdit" class="btn btn-primary">Isi Data Profil</button>
+            <button type="button" id="btnEmptyLoadDb" class="btn">Muat File .sqlite</button>
+          </div>
+        </section>
+
+        <!-- Tentang Saya -->
+        <section id="sectionAbout" class="section-block hidden">
+          <div class="section-head">
+            <h2 class="section-title"><span class="section-accent-bar" aria-hidden="true"></span>Tentang Saya</h2>
+          </div>
+          <p id="profileAbout" class="about-text"></p>
+        </section>
+
+        <!-- Keahlian -->
+        <section id="sectionSkills" class="section-block hidden">
+          <div class="section-head">
+            <h2 class="section-title"><span class="section-accent-bar" aria-hidden="true"></span>Keahlian</h2>
+          </div>
+          <div id="skillsList" class="skills-grid"></div>
+        </section>
+
+        <!-- Timeline Riwayat Pendidikan & Pengalaman -->
+        <section id="sectionTimeline" class="section-block hidden">
+          <div class="section-head">
+            <h2 class="section-title"><span class="section-accent-bar" aria-hidden="true"></span>Riwayat Pendidikan &amp; Pengalaman</h2>
+            <div id="timelineFilters" class="timeline-filters hidden" role="tablist" aria-label="Filter timeline">
+              <button type="button" class="timeline-filter-btn active" data-filter="all" role="tab" aria-selected="true">Semua</button>
+              <button type="button" class="timeline-filter-btn" data-filter="pendidikan" role="tab" aria-selected="false">Pendidikan</button>
+              <button type="button" class="timeline-filter-btn" data-filter="pengalaman" role="tab" aria-selected="false">Pengalaman</button>
+            </div>
+          </div>
+          <ol id="timelineList" class="timeline-list"></ol>
+        </section>
+
+        <!-- Proyek -->
+        <section id="sectionProjects" class="section-block hidden">
+          <div class="section-head">
+            <h2 class="section-title"><span class="section-accent-bar" aria-hidden="true"></span>Proyek</h2>
+          </div>
+          <div id="projectsGrid" class="projects-grid"></div>
+        </section>
+
+        <!-- Kontak -->
+        <section id="sectionContacts" class="section-block hidden">
+          <div class="section-head">
+            <h2 class="section-title"><span class="section-accent-bar" aria-hidden="true"></span>Kontak</h2>
+          </div>
+          <div id="contactsList" class="contacts-grid"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="page-footer">
+      <span id="footerSummary">Kartu Identitas Profil • SQLite WASM</span>
+      <div class="footer-links">
+        <button type="button" id="btnFooterDb" class="text-link-btn">Database SQLite</button>
+        <button type="button" id="btnFooterCopyProfil" class="text-link-btn">Salin Objek profil</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 1: IMPORT CV
+       ===================================================================== -->
+  <div id="modalImportCv" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalImportCvTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modalImportCvTitle">Import CV (PDF / TXT / JSON)</h2>
+        <button type="button" class="modal-close" data-close-modal="modalImportCv" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="cvDropzone" class="dropzone" tabindex="0" role="button" aria-label="Pilih atau jatuhkan file CV">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <h3>Klik untuk memilih atau tarik file CV ke sini</h3>
+          <p>Mendukung <strong>.pdf</strong>, <strong>.txt</strong>, <strong>.md</strong>, dan <strong>.json</strong> (maks. 8 MB)</p>
+          <input type="file" id="cvFileInput" class="sr-only" accept=".pdf,.txt,.md,.json,application/pdf,text/plain,application/json" />
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="chkAutoParseCv" checked />
+          <span>Otomatis ekstrak isi CV untuk mengisi data <code>profil</code>, keahlian, proyek, kontak, dan timeline pendidikan/pengalaman.</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="chkStoreCvFile" checked />
+          <span>Simpan file CV ke database SQLite agar bisa dilihat &amp; diunduh langsung dari kartu profil.</span>
+        </label>
+
+        <div id="cvImportStatus" class="info-box hidden" aria-live="polite"></div>
+
+        <div class="info-box">
+          <strong>Tips format CV:</strong> Anda bisa mengunggah CV PDF asli Anda, atau mencoba format teks/JSON terstruktur.
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+            <button type="button" id="btnDownloadTemplateTxt" class="btn btn-sm">Unduh Template CV (.txt)</button>
+            <button type="button" id="btnDownloadTemplateJson" class="btn btn-sm">Unduh Template CV (.json)</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal="modalImportCv">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: EDIT PROFIL
+       ===================================================================== -->
+  <div id="modalEdit" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalEditTitle">
+    <div class="modal-dialog wide">
+      <div class="modal-header">
+        <h2 id="modalEditTitle">Edit Data Profil (Simpan ke SQLite)</h2>
+        <button type="button" class="modal-close" data-close-modal="modalEdit" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="editProfileForm" class="modal-body">
+        <div class="tabs-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-edit-tab="tabIdentitas">Identitas &amp; Keahlian</button>
+          <button type="button" class="tab-btn" data-edit-tab="tabTimeline">Timeline (Pendidikan &amp; Pengalaman)</button>
+          <button type="button" class="tab-btn" data-edit-tab="tabProyekKontak">Proyek &amp; Kontak</button>
+        </div>
+
+        <!-- TAB 1: IDENTITAS -->
+        <div id="tabIdentitas" class="edit-tab-panel">
+          <div class="form-grid">
+            <div class="field">
+              <label for="inNamaLengkap">Nama Lengkap</label>
+              <input id="inNamaLengkap" class="input" type="text" placeholder="Contoh: Budi Santoso" />
+            </div>
+            <div class="field">
+              <label for="inNamaPanggilan">Nama Panggilan</label>
+              <input id="inNamaPanggilan" class="input" type="text" placeholder="Contoh: Budi" />
+            </div>
+            <div class="field">
+              <label for="inPeran">Peran / Status</label>
+              <input id="inPeran" class="input" type="text" placeholder="Contoh: Mahasiswa, Web Developer" />
+            </div>
+            <div class="field">
+              <label for="inLokasi">Lokasi</label>
+              <input id="inLokasi" class="input" type="text" placeholder="Contoh: Jakarta, Indonesia" />
+            </div>
+            <div class="field full">
+              <label for="inTagline">Tagline (1 kalimat)</label>
+              <input id="inTagline" class="input" type="text" placeholder="Kalimat singkat tentang fokus atau misi Anda" />
+            </div>
+            <div class="field full">
+              <label for="inTentang">Tentang Saya (2–3 kalimat)</label>
+              <textarea id="inTentang" class="textarea" placeholder="Ceritakan secara singkat latar belakang dan minat Anda"></textarea>
+            </div>
+            <div class="field full">
+              <label for="inKeahlian">Keahlian (pisahkan dengan koma)</label>
+              <input id="inKeahlian" class="input" type="text" placeholder="Contoh: HTML, CSS, JavaScript, SQLite, UI Design" />
+            </div>
+            <div class="field">
+              <label for="inFoto">Foto (nama file lokal atau URL, opsional)</label>
+              <input id="inFoto" class="input" type="text" placeholder="Contoh: foto.jpg atau https://..." />
+            </div>
+            <div class="field">
+              <label for="inFotoUpload">Atau unggah file foto (opsional)</label>
+              <input id="inFotoUpload" class="input" type="file" accept="image/*" />
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: TIMELINE -->
+        <div id="tabTimeline" class="edit-tab-panel hidden">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+            <button type="button" id="btnAddPendidikan" class="btn btn-sm btn-primary">+ Tambah Pendidikan</button>
+            <button type="button" id="btnAddPengalaman" class="btn btn-sm btn-accent">+ Tambah Pengalaman</button>
+          </div>
+          <div id="timelineRepeater" class="repeater-list"></div>
+        </div>
+
+        <!-- TAB 3: PROYEK & KONTAK -->
+        <div id="tabProyekKontak" class="edit-tab-panel hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <strong>Daftar Proyek</strong>
+            <button type="button" id="btnAddProyek" class="btn btn-sm btn-primary">+ Tambah Proyek</button>
+          </div>
+          <div id="projectsRepeater" class="repeater-list" style="margin-bottom:18px;"></div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <strong>Daftar Kontak</strong>
+            <button type="button" id="btnAddKontak" class="btn btn-sm btn-accent">+ Tambah Kontak</button>
+          </div>
+          <div id="contactsRepeater" class="repeater-list"></div>
+        </div>
+      </form>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal="modalEdit">Batal</button>
+        <button type="submit" form="editProfileForm" class="btn btn-primary">Simpan ke SQLite</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: DATABASE SQLITE INSPECTOR
+       ===================================================================== -->
+  <div id="modalDb" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalDbTitle">
+    <div class="modal-dialog wide">
+      <div class="modal-header">
+        <h2 id="modalDbTitle">Database SQLite (sqlite/sqlite via WASM)</h2>
+        <button type="button" class="modal-close" data-close-modal="modalDb" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="dbInfoBox" class="info-box">Memeriksa status SQLite...</div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" id="btnExportSqlite" class="btn btn-sm btn-primary">Export File .sqlite</button>
+          <button type="button" id="btnImportSqlite" class="btn btn-sm btn-accent">Import File .sqlite</button>
+          <input type="file" id="sqliteFileInput" class="sr-only" accept=".sqlite,.db,.sqlite3" />
+          <button type="button" id="btnCopyProfilCode" class="btn btn-sm">Salin Kode const profil</button>
+          <button type="button" id="btnResetDb" class="btn btn-sm btn-danger">Reset Data</button>
+        </div>
+
+        <div class="field">
+          <label for="sqlQueryInput">SQL Inspector (SELECT untuk memeriksa isi tabel SQLite)</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <button type="button" class="btn btn-sm sql-preset" data-sql="SELECT * FROM profile;">profile</button>
+            <button type="button" class="btn btn-sm sql-preset" data-sql="SELECT * FROM skills ORDER BY sort_order;">skills</button>
+            <button type="button" class="btn btn-sm sql-preset" data-sql="SELECT * FROM timeline ORDER BY sort_order;">timeline</button>
+            <button type="button" class="btn btn-sm sql-preset" data-sql="SELECT * FROM projects ORDER BY sort_order;">projects</button>
+            <button type="button" class="btn btn-sm sql-preset" data-sql="SELECT * FROM contacts ORDER BY sort_order;">contacts</button>
+            <button type="button" class="btn btn-sm sql-preset" data-sql="SELECT id, filename, mime_type, size_bytes, uploaded_at FROM cv_files;">cv_files</button>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <input id="sqlQueryInput" class="input" type="text" value="SELECT sqlite_version() AS versi_sqlite;" />
+            <button type="button" id="btnRunSql" class="btn btn-primary">Jalankan</button>
+          </div>
+        </div>
+        <pre id="sqlOutput" class="sql-output">Hasil query SQLite akan tampil di sini.</pre>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal="modalDb">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 4: PRATINJAU CV
+       ===================================================================== -->
+  <div id="modalPreviewCv" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalPreviewCvTitle">
+    <div class="modal-dialog wide">
+      <div class="modal-header">
+        <h2 id="modalPreviewCvTitle">Pratinjau CV Tersimpan</h2>
+        <button type="button" class="modal-close" data-close-modal="modalPreviewCv" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body" id="cvPreviewBody"></div>
+      <div class="modal-footer">
+        <button type="button" id="btnDeleteCv" class="btn btn-danger">Hapus CV</button>
+        <button type="button" id="btnModalDownloadCv" class="btn btn-accent">Unduh CV</button>
+        <button type="button" class="btn" data-close-modal="modalPreviewCv">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- =====================================================================
+       SCRIPT UTAMA (VANILLA JS + SQLITE WASM + CV PARSER)
+       ===================================================================== -->
+  <script>
+    /* =====================================================================
+       1. OBJEK PROFIL (Kosong secara default — tidak ada data karangan.
+          Anda dapat langsung mengisi objek ini di kode sebelum push ke GitHub,
+          atau mengisinya melalui tombol "Import CV" / "Edit Profil" yang
+          disimpan otomatis ke database SQLite.)
+       ===================================================================== */
+    const profil = {
+      namaLengkap: "",
+      namaPanggilan: "",
+      peran: "",
+      lokasi: "",
+      tagline: "",
+      tentang: "",
+      keahlian: [],
+      pendidikan: [],
+      pengalaman: [],
+      proyek: [],
+      kontak: [],
+      foto: ""
+    };
+
+    /* =====================================================================
+       2. STATE APLIKASI & KONFIGURASI SQLITE WASM
+       ===================================================================== */
+    const SQL_JS_CDN = "https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3";
+    const PDF_JS_CDN = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174";
+    const IDB_NAME = "own_profile_sqlite_store";
+    const IDB_STORE = "db_files";
+    const IDB_KEY = "profile.sqlite";
+    const FALLBACK_KEY = "own_profile_fallback_state_v1";
+
+    const state = {
+      SQL: null,
+      db: null,
+      engineMode: "loading", // 'sqlite-wasm' | 'local-fallback'
+      sqliteVersion: "",
+      cvFile: null, // { filename, mime_type, size_bytes, content_base64, extracted_text, uploaded_at }
+      activeTimelineFilter: "all",
+      previewBlobUrl: null
+    };
+
+    /* =====================================================================
+       3. UTILITAS AMAN (XSS, URL, FORMAT, TOAST)
+       ===================================================================== */
+    function cleanStr(val) {
+      return typeof val === "string" ? val.trim() : "";
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function sanitizeUrl(raw) {
+      const url = cleanStr(raw);
+      if (!url) return "";
+      if (/^(https?:|mailto:|tel:)/i.test(url)) return url;
+      if (/^data:image\/(png|jpeg|jpg|webp|gif|svg\+xml);base64,/i.test(url)) return url;
+      if (/^[a-zA-Z0-9._/-]+\.(png|jpe?g|webp|gif|svg)$/i.test(url)) return url;
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(url)) return "mailto:" + url;
+      if (/^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}(\/.*)?$/.test(url)) return "https://" + url;
+      return "";
+    }
+
+    function formatBytes(bytes) {
+      const n = Number(bytes) || 0;
+      if (n < 1024) return n + " B";
+      if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
+      return (n / (1024 * 1024)).toFixed(2) + " MB";
+    }
+
+    function showToast(message, isError) {
+      const stack = document.getElementById("toastStack");
+      const el = document.createElement("div");
+      el.className = "toast" + (isError ? " error" : "");
+      el.textContent = message;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.25s ease";
+        setTimeout(() => el.remove(), 260);
+      }, 3400);
+    }
+
+    function loadScript(src) {
+      return new Promise((resolve, reject) => {
+        if (document.querySelector('script[src="' + src + '"]')) {
+          resolve();
+          return;
+        }
+        const s = document.createElement("script");
+        s.src = src;
+        s.async = true;
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error("Gagal memuat script: " + src));
+        document.head.appendChild(s);
+      });
+    }
+
+    /* =====================================================================
+       4. INDEXEDDB PERSISTENCE UNTUK BINARY FILE SQLITE
+       ===================================================================== */
+    function openIdb() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error("IndexedDB tidak tersedia"));
+          return;
+        }
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function idbGet(key) {
+      try {
+        const db = await openIdb();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const req = tx.objectStore(IDB_STORE).get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function idbSet(key, value) {
+      try {
+        const db = await openIdb();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).put(value, key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function idbDelete(key) {
+      try {
+        const db = await openIdb();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).delete(key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {
+        return false;
+      }
+    }
+
+    /* =====================================================================
+       5. LAYER DATABASE SQLITE (sqlite/sqlite via sql.js WASM)
+       ===================================================================== */
+    const SCHEMA_SQL = `
+      CREATE TABLE IF NOT EXISTS profile (
+        id INTEGER PRIMARY KEY CHECK (id = 1),
+        nama_lengkap TEXT DEFAULT '',
+        nama_panggilan TEXT DEFAULT '',
+        peran TEXT DEFAULT '',
+        lokasi TEXT DEFAULT '',
+        tagline TEXT DEFAULT '',
+        tentang TEXT DEFAULT '',
+        foto TEXT DEFAULT '',
+        updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE TABLE IF NOT EXISTS skills (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        sort_order INTEGER DEFAULT 0
+      );
+      CREATE TABLE IF NOT EXISTS timeline (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        kategori TEXT NOT NULL CHECK (kategori IN ('pendidikan', 'pengalaman')),
+        judul TEXT NOT NULL,
+        institusi TEXT DEFAULT '',
+        periode TEXT DEFAULT '',
+        deskripsi TEXT DEFAULT '',
+        sort_order INTEGER DEFAULT 0
+      );
+      CREATE TABLE IF NOT EXISTS projects (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        judul TEXT NOT NULL,
+        deskripsi TEXT DEFAULT '',
+        link TEXT DEFAULT '',
+        sort_order INTEGER DEFAULT 0
+      );
+      CREATE TABLE IF NOT EXISTS contacts (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        label TEXT NOT NULL,
+        value TEXT NOT NULL,
+        url TEXT DEFAULT '',
+        sort_order INTEGER DEFAULT 0
+      );
+      CREATE TABLE IF NOT EXISTS cv_files (
+        id INTEGER PRIMARY KEY CHECK (id = 1),
+        filename TEXT NOT NULL,
+        mime_type TEXT NOT NULL,
+        size_bytes INTEGER DEFAULT 0,
+        content_base64 TEXT NOT NULL,
+        extracted_text TEXT DEFAULT '',
+        uploaded_at TEXT DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE TABLE IF NOT EXISTS settings (
+        key TEXT PRIMARY KEY,
+        value TEXT
+      );
+    `;
+
+    function hasAnyProfileData(p) {
+      if (!p) return false;
+      return Boolean(
+        cleanStr(p.namaLengkap) ||
+        cleanStr(p.namaPanggilan) ||
+        cleanStr(p.peran) ||
+        cleanStr(p.lokasi) ||
+        cleanStr(p.tagline) ||
+        cleanStr(p.tentang) ||
+        cleanStr(p.foto) ||
+        (Array.isArray(p.keahlian) && p.keahlian.length > 0) ||
+        (Array.isArray(p.pendidikan) && p.pendidikan.length > 0) ||
+        (Array.isArray(p.pengalaman) && p.pengalaman.length > 0) ||
+        (Array.isArray(p.proyek) && p.proyek.length > 0) ||
+        (Array.isArray(p.kontak) && p.kontak.length > 0)
+      );
+    }
+
+    function applyDataToProfilObject(data) {
+      profil.namaLengkap = cleanStr(data.namaLengkap);
+      profil.namaPanggilan = cleanStr(data.namaPanggilan);
+      profil.peran = cleanStr(data.peran);
+      profil.lokasi = cleanStr(data.lokasi);
+      profil.tagline = cleanStr(data.tagline);
+      profil.tentang = cleanStr(data.tentang);
+      profil.foto = cleanStr(data.foto);
+      profil.keahlian = Array.isArray(data.keahlian)
+        ? data.keahlian.map(cleanStr).filter(Boolean)
+        : [];
+      profil.pendidikan = Array.isArray(data.pendidikan)
+        ? data.pendidikan
+            .map((item) => ({
+              judul: cleanStr(item.judul),
+              institusi: cleanStr(item.institusi),
+              periode: cleanStr(item.periode),
+              deskripsi: cleanStr(item.deskripsi)
+            }))
+            .filter((item) => item.judul || item.institusi)
+        : [];
+      profil.pengalaman = Array.isArray(data.pengalaman)
+        ? data.pengalaman
+            .map((item) => ({
+              judul: cleanStr(item.judul),
+              institusi: cleanStr(item.institusi),
+              periode: cleanStr(item.periode),
+              deskripsi: cleanStr(item.deskripsi)
+            }))
+            .filter((item) => item.judul || item.institusi)
+        : [];
+      profil.proyek = Array.isArray(data.proyek)
+        ? data.proyek
+            .map((item) => ({
+              judul: cleanStr(item.judul),
+              deskripsi: cleanStr(item.deskripsi),
+              link: cleanStr(item.link)
+            }))
+            .filter((item) => item.judul || item.deskripsi || item.link)
+        : [];
+      profil.kontak = Array.isArray(data.kontak)
+        ? data.kontak
+            .map((item) => ({
+              label: cleanStr(item.label) || "Kontak",
+              value: cleanStr(item.value),
+              url: cleanStr(item.url)
+            }))
+            .filter((item) => item.value || item.url)
+        : [];
+    }
+
+    async function initDatabase() {
+      const savedBinary = await idbGet(IDB_KEY);
+      try {
+        await loadScript(SQL_JS_CDN + "/sql-wasm.js");
+        if (typeof window.initSqlJs !== "function") {
+          throw new Error("initSqlJs tidak tersedia");
+        }
+        state.SQL = await window.initSqlJs({
+          locateFile: (file) => SQL_JS_CDN + "/" + file
+        });
+        state.db = savedBinary
+          ? new state.SQL.Database(new Uint8Array(savedBinary))
+          : new state.SQL.Database();
+        state.db.run(SCHEMA_SQL);
+        const verRes = state.db.exec("SELECT sqlite_version();");
+        state.sqliteVersion = verRes[0] && verRes[0].values[0] ? verRes[0].values[0][0] : "3.x";
+        state.engineMode = "sqlite-wasm";
+
+        // Cek apakah database sudah berisi data; jika belum & objek profil di kode diisi, seed ke SQLite
+        const loaded = readStateFromSqlite();
+        if (hasAnyProfileData(loaded.profil) || loaded.cvFile) {
+          applyDataToProfilObject(loaded.profil);
+          state.cvFile = loaded.cvFile;
+        } else if (hasAnyProfileData(profil)) {
+          await saveStateToDatabase();
+        }
+
+        // Sinkron tema dari SQLite jika localStorage belum di-set
+        try {
+          const themeRes = state.db.exec("SELECT value FROM settings WHERE key = 'theme';");
+          if (themeRes[0] && themeRes[0].values[0] && !localStorage.getItem("profil_theme")) {
+            setTheme(themeRes[0].values[0][0], false);
+          }
+        } catch (e) {}
+      } catch (err) {
+        // Fallback offline bila CDN WASM tidak terjangkau
+        state.engineMode = "local-fallback";
+        state.sqliteVersion = "Offline Fallback";
+        try {
+          const raw = localStorage.getItem(FALLBACK_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed.profil && hasAnyProfileData(parsed.profil)) {
+              applyDataToProfilObject(parsed.profil);
+            }
+            if (parsed.cvFile) {
+              state.cvFile = parsed.cvFile;
+            }
+          }
+        } catch (e) {}
+      }
+      updateDbStatusUI();
+      renderAll();
+    }
+
+    function queryAllObjects(sql) {
+      if (!state.db) return [];
+      const res = state.db.exec(sql);
+      if (!res.length) return [];
+      const { columns, values } = res[0];
+      return values.map((row) => {
+        const obj = {};
+        columns.forEach((col, i) => {
+          obj[col] = row[i];
+        });
+        return obj;
+      });
+    }
+
+    function readStateFromSqlite() {
+      const empty = {
+        profil: {
+          namaLengkap: "",
+          namaPanggilan: "",
+          peran: "",
+          lokasi: "",
+          tagline: "",
+          tentang: "",
+          foto: "",
+          keahlian: [],
+          pendidikan: [],
+          pengalaman: [],
+          proyek: [],
+          kontak: []
+        },
+        cvFile: null
+      };
+      if (!state.db) return empty;
+
+      const pRows = queryAllObjects("SELECT * FROM profile WHERE id = 1;");
+      if (pRows.length) {
+        const p = pRows[0];
+        empty.profil.namaLengkap = p.nama_lengkap || "";
+        empty.profil.namaPanggilan = p.nama_panggilan || "";
+        empty.profil.peran = p.peran || "";
+        empty.profil.lokasi = p.lokasi || "";
+        empty.profil.tagline = p.tagline || "";
+        empty.profil.tentang = p.tentang || "";
+        empty.profil.foto = p.foto || "";
+      }
+
+      empty.profil.keahlian = queryAllObjects("SELECT name FROM skills ORDER BY sort_order ASC, id ASC;")
+        .map((r) => r.name);
+
+      const timelineRows = queryAllObjects("SELECT * FROM timeline ORDER BY sort_order ASC, id ASC;");
+      timelineRows.forEach((r) => {
+        const item = {
+          judul: r.judul || "",
+          institusi: r.institusi || "",
+          periode: r.periode || "",
+          deskripsi: r.deskripsi || ""
+        };
+        if (r.kategori === "pendidikan") empty.profil.pendidikan.push(item);
+        else empty.profil.pengalaman.push(item);
+      });
+
+      empty.profil.proyek = queryAllObjects("SELECT judul, deskripsi, link FROM projects ORDER BY sort_order ASC, id ASC;");
+      empty.profil.kontak = queryAllObjects("SELECT label, value, url FROM contacts ORDER BY sort_order ASC, id ASC;");
+
+      const cvRows = queryAllObjects("SELECT * FROM cv_files WHERE id = 1;");
+      if (cvRows.length) {
+        empty.cvFile = cvRows[0];
+      }
+      return empty;
+    }
+
+    async function saveStateToDatabase() {
+      if (state.engineMode === "sqlite-wasm" && state.db) {
+        const db = state.db;
+        db.run("BEGIN TRANSACTION;");
+        try {
+          db.run(
+            `INSERT INTO profile (id, nama_lengkap, nama_panggilan, peran, lokasi, tagline, tentang, foto, updated_at)
+             VALUES (1, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+             ON CONFLICT(id) DO UPDATE SET
+               nama_lengkap=excluded.nama_lengkap,
+               nama_panggilan=excluded.nama_panggilan,
+               peran=excluded.peran,
+               lokasi=excluded.lokasi,
+               tagline=excluded.tagline,
+               tentang=excluded.tentang,
+               foto=excluded.foto,
+               updated_at=CURRENT_TIMESTAMP;`,
+            [
+              profil.namaLengkap,
+              profil.namaPanggilan,
+              profil.peran,
+              profil.lokasi,
+              profil.tagline,
+              profil.tentang,
+              profil.foto
+            ]
+          );
+
+          db.run("DELETE FROM skills;");
+          profil.keahlian.forEach((skill, idx) => {
+            db.run("INSERT INTO skills (name, sort_order) VALUES (?, ?);", [skill, idx]);
+          });
+
+          db.run("DELETE FROM timeline;");
+          let tOrder = 0;
+          profil.pendidikan.forEach((item) => {
+            db.run(
+              "INSERT INTO timeline (kategori, judul, institusi, periode, deskripsi, sort_order) VALUES ('pendidikan', ?, ?, ?, ?, ?);",
+              [item.judul, item.institusi, item.periode, item.deskripsi, tOrder++]
+            );
+          });
+          profil.pengalaman.forEach((item) => {
+            db.run(
+              "INSERT INTO timeline (kategori, judul, institusi, periode, deskripsi, sort_order) VALUES ('pengalaman', ?, ?, ?, ?, ?);",
+              [item.judul, item.institusi, item.periode, item.deskripsi, tOrder++]
+            );
+          });
+
+          db.run("DELETE FROM projects;");
+          profil.proyek.forEach((item, idx) => {
+            db.run(
+              "INSERT INTO projects (judul, deskripsi, link, sort_order) VALUES (?, ?, ?, ?);",
+              [item.judul, item.deskripsi, item.link, idx]
+            );
+          });
+
+          db.run("DELETE FROM contacts;");
+          profil.kontak.forEach((item, idx) => {
+            db.run(
+              "INSERT INTO contacts (label, value, url, sort_order) VALUES (?, ?, ?, ?);",
+              [item.label, item.value, item.url, idx]
+            );
+          });
+
+          db.run("DELETE FROM cv_files;");
+          if (state.cvFile && state.cvFile.content_base64) {
+            db.run(
+              `INSERT INTO cv_files (id, filename, mime_type, size_bytes, content_base64, extracted_text, uploaded_at)
+               VALUES (1, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP);`,
+              [
+                state.cvFile.filename,
+                state.cvFile.mime_type,
+                state.cvFile.size_bytes || 0,
+                state.cvFile.content_base64,
+                state.cvFile.extracted_text || ""
+              ]
+            );
+          }
+
+          const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
+          db.run(
+            "INSERT INTO settings (key, value) VALUES ('theme', ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value;",
+            [currentTheme]
+          );
+
+          db.run("COMMIT;");
+          const binary = db.export();
+          await idbSet(IDB_KEY, binary);
+        } catch (err) {
+          db.run("ROLLBACK;");
+          throw err;
+        }
+      }
+
+      // Selalu simpan salinan ringan ke localStorage agar tetap aman saat offline
+      try {
+        localStorage.setItem(
+          FALLBACK_KEY,
+          JSON.stringify({
+            profil,
+            cvFile: state.cvFile && (state.cvFile.size_bytes || 0) < 1500000 ? state.cvFile : null
+          })
+        );
+      } catch (e) {}
+      updateDbStatusUI();
+    }
+
+    function updateDbStatusUI() {
+      const dot = document.getElementById("dbStatusDot");
+      const text = document.getElementById("dbStatusText");
+      const footer = document.getElementById("footerSummary");
+      if (state.engineMode === "sqlite-wasm") {
+        dot.classList.add("ready");
+        text.textContent = "SQLite " + state.sqliteVersion + " (Aktif)";
+        footer.textContent = "Kartu Identitas Profil • SQLite " + state.sqliteVersion + " (WASM + IndexedDB)";
+      } else {
+        dot.classList.remove("ready");
+        text.textContent = "Penyimpanan Lokal (Offline)";
+        footer.textContent = "Kartu Identitas Profil • Mode Offline (localStorage)";
+      }
+    }
+
+    /* =====================================================================
+       6. TEMA TERANG / GELAP PERSISTEN
+       ===================================================================== */
+    const SUN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+    const MOON_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
+    function syncThemeButton() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const btn = document.getElementById("btnToggleTheme");
+      document.getElementById("themeIcon").innerHTML = isDark ? SUN_SVG : MOON_SVG;
+      document.getElementById("themeLabel").textContent = isDark ? "Mode Terang" : "Mode Gelap";
+      btn.setAttribute("aria-pressed", String(isDark));
+    }
+
+    function setTheme(theme, persistToDb = true) {
+      const normalized = theme === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", normalized);
+      try {
+        localStorage.setItem("profil_theme", normalized);
+      } catch (e) {}
+      syncThemeButton();
+      if (persistToDb && state.engineMode === "sqlite-wasm" && state.db) {
+        try {
+          state.db.run(
+            "INSERT INTO settings (key, value) VALUES ('theme', ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value;",
+            [normalized]
+          );
+          idbSet(IDB_KEY, state.db.export());
+        } catch (e) {}
+      }
+    }
+
+    /* =====================================================================
+       7. RENDER UI KARTU IDENTITAS (SEMBUNYIKAN BAGIAN KOSONG)
+       ===================================================================== */
+    function renderAll() {
+      const hasAny = hasAnyProfileData(profil);
+      document.title = profil.namaLengkap
+        ? profil.namaLengkap + " — Kartu Identitas"
+        : "Kartu Identitas Profil";
+
+      // Foto (tampil hanya jika profil.foto diisi)
+      const photoWrap = document.getElementById("photoWrap");
+      const photoEl = document.getElementById("profilePhoto");
+      const safePhoto = sanitizeUrl(profil.foto);
+      if (safePhoto) {
+        photoEl.src = safePhoto;
+        photoEl.alt = profil.namaLengkap ? "Foto " + profil.namaLengkap : "Foto profil";
+        photoWrap.classList.remove("hidden");
+      } else {
+        photoEl.removeAttribute("src");
+        photoWrap.classList.add("hidden");
+      }
+
+      // Nama & Panggilan
+      const nameRow = document.getElementById("nameRow");
+      const fullNameEl = document.getElementById("profileFullName");
+      const nickEl = document.getElementById("profileNickName");
+      if (profil.namaLengkap || profil.namaPanggilan) {
+        fullNameEl.textContent = profil.namaLengkap || profil.namaPanggilan;
+        if (profil.namaPanggilan && profil.namaLengkap && profil.namaPanggilan !== profil.namaLengkap) {
+          nickEl.textContent = "@" + profil.namaPanggilan;
+          nickEl.classList.remove("hidden");
+        } else {
+          nickEl.classList.add("hidden");
+        }
+        nameRow.classList.remove("hidden");
+      } else {
+        nameRow.classList.add("hidden");
+      }
+
+      // Peran & Lokasi
+      const metaChips = document.getElementById("metaChips");
+      const roleEl = document.getElementById("profileRole");
+      const locEl = document.getElementById("profileLocation");
+      if (profil.peran) {
+        roleEl.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span>' + escapeHtml(profil.peran) + "</span>";
+        roleEl.classList.remove("hidden");
+      } else {
+        roleEl.classList.add("hidden");
+      }
+
+      if (profil.lokasi) {
+        locEl.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>' + escapeHtml(profil.lokasi) + "</span>";
+        locEl.classList.remove("hidden");
+      } else {
+        locEl.classList.add("hidden");
+      }
+      metaChips.classList.toggle("hidden", !profil.peran && !profil.lokasi);
+
+      // Tagline
+      const taglineEl = document.getElementById("profileTagline");
+      if (profil.tagline) {
+        taglineEl.textContent = profil.tagline;
+        taglineEl.classList.remove("hidden");
+      } else {
+        taglineEl.classList.add("hidden");
+      }
+
+      // CV Banner
+      const cvBanner = document.getElementById("cvBanner");
+      if (state.cvFile && state.cvFile.filename) {
+        document.getElementById("cvFileName").textContent = state.cvFile.filename;
+        document.getElementById("cvFileMeta").textContent = " (" + formatBytes(state.cvFile.size_bytes) + ")";
+        cvBanner.classList.remove("hidden");
+      } else {
+        cvBanner.classList.add("hidden");
+      }
+
+      // Empty State
+      document.getElementById("emptyState").classList.toggle("hidden", hasAny || Boolean(state.cvFile));
+
+      // Tentang Saya
+      const secAbout = document.getElementById("sectionAbout");
+      if (profil.tentang) {
+        document.getElementById("profileAbout").textContent = profil.tentang;
+        secAbout.classList.remove("hidden");
+      } else {
+        secAbout.classList.add("hidden");
+      }
+
+      // Keahlian
+      const secSkills = document.getElementById("sectionSkills");
+      const skillsList = document.getElementById("skillsList");
+      if (profil.keahlian.length) {
+        skillsList.innerHTML = profil.keahlian
+          .map((skill) => '<span class="skill-chip">' + escapeHtml(skill) + "</span>")
+          .join("");
+        secSkills.classList.remove("hidden");
+      } else {
+        skillsList.innerHTML = "";
+        secSkills.classList.add("hidden");
+      }
+
+      // Timeline Pendidikan & Pengalaman
+      renderTimeline();
+
+      // Proyek
+      const secProjects = document.getElementById("sectionProjects");
+      const projectsGrid = document.getElementById("projectsGrid");
+      if (profil.proyek.length) {
+        projectsGrid.innerHTML = profil.proyek
+          .map((proj) => {
+            const safeLink = sanitizeUrl(proj.link);
+            return (
+              '<article class="project-card">' +
+                "<div>" +
+                  "<h3>" + escapeHtml(proj.judul || "Proyek") + "</h3>" +
+                  (proj.deskripsi ? "<p>" + escapeHtml(proj.deskripsi) + "</p>" : "") +
+                "</div>" +
+                (safeLink
+                  ? '<a class="project-link" href="' + escapeHtml(safeLink) + '" target="_blank" rel="noopener noreferrer">' +
+                      '<span>Buka Proyek</span>' +
+                      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>' +
+                    "</a>"
+                  : "") +
+              "</article>"
+            );
+          })
+          .join("");
+        secProjects.classList.remove("hidden");
+      } else {
+        projectsGrid.innerHTML = "";
+        secProjects.classList.add("hidden");
+      }
+
+      // Kontak
+      const secContacts = document.getElementById("sectionContacts");
+      const contactsList = document.getElementById("contactsList");
+      if (profil.kontak.length) {
+        contactsList.innerHTML = profil.kontak
+          .map((item) => {
+            const href = inferContactUrl(item);
+            const labelHtml = '<span class="contact-label">' + escapeHtml(item.label || "Kontak") + "</span>";
+            const valueHtml = "<span>" + escapeHtml(item.value || item.url) + "</span>";
+            if (href) {
+              const target = /^https?:/i.test(href) ? ' target="_blank" rel="noopener noreferrer"' : "";
+              return '<a class="contact-chip" href="' + escapeHtml(href) + '"' + target + ">" + labelHtml + valueHtml + "</a>";
+            }
+            return '<button type="button" class="contact-chip" data-copy-contact="' + escapeHtml(item.value) + '">' + labelHtml + valueHtml + "</button>";
+          })
+          .join("");
+        secContacts.classList.remove("hidden");
+      } else {
+        contactsList.innerHTML = "";
+        secContacts.classList.add("hidden");
+      }
+    }
+
+    function inferContactUrl(item) {
+      if (item.url) {
+        const safe = sanitizeUrl(item.url);
+        if (safe) return safe;
+      }
+      const val = cleanStr(item.value);
+      const lbl = cleanStr(item.label).toLowerCase();
+      if (!val) return "";
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) return "mailto:" + val;
+      if (/^https?:\/\//i.test(val)) return sanitizeUrl(val);
+      if (lbl.includes("github")) return "https://github.com/" + val.replace(/^@/, "");
+      if (lbl.includes("instagram") || lbl === "ig") return "https://instagram.com/" + val.replace(/^@/, "");
+      if (lbl.includes("linkedin")) return val.includes("linkedin.com") ? sanitizeUrl(val) : "https://linkedin.com/in/" + val.replace(/^@/, "");
+      if (lbl.includes("twitter") || lbl === "x") return "https://x.com/" + val.replace(/^@/, "");
+      if (lbl.includes("whatsapp") || lbl === "wa") {
+        const digits = val.replace(/\D/g, "");
+        return digits ? "https://wa.me/" + digits : "";
+      }
+      if (lbl.includes("telp") || lbl.includes("phone") || lbl.includes("hp")) {
+        const digits = val.replace(/[^+\d]/g, "");
+        return digits ? "tel:" + digits : "";
+      }
+      return sanitizeUrl(val);
+    }
+
+    function renderTimeline() {
+      const sec = document.getElementById("sectionTimeline");
+      const listEl = document.getElementById("timelineList");
+      const filtersEl = document.getElementById("timelineFilters");
+
+      const allItems = [
+        ...profil.pengalaman.map((x) => ({ ...x, kategori: "pengalaman" })),
+        ...profil.pendidikan.map((x) => ({ ...x, kategori: "pendidikan" }))
+      ];
+
+      if (!allItems.length) {
+        listEl.innerHTML = "";
+        sec.classList.add("hidden");
+        return;
+      }
+
+      sec.classList.remove("hidden");
+      const hasBoth = profil.pendidikan.length > 0 && profil.pengalaman.length > 0;
+      filtersEl.classList.toggle("hidden", !hasBoth);
+      if (!hasBoth) {
+        state.activeTimelineFilter = "all";
+      }
+
+      document.querySelectorAll(".timeline-filter-btn").forEach((btn) => {
+        const isActive = btn.dataset.filter === state.activeTimelineFilter;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-selected", String(isActive));
+      });
+
+      const filtered = allItems.filter((item) => {
+        if (state.activeTimelineFilter === "all") return true;
+        return item.kategori === state.activeTimelineFilter;
+      });
+
+      listEl.innerHTML = filtered
+        .map((item) => {
+          const isExp = item.kategori === "pengalaman";
+          return (
+            '<li class="timeline-item ' + (isExp ? "is-pengalaman" : "is-pendidikan") + '">' +
+              '<span class="timeline-dot" aria-hidden="true"></span>' +
+              '<div class="timeline-top">' +
+                '<span class="timeline-badge">' + (isExp ? "Pengalaman" : "Pendidikan") + "</span>" +
+                (item.periode ? '<span class="timeline-period">' + escapeHtml(item.periode) + "</span>" : "") +
+              "</div>" +
+              (item.judul ? '<h3 class="timeline-role">' + escapeHtml(item.judul) + "</h3>" : "") +
+              (item.institusi ? '<p class="timeline-org">' + escapeHtml(item.institusi) + "</p>" : "") +
+              (item.deskripsi ? '<p class="timeline-desc">' + escapeHtml(item.deskripsi) + "</p>" : "") +
+            "</li>"
+          );
+        })
+        .join("");
+    }
+
+    /* =====================================================================
+       8. PARSER IMPORT CV (PDF / TXT / MD / JSON)
+       ===================================================================== */
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function readFileAsText(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => reject(reader.error);
+        reader.readAsText(file);
+      });
+    }
+
+    function readFileAsArrayBuffer(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error);
+        reader.readAsArrayBuffer(file);
+      });
+    }
+
+    async function extractTextFromPdf(file) {
+      const buffer = await readFileAsArrayBuffer(file);
+      try {
+        await loadScript(PDF_JS_CDN + "/pdf.min.js");
+        if (window.pdfjsLib) {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDF_JS_CDN + "/pdf.worker.min.js";
+          const pdf = await window.pdfjsLib.getDocument({ data: buffer }).promise;
+          const pages = [];
+          for (let i = 1; i <= pdf.numPages; i++) {
+            const page = await pdf.getPage(i);
+            const content = await page.getTextContent();
+            const lines = [];
+            let currentY = null;
+            let lineBuf = [];
+            content.items.forEach((item) => {
+              const y = Math.round(item.transform ? item.transform[5] : 0);
+              if (currentY !== null && Math.abs(y - currentY) > 6) {
+                lines.push(lineBuf.join(" ").trim());
+                lineBuf = [];
+              }
+              currentY = y;
+              if (item.str) lineBuf.push(item.str);
+            });
+            if (lineBuf.length) lines.push(lineBuf.join(" ").trim());
+            pages.push(lines.filter(Boolean).join("\n"));
+          }
+          const fullText = pages.join("\n\n").trim();
+          if (fullText) return fullText;
+        }
+      } catch (e) {}
+
+      // Fallback ekstraksi teks sederhana dari stream PDF uncompressed
+      const rawText = new TextDecoder("latin1").decode(new Uint8Array(buffer));
+      const chunks = [];
+      const regex = /\(([^()\\]*(?:\\.[^()\\]*)*)\)\s*Tj/g;
+      let m;
+      while ((m = regex.exec(rawText)) !== null) {
+        const cleaned = m[1].replace(/\\([()\\])/g, "$1").trim();
+        if (cleaned) chunks.push(cleaned);
+      }
+      return chunks.join("\n").trim();
+    }
+
+    function parseJsonCv(text) {
+      const raw = JSON.parse(text);
+      // Mendukung format objek profil lokal maupun JSON Resume standar
+      const basics = raw.basics || {};
+      const parsed = {
+        namaLengkap: cleanStr(raw.namaLengkap || raw.nama || basics.name),
+        namaPanggilan: cleanStr(raw.namaPanggilan || raw.panggilan || ""),
+        peran: cleanStr(raw.peran || raw.status || basics.label),
+        lokasi: cleanStr(raw.lokasi || (basics.location && (basics.location.city || basics.location.region)) || ""),
+        tagline: cleanStr(raw.tagline || ""),
+        tentang: cleanStr(raw.tentang || raw.summary || basics.summary),
+        foto: cleanStr(raw.foto || basics.image || ""),
+        keahlian: [],
+        pendidikan: [],
+        pengalaman: [],
+        proyek: [],
+        kontak: []
+      };
+
+      const rawSkills = raw.keahlian || raw.skills || [];
+      if (typeof rawSkills === "string") {
+        parsed.keahlian = rawSkills.split(/[,;\n|]/).map(cleanStr).filter(Boolean);
+      } else if (Array.isArray(rawSkills)) {
+        rawSkills.forEach((s) => {
+          if (typeof s === "string") parsed.keahlian.push(cleanStr(s));
+          else if (s && typeof s === "object") {
+            if (s.name) parsed.keahlian.push(cleanStr(s.name));
+            if (Array.isArray(s.keywords)) s.keywords.forEach((k) => parsed.keahlian.push(cleanStr(k)));
+          }
+        });
+      }
+      parsed.keahlian = [...new Set(parsed.keahlian.filter(Boolean))];
+
+      const rawEdu = raw.pendidikan || raw.education || [];
+      if (Array.isArray(rawEdu)) {
+        parsed.pendidikan = rawEdu.map((e) => ({
+          judul: cleanStr(e.judul || e.studyType || e.area || e.degree),
+          institusi: cleanStr(e.institusi || e.institution || e.school),
+          periode: cleanStr(e.periode || [e.startDate, e.endDate].filter(Boolean).join(" - ")),
+          deskripsi: cleanStr(e.deskripsi || e.description || e.score)
+        })).filter((e) => e.judul || e.institusi);
+      }
+
+      const rawExp = raw.pengalaman || raw.experience || raw.work || [];
+      if (Array.isArray(rawExp)) {
+        parsed.pengalaman = rawExp.map((w) => ({
+          judul: cleanStr(w.judul || w.position || w.role),
+          institusi: cleanStr(w.institusi || w.company || w.name),
+          periode: cleanStr(w.periode || [w.startDate, w.endDate].filter(Boolean).join(" - ")),
+          deskripsi: cleanStr(w.deskripsi || w.summary || (Array.isArray(w.highlights) ? w.highlights.join("; ") : ""))
+        })).filter((w) => w.judul || w.institusi);
+      }
+
+      const rawProj = raw.proyek || raw.projects || [];
+      if (Array.isArray(rawProj)) {
+        parsed.proyek = rawProj.map((p) => ({
+          judul: cleanStr(p.judul || p.name || p.title),
+          deskripsi: cleanStr(p.deskripsi || p.description),
+          link: cleanStr(p.link || p.url)
+        })).filter((p) => p.judul || p.deskripsi);
+      }
+
+      const rawContacts = raw.kontak || raw.contacts || [];
+      if (Array.isArray(rawContacts)) {
+        parsed.kontak = rawContacts.map((c) => ({
+          label: cleanStr(c.label || c.network || "Kontak"),
+          value: cleanStr(c.value || c.username || c.url),
+          url: cleanStr(c.url || "")
+        })).filter((c) => c.value || c.url);
+      } else if (rawContacts && typeof rawContacts === "object") {
+        Object.entries(rawContacts).forEach(([k, v]) => {
+          if (cleanStr(v)) parsed.kontak.push({ label: k, value: cleanStr(v), url: "" });
+        });
+      }
+
+      if (basics.email) parsed.kontak.push({ label: "Email", value: cleanStr(basics.email), url: "mailto:" + cleanStr(basics.email) });
+      if (basics.url) parsed.kontak.push({ label: "Website", value: cleanStr(basics.url), url: cleanStr(basics.url) });
+      if (Array.isArray(basics.profiles)) {
+        basics.profiles.forEach((pf) => {
+          if (pf.url || pf.username) {
+            parsed.kontak.push({ label: cleanStr(pf.network || "Sosial"), value: cleanStr(pf.username || pf.url), url: cleanStr(pf.url || "") });
+          }
+        });
+      }
+
+      return parsed;
+    }
+
+    function parsePlainTextCv(text) {
+      const lines = text.replace(/\r\n/g, "\n").split("\n").map((l) => l.trim()).filter(Boolean);
+      const result = {
+        namaLengkap: "",
+        namaPanggilan: "",
+        peran: "",
+        lokasi: "",
+        tagline: "",
+        tentang: "",
+        foto: "",
+        keahlian: [],
+        pendidikan: [],
+        pengalaman: [],
+        proyek: [],
+        kontak: []
+      };
+
+      const sections = { header: [], tentang: [], keahlian: [], pendidikan: [], pengalaman: [], proyek: [], kontak: [] };
+      let currentSec = "header";
+
+      const headingMap = [
+        { key: "tentang", re: /^(tentang(\s+saya)?|profil|ringkasan|about(\s+me)?|summary|objective)$/i },
+        { key: "keahlian", re: /^(keahlian|keterampilan|skills?|technical\s+skills?|kompetensi)$/i },
+        { key: "pendidikan", re: /^(pendidikan|riwayat\s+pendidikan|education|academic)$/i },
+        { key: "pengalaman", re: /^(pengalaman(\s+kerja)?|riwayat\s+pengalaman|experience|work\s+experience|employment)$/i },
+        { key: "proyek", re: /^(proyek|projects?|portofolio|portfolio)$/i },
+        { key: "kontak", re: /^(kontak|contact(\s+info)?|hubungi)$/i }
+      ];
+
+      lines.forEach((line) => {
+        const strippedHeading = line.replace(/^#+\s*/, "").replace(/:$/, "").trim();
+        const matchedHeading = headingMap.find((h) => h.re.test(strippedHeading));
+        if (matchedHeading) {
+          currentSec = matchedHeading.key;
+          return;
+        }
+
+        // Cek pola key: value eksplisit (misal "Nama Lengkap: ...")
+        const kv = line.match(/^([A-Za-z\s/]+):\s*(.+)$/);
+        if (kv && currentSec === "header") {
+          const k = kv[1].trim().toLowerCase();
+          const v = kv[2].trim();
+          if (k === "nama lengkap" || k === "nama" || k === "name") { result.namaLengkap = v; return; }
+          if (k === "nama panggilan" || k === "panggilan" || k === "nickname") { result.namaPanggilan = v; return; }
+          if (k === "peran" || k === "status" || k === "peran/status" || k === "role" || k === "jabatan") { result.peran = v; return; }
+          if (k === "lokasi" || k === "alamat" || k === "location" || k === "domisili") { result.lokasi = v; return; }
+          if (k === "tagline" || k === "headline") { result.tagline = v; return; }
+          if (k === "tentang" || k === "tentang saya" || k === "about") { result.tentang = v; return; }
+          if (k === "keahlian" || k === "skills") {
+            result.keahlian.push(...v.split(/[,;|•]/).map(cleanStr).filter(Boolean));
+            return;
+          }
+          if (["email", "github", "instagram", "linkedin", "website", "portfolio", "telepon", "phone", "whatsapp"].includes(k)) {
+            result.kontak.push({ label: kv[1].trim(), value: v, url: "" });
+            return;
+          }
+        }
+
+        sections[currentSec].push(line);
+      });
+
+      // Ekstrak kontak dari seluruh teks (email, github, linkedin, instagram)
+      const fullText = lines.join("\n");
+      const seenContacts = new Set(result.kontak.map((c) => c.value.toLowerCase()));
+      function addContactUnique(label, value, url) {
+        const key = (value || url).toLowerCase();
+        if (!key || seenContacts.has(key)) return;
+        seenContacts.add(key);
+        result.kontak.push({ label, value, url: url || "" });
+      }
+
+      const emailMatch = fullText.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
+      if (emailMatch) addContactUnique("Email", emailMatch[0], "mailto:" + emailMatch[0]);
+
+      const ghMatch = fullText.match(/https?:\/\/(?:www\.)?github\.com\/[A-Za-z0-9_.-]+/i);
+      if (ghMatch) addContactUnique("GitHub", ghMatch[0].replace(/^https?:\/\/(www\.)?/i, ""), ghMatch[0]);
+
+      const liMatch = fullText.match(/https?:\/\/(?:www\.)?linkedin\.com\/in\/[A-Za-z0-9_.-]+/i);
+      if (liMatch) addContactUnique("LinkedIn", liMatch[0].replace(/^https?:\/\/(www\.)?/i, ""), liMatch[0]);
+
+      const igMatch = fullText.match(/https?:\/\/(?:www\.)?instagram\.com\/[A-Za-z0-9_.-]+/i);
+      if (igMatch) addContactUnique("Instagram", igMatch[0].replace(/^https?:\/\/(www\.)?/i, ""), igMatch[0]);
+
+      // Jika header berisi baris non-kv (CV PDF biasa)
+      if (!result.namaLengkap && sections.header.length) {
+        const candidate = sections.header[0].replace(/^#+\s*/, "");
+        if (candidate.length <= 60 && !candidate.includes("@")) {
+          result.namaLengkap = candidate;
+        }
+      }
+      if (!result.peran && sections.header.length > 1) {
+        const second = sections.header[1];
+        if (!second.includes("@") && !second.startsWith("http") && second.length <= 80) {
+          result.peran = second;
+        }
+      }
+      if (!result.tagline && sections.header.length > 2) {
+        const third = sections.header[2];
+        if (!third.includes("@") && !third.startsWith("http") && third.length <= 140) {
+          result.tagline = third;
+        }
+      }
+
+      // Tentang
+      if (!result.tentang && sections.tentang.length) {
+        result.tentang = sections.tentang.join(" ");
+      }
+
+      // Keahlian
+      if (sections.keahlian.length) {
+        sections.keahlian.forEach((line) => {
+          line
+            .replace(/^[-•*]\s*/, "")
+            .split(/[,;|•]/)
+            .map(cleanStr)
+            .filter((s) => s && s.length <= 45)
+            .forEach((s) => result.keahlian.push(s));
+        });
+      }
+      result.keahlian = [...new Set(result.keahlian)];
+
+      // Helper parse timeline lines: "Judul | Institusi | Periode | Deskripsi" atau format bebas
+      function parseTimelineLines(arr) {
+        const items = [];
+        arr.forEach((rawLine) => {
+          const line = rawLine.replace(/^[-•*]\s*/, "").trim();
+          if (!line) return;
+          if (line.includes("|")) {
+            const parts = line.split("|").map(cleanStr);
+            items.push({
+              judul: parts[0] || "",
+              institusi: parts[1] || "",
+              periode: parts[2] || "",
+              deskripsi: parts.slice(3).join(" | ")
+            });
+            return;
+          }
+          const periodMatch = line.match(/((?:19|20)\d{2}\s*[-–—]\s*(?:(?:19|20)\d{2}|Sekarang|Present|Kini)|(?:19|20)\d{2})/i);
+          if (periodMatch) {
+            const periode = periodMatch[1].trim();
+            const rest = line.replace(periodMatch[0], "").replace(/^[\s(),-]+|[\s(),-]+$/g, "").trim();
+            const splitOrg = rest.split(/\s+[-–—@]\s+|\s+di\s+|\s+at\s+/i);
+            items.push({
+              judul: cleanStr(splitOrg[0]) || rest,
+              institusi: cleanStr(splitOrg[1] || ""),
+              periode,
+              deskripsi: ""
+            });
+          } else if (items.length && !items[items.length - 1].deskripsi) {
+            items[items.length - 1].deskripsi = line;
+          } else {
+            items.push({ judul: line, institusi: "", periode: "", deskripsi: "" });
+          }
+        });
+        return items.filter((i) => i.judul || i.institusi);
+      }
+
+      result.pendidikan = parseTimelineLines(sections.pendidikan);
+      result.pengalaman = parseTimelineLines(sections.pengalaman);
+
+      // Proyek
+      sections.proyek.forEach((rawLine) => {
+        const line = rawLine.replace(/^[-•*]\s*/, "").trim();
+        if (!line) return;
+        if (line.includes("|")) {
+          const parts = line.split("|").map(cleanStr);
+          result.proyek.push({
+            judul: parts[0] || "Proyek",
+            deskripsi: parts[1] || "",
+            link: parts[2] || ""
+          });
+        } else {
+          const urlMatch = line.match(/https?:\/\/\S+/i);
+          const link = urlMatch ? urlMatch[0] : "";
+          const cleaned = line.replace(link, "").replace(/[-–—:]\s*$/, "").trim();
+          const colonIdx = cleaned.indexOf(":");
+          if (colonIdx > 0 && colonIdx < 50) {
+            result.proyek.push({
+              judul: cleaned.slice(0, colonIdx).trim(),
+              deskripsi: cleaned.slice(colonIdx + 1).trim(),
+              link
+            });
+          } else {
+            result.proyek.push({ judul: cleaned || "Proyek", deskripsi: "", link });
+          }
+        }
+      });
+
+      // Kontak tambahan di section kontak
+      sections.kontak.forEach((rawLine) => {
+        const line = rawLine.replace(/^[-•*]\s*/, "").trim();
+        const kv = line.match(/^([^:]{2,25}):\s*(.+)$/);
+        if (kv) {
+          addContactUnique(kv[1].trim(), kv[2].trim(), "");
+        }
+      });
+
+      return result;
+    }
+
+    async function handleCvFile(file) {
+      if (!file) return;
+      if (file.size > 8 * 1024 * 1024) {
+        showToast("Ukuran file CV maksimal 8 MB.", true);
+        return;
+      }
+
+      const statusBox = document.getElementById("cvImportStatus");
+      statusBox.classList.remove("hidden");
+      statusBox.textContent = "Memproses file CV: " + file.name + "...";
+
+      const autoParse = document.getElementById("chkAutoParseCv").checked;
+      const storeFile = document.getElementById("chkStoreCvFile").checked;
+      const ext = (file.name.split(".").pop() || "").toLowerCase();
+
+      try {
+        let extractedText = "";
+        let parsedData = null;
+
+        if (ext === "json" || file.type === "application/json") {
+          extractedText = await readFileAsText(file);
+          if (autoParse) parsedData = parseJsonCv(extractedText);
+        } else if (ext === "pdf" || file.type === "application/pdf") {
+          extractedText = await extractTextFromPdf(file);
+          if (autoParse && extractedText) parsedData = parsePlainTextCv(extractedText);
+        } else {
+          extractedText = await readFileAsText(file);
+          if (autoParse) parsedData = parsePlainTextCv(extractedText);
+        }
+
+        if (storeFile) {
+          const dataUrl = await readFileAsDataURL(file);
+          const base64 = dataUrl.includes(",") ? dataUrl.split(",")[1] : dataUrl;
+          state.cvFile = {
+            filename: file.name,
+            mime_type: file.type || (ext === "pdf" ? "application/pdf" : ext === "json" ? "application/json" : "text/plain"),
+            size_bytes: file.size,
+            content_base64: base64,
+            extracted_text: extractedText,
+            uploaded_at: new Date().toISOString()
+          };
+        }
+
+        let filledCount = 0;
+        if (autoParse && parsedData) {
+          // Gabungkan hanya field yang berhasil ditemukan (tanpa mengarang data kosong)
+          const merged = {
+            namaLengkap: parsedData.namaLengkap || profil.namaLengkap,
+            namaPanggilan: parsedData.namaPanggilan || profil.namaPanggilan,
+            peran: parsedData.peran || profil.peran,
+            lokasi: parsedData.lokasi || profil.lokasi,
+            tagline: parsedData.tagline || profil.tagline,
+            tentang: parsedData.tentang || profil.tentang,
+            foto: parsedData.foto || profil.foto,
+            keahlian: parsedData.keahlian.length ? parsedData.keahlian : profil.keahlian,
+            pendidikan: parsedData.pendidikan.length ? parsedData.pendidikan : profil.pendidikan,
+            pengalaman: parsedData.pengalaman.length ? parsedData.pengalaman : profil.pengalaman,
+            proyek: parsedData.proyek.length ? parsedData.proyek : profil.proyek,
+            kontak: parsedData.kontak.length ? parsedData.kontak : profil.kontak
+          };
+          Object.keys(parsedData).forEach((k) => {
+            const v = parsedData[k];
+            if ((typeof v === "string" && v) || (Array.isArray(v) && v.length)) filledCount++;
+          });
+          applyDataToProfilObject(merged);
+        }
+
+        await saveStateToDatabase();
+        renderAll();
+
+        const summary = [
+          storeFile ? "File CV disimpan ke SQLite (" + formatBytes(file.size) + ")." : "",
+          autoParse
+            ? filledCount > 0
+              ? "Berhasil mengekstrak " + filledCount + " bagian data ke profil."
+              : "File CV tersimpan, namun teks terstruktur tidak terdeteksi — Anda bisa melengkapi detailnya di tombol Edit Profil."
+            : ""
+        ].filter(Boolean).join(" ");
+
+        statusBox.textContent = summary;
+        showToast("Import CV berhasil disimpan ke SQLite.");
+      } catch (err) {
+        statusBox.textContent = "Gagal memproses CV: " + (err.message || err);
+        showToast("Gagal memproses file CV.", true);
+      }
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function base64ToBlob(base64, mimeType) {
+      const bin = atob(base64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return new Blob([arr], { type: mimeType || "application/octet-stream" });
+    }
+
+    function downloadStoredCv() {
+      if (!state.cvFile || !state.cvFile.content_base64) {
+        showToast("Belum ada file CV yang tersimpan.", true);
+        return;
+      }
+      const blob = base64ToBlob(state.cvFile.content_base64, state.cvFile.mime_type);
+      downloadBlob(blob, state.cvFile.filename || "CV");
+    }
+
+    function openCvPreview() {
+      if (!state.cvFile || !state.cvFile.content_base64) return;
+      const body = document.getElementById("cvPreviewBody");
+      document.getElementById("modalPreviewCvTitle").textContent = "Pratinjau CV — " + state.cvFile.filename;
+      if (state.previewBlobUrl) {
+        URL.revokeObjectURL(state.previewBlobUrl);
+        state.previewBlobUrl = null;
+      }
+
+      if ((state.cvFile.mime_type || "").includes("pdf") || state.cvFile.filename.toLowerCase().endsWith(".pdf")) {
+        const blob = base64ToBlob(state.cvFile.content_base64, "application/pdf");
+        state.previewBlobUrl = URL.createObjectURL(blob);
+        body.innerHTML =
+          '<iframe class="cv-preview-frame" title="Pratinjau PDF CV" src="' + state.previewBlobUrl + '"></iframe>' +
+          (state.cvFile.extracted_text
+            ? '<details class="info-box"><summary style="cursor:pointer;font-weight:700;">Lihat Teks Hasil Ekstraksi</summary><pre class="cv-preview-text" style="margin-top:10px;max-height:220px;">' + escapeHtml(state.cvFile.extracted_text) + "</pre></details>"
+            : "");
+      } else {
+        let textContent = state.cvFile.extracted_text || "";
+        if (!textContent) {
+          try { textContent = atob(state.cvFile.content_base64); } catch (e) {}
+        }
+        body.innerHTML = '<pre class="cv-preview-text">' + escapeHtml(textContent) + "</pre>";
+      }
+      openModal("modalPreviewCv");
+    }
+
+    /* =====================================================================
+       9. MODAL EDIT PROFIL (DYNAMIC FORM REPEATERS)
+       ===================================================================== */
+    function populateEditModal() {
+      document.getElementById("inNamaLengkap").value = profil.namaLengkap;
+      document.getElementById("inNamaPanggilan").value = profil.namaPanggilan;
+      document.getElementById("inPeran").value = profil.peran;
+      document.getElementById("inLokasi").value = profil.lokasi;
+      document.getElementById("inTagline").value = profil.tagline;
+      document.getElementById("inTentang").value = profil.tentang;
+      document.getElementById("inKeahlian").value = profil.keahlian.join(", ");
+      document.getElementById("inFoto").value = profil.foto;
+      document.getElementById("inFotoUpload").value = "";
+
+      const tWrap = document.getElementById("timelineRepeater");
+      tWrap.innerHTML = "";
+      profil.pengalaman.forEach((item) => appendTimelineRow({ ...item, kategori: "pengalaman" }));
+      profil.pendidikan.forEach((item) => appendTimelineRow({ ...item, kategori: "pendidikan" }));
+
+      const pWrap = document.getElementById("projectsRepeater");
+      pWrap.innerHTML = "";
+      profil.proyek.forEach((item) => appendProjectRow(item));
+
+      const cWrap = document.getElementById("contactsRepeater");
+      cWrap.innerHTML = "";
+      profil.kontak.forEach((item) => appendContactRow(item));
+    }
+
+    function appendTimelineRow(item) {
+      const wrap = document.getElementById("timelineRepeater");
+      const card = document.createElement("div");
+      card.className = "repeater-card";
+      card.innerHTML =
+        '<div class="repeater-head">' +
+          '<span>Item Timeline</span>' +
+          '<button type="button" class="btn btn-sm btn-danger btn-remove-row">Hapus</button>' +
+        "</div>" +
+        '<div class="form-grid">' +
+          '<div class="field">' +
+            "<label>Kategori</label>" +
+            '<select class="select f-kategori">' +
+              '<option value="pendidikan"' + (item.kategori === "pendidikan" ? " selected" : "") + ">Pendidikan</option>" +
+              '<option value="pengalaman"' + (item.kategori === "pengalaman" ? " selected" : "") + ">Pengalaman</option>" +
+            "</select>" +
+          "</div>" +
+          '<div class="field">' +
+            "<label>Periode</label>" +
+            '<input class="input f-periode" type="text" placeholder="Contoh: 2022 - 2026" value="' + escapeHtml(item.periode || "") + '" />' +
+          "</div>" +
+          '<div class="field">' +
+            "<label>Judul / Gelar / Posisi</label>" +
+            '<input class="input f-judul" type="text" placeholder="Contoh: S1 Teknik Informatika / Front-End Developer" value="' + escapeHtml(item.judul || "") + '" />' +
+          "</div>" +
+          '<div class="field">' +
+            "<label>Institusi / Perusahaan</label>" +
+            '<input class="input f-institusi" type="text" placeholder="Contoh: Universitas / Perusahaan" value="' + escapeHtml(item.institusi || "") + '" />' +
+          "</div>" +
+          '<div class="field full">' +
+            "<label>Deskripsi Singkat (opsional)</label>" +
+            '<textarea class="textarea f-deskripsi" style="min-height:60px;" placeholder="Pencapaian atau tanggung jawab utama">' + escapeHtml(item.deskripsi || "") + "</textarea>" +
+          "</div>" +
+        "</div>";
+      card.querySelector(".btn-remove-row").addEventListener("click", () => card.remove());
+      wrap.appendChild(card);
+    }
+
+    function appendProjectRow(item) {
+      const wrap = document.getElementById("projectsRepeater");
+      const card = document.createElement("div");
+      card.className = "repeater-card";
+      card.innerHTML =
+        '<div class="repeater-head">' +
+          "<span>Proyek</span>" +
+          '<button type="button" class="btn btn-sm btn-danger btn-remove-row">Hapus</button>' +
+        "</div>" +
+        '<div class="form-grid">' +
+          '<div class="field">' +
+            "<label>Judul Proyek</label>" +
+            '<input class="input f-judul" type="text" placeholder="Nama proyek" value="' + escapeHtml(item.judul || "") + '" />' +
+          "</div>" +
+          '<div class="field">' +
+            "<label>Link Proyek (opsional)</label>" +
+            '<input class="input f-link" type="text" placeholder="https://github.com/..." value="' + escapeHtml(item.link || "") + '" />' +
+          "</div>" +
+          '<div class="field full">' +
+            "<label>Deskripsi Singkat</label>" +
+            '<input class="input f-deskripsi" type="text" placeholder="Penjelasan singkat proyek" value="' + escapeHtml(item.deskripsi || "") + '" />' +
+          "</div>" +
+        "</div>";
+      card.querySelector(".btn-remove-row").addEventListener("click", () => card.remove());
+      wrap.appendChild(card);
+    }
+
+    function appendContactRow(item) {
+      const wrap = document.getElementById("contactsRepeater");
+      const card = document.createElement("div");
+      card.className = "repeater-card";
+      card.innerHTML =
+        '<div class="repeater-head">' +
+          "<span>Kontak</span>" +
+          '<button type="button" class="btn btn-sm btn-danger btn-remove-row">Hapus</button>' +
+        "</div>" +
+        '<div class="form-grid">' +
+          '<div class="field">' +
+            "<label>Platform / Label</label>" +
+            '<input class="input f-label" type="text" placeholder="Email, GitHub, Instagram, dll" value="' + escapeHtml(item.label || "") + '" />' +
+          "</div>" +
+          '<div class="field">' +
+            "<label>Username / Alamat</label>" +
+            '<input class="input f-value" type="text" placeholder="nama@email.com atau @username" value="' + escapeHtml(item.value || "") + '" />' +
+          "</div>" +
+          '<div class="field full">' +
+            "<label>URL Langsung (opsional)</label>" +
+            '<input class="input f-url" type="text" placeholder="https://... atau mailto:..." value="' + escapeHtml(item.url || "") + '" />' +
+          "</div>" +
+        "</div>";
+      card.querySelector(".btn-remove-row").addEventListener("click", () => card.remove());
+      wrap.appendChild(card);
+    }
+
+    /* =====================================================================
+       10. SQLITE INSPECTOR & EXPORT / IMPORT .SQLITE
+       ===================================================================== */
+    function refreshDbInspector() {
+      const info = document.getElementById("dbInfoBox");
+      if (state.engineMode === "sqlite-wasm" && state.db) {
+        const counts = {
+          skills: queryAllObjects("SELECT COUNT(*) AS c FROM skills;")[0]?.c || 0,
+          timeline: queryAllObjects("SELECT COUNT(*) AS c FROM timeline;")[0]?.c || 0,
+          projects: queryAllObjects("SELECT COUNT(*) AS c FROM projects;")[0]?.c || 0,
+          contacts: queryAllObjects("SELECT COUNT(*) AS c FROM contacts;")[0]?.c || 0,
+          cv: queryAllObjects("SELECT COUNT(*) AS c FROM cv_files;")[0]?.c || 0
+        };
+        info.innerHTML =
+          "<strong>Engine:</strong> SQLite " + escapeHtml(state.sqliteVersion) + " (WebAssembly, sumber: <code>github.com/sqlite/sqlite</code>)<br>" +
+          "<strong>Penyimpanan:</strong> Persisten otomatis di IndexedDB browser<br>" +
+          "<strong>Ringkasan Data:</strong> " + counts.skills + " keahlian, " + counts.timeline + " timeline, " + counts.projects + " proyek, " + counts.contacts + " kontak, " + counts.cv + " file CV.";
+      } else {
+        info.innerHTML =
+          "<strong>Mode Offline:</strong> CDN SQLite WASM tidak terjangkau saat ini, sehingga data disimpan di <code>localStorage</code>. Hubungkan ke internet untuk mengaktifkan engine SQLite WASM penuh.";
+      }
+    }
+
+    function runSqlInspectorQuery(sqlText) {
+      const output = document.getElementById("sqlOutput");
+      if (state.engineMode !== "sqlite-wasm" || !state.db) {
+        output.textContent = "SQLite WASM belum aktif (sedang dalam mode offline fallback).";
+        return;
+      }
+      const trimmed = cleanStr(sqlText);
+      if (!/^select\b/i.test(trimmed)) {
+        output.textContent = "Inspector hanya menjalankan query SELECT (read-only) untuk keamanan data.";
+        return;
+      }
+      try {
+        const res = state.db.exec(trimmed);
+        if (!res.length) {
+          output.textContent = "(0 baris)";
+          return;
+        }
+        const rows = res[0].values.map((row) => {
+          const obj = {};
+          res[0].columns.forEach((col, i) => {
+            obj[col] = row[i];
+          });
+          return obj;
+        });
+        output.textContent = JSON.stringify(rows, null, 2);
+      } catch (err) {
+        output.textContent = "SQL Error: " + (err.message || err);
+      }
+    }
+
+    function copyProfilCode() {
+      const code = "const profil = " + JSON.stringify(profil, null, 2) + ";";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(
+          () => showToast("Kode const profil berhasil disalin ke clipboard."),
+          () => showToast("Gagal menyalin otomatis ke clipboard.", true)
+        );
+      } else {
+        showToast("Clipboard tidak didukung di browser ini.", true);
+      }
+    }
+
+    /* =====================================================================
+       11. MODAL HELPERS & EVENT LISTENERS
+       ===================================================================== */
+    function openModal(id) {
+      document.getElementById(id).classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+      if (!document.querySelector(".modal-backdrop:not(.hidden)")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    function bindEvents() {
+      syncThemeButton();
+
+      // Toggle tema
+      document.getElementById("btnToggleTheme").addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        setTheme(next, true);
+      });
+
+      // Buka modal
+      document.getElementById("btnOpenImportCv").addEventListener("click", () => openModal("modalImportCv"));
+      document.getElementById("btnEmptyImportCv").addEventListener("click", () => openModal("modalImportCv"));
+
+      function openEdit() {
+        populateEditModal();
+        openModal("modalEdit");
+      }
+      document.getElementById("btnOpenEdit").addEventListener("click", openEdit);
+      document.getElementById("btnEmptyEdit").addEventListener("click", openEdit);
+
+      function openDb() {
+        refreshDbInspector();
+        runSqlInspectorQuery(document.getElementById("sqlQueryInput").value);
+        openModal("modalDb");
+      }
+      document.getElementById("btnOpenDb").addEventListener("click", openDb);
+      document.getElementById("btnFooterDb").addEventListener("click", openDb);
+      document.getElementById("btnEmptyLoadDb").addEventListener("click", () => {
+        openDb();
+        document.getElementById("sqliteFileInput").click();
+      });
+
+      document.getElementById("btnFooterCopyProfil").addEventListener("click", copyProfilCode);
+      document.getElementById("btnCopyProfilCode").addEventListener("click", copyProfilCode);
+
+      // Tutup modal (tombol close, backdrop, tombol Escape)
+      document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+        btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+      });
+      document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+        backdrop.addEventListener("click", (e) => {
+          if (e.target === backdrop) closeModal(backdrop.id);
+        });
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          document.querySelectorAll(".modal-backdrop:not(.hidden)").forEach((m) => closeModal(m.id));
+        }
+      });
+
+      // Filter timeline
+      document.querySelectorAll(".timeline-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeTimelineFilter = btn.dataset.filter;
+          renderTimeline();
+        });
+      });
+
+      // Copy kontak non-link
+      document.getElementById("contactsList").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-copy-contact]");
+        if (!btn) return;
+        const val = btn.getAttribute("data-copy-contact");
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(val).then(() => showToast("Disalin: " + val));
+        }
+      });
+
+      // Tab di modal edit
+      document.querySelectorAll("[data-edit-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-edit-tab]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          document.querySelectorAll(".edit-tab-panel").forEach((panel) => {
+            panel.classList.toggle("hidden", panel.id !== btn.dataset.editTab);
+          });
+        });
+      });
+
+      // Upload foto sebagai Data URL
+      document.getElementById("inFotoUpload").addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (file.size > 2 * 1024 * 1024) {
+          showToast("Ukuran foto maksimal 2 MB.", true);
+          return;
+        }
+        const dataUrl = await readFileAsDataURL(file);
+        document.getElementById("inFoto").value = dataUrl;
+        showToast("Foto dimuat. Klik 'Simpan ke SQLite' untuk menyimpan.");
+      });
+
+      // Tambah baris repeater
+      document.getElementById("btnAddPendidikan").addEventListener("click", () => appendTimelineRow({ kategori: "pendidikan" }));
+      document.getElementById("btnAddPengalaman").addEventListener("click", () => appendTimelineRow({ kategori: "pengalaman" }));
+      document.getElementById("btnAddProyek").addEventListener("click", () => appendProjectRow({}));
+      document.getElementById("btnAddKontak").addEventListener("click", () => appendContactRow({}));
+
+      // Submit form edit profil
+      document.getElementById("editProfileForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const pendidikan = [];
+        const pengalaman = [];
+        document.querySelectorAll("#timelineRepeater .repeater-card").forEach((card) => {
+          const item = {
+            judul: cleanStr(card.querySelector(".f-judul").value),
+            institusi: cleanStr(card.querySelector(".f-institusi").value),
+            periode: cleanStr(card.querySelector(".f-periode").value),
+            deskripsi: cleanStr(card.querySelector(".f-deskripsi").value)
+          };
+          if (!item.judul && !item.institusi) return;
+          if (card.querySelector(".f-kategori").value === "pendidikan") pendidikan.push(item);
+          else pengalaman.push(item);
+        });
+
+        const proyek = [];
+        document.querySelectorAll("#projectsRepeater .repeater-card").forEach((card) => {
+          const item = {
+            judul: cleanStr(card.querySelector(".f-judul").value),
+            deskripsi: cleanStr(card.querySelector(".f-deskripsi").value),
+            link: cleanStr(card.querySelector(".f-link").value)
+          };
+          if (item.judul || item.deskripsi || item.link) proyek.push(item);
+        });
+
+        const kontak = [];
+        document.querySelectorAll("#contactsRepeater .repeater-card").forEach((card) => {
+          const item = {
+            label: cleanStr(card.querySelector(".f-label").value) || "Kontak",
+            value: cleanStr(card.querySelector(".f-value").value),
+            url: cleanStr(card.querySelector(".f-url").value)
+          };
+          if (item.value || item.url) kontak.push(item);
+        });
+
+        applyDataToProfilObject({
+          namaLengkap: document.getElementById("inNamaLengkap").value,
+          namaPanggilan: document.getElementById("inNamaPanggilan").value,
+          peran: document.getElementById("inPeran").value,
+          lokasi: document.getElementById("inLokasi").value,
+          tagline: document.getElementById("inTagline").value,
+          tentang: document.getElementById("inTentang").value,
+          foto: document.getElementById("inFoto").value,
+          keahlian: document.getElementById("inKeahlian").value.split(",").map(cleanStr).filter(Boolean),
+          pendidikan,
+          pengalaman,
+          proyek,
+          kontak
+        });
+
+        await saveStateToDatabase();
+        renderAll();
+        closeModal("modalEdit");
+        showToast("Profil berhasil disimpan ke SQLite.");
+      });
+
+      // Import CV dropzone & file input
+      const dropzone = document.getElementById("cvDropzone");
+      const cvInput = document.getElementById("cvFileInput");
+      dropzone.addEventListener("click", () => cvInput.click());
+      dropzone.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          cvInput.click();
+        }
+      });
+      dropzone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropzone.classList.add("dragover");
+      });
+      dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+      dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+        const file = e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) handleCvFile(file);
+      });
+      cvInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) handleCvFile(file);
+        cvInput.value = "";
+      });
+
+      // Template CV helper downloads
+      document.getElementById("btnDownloadTemplateTxt").addEventListener("click", () => {
+        const tpl = [
+          "Nama Lengkap: [Nama Lengkap Anda]",
+          "Nama Panggilan: [Panggilan]",
+          "Peran: [Peran / Status]",
+          "Lokasi: [Kota, Negara]",
+          "Tagline: [1 kalimat singkat tentang Anda]",
+          "",
+          "Tentang Saya",
+          "[Tulis 2-3 kalimat tentang latar belakang dan minat Anda.]",
+          "",
+          "Keahlian",
+          "HTML, CSS, JavaScript, SQLite",
+          "",
+          "Pendidikan",
+          "[Gelar / Jurusan] | [Nama Universitas / Sekolah] | [2021 - 2025] | [Deskripsi singkat]",
+          "",
+          "Pengalaman",
+          "[Posisi / Jabatan] | [Nama Perusahaan / Organisasi] | [2024 - Sekarang] | [Deskripsi singkat]",
+          "",
+          "Proyek",
+          "[Judul Proyek] | [Deskripsi singkat proyek] | [https://github.com/username/repo]",
+          "",
+          "Kontak",
+          "Email: [nama@email.com]",
+          "GitHub: [https://github.com/username]",
+          "Instagram: [@username]"
+        ].join("\n");
+        downloadBlob(new Blob([tpl], { type: "text/plain;charset=utf-8" }), "template-cv.txt");
+      });
+
+      document.getElementById("btnDownloadTemplateJson").addEventListener("click", () => {
+        const tpl = {
+          namaLengkap: "",
+          namaPanggilan: "",
+          peran: "",
+          lokasi: "",
+          tagline: "",
+          tentang: "",
+          keahlian: [],
+          pendidikan: [{ judul: "", institusi: "", periode: "", deskripsi: "" }],
+          pengalaman: [{ judul: "", institusi: "", periode: "", deskripsi: "" }],
+          proyek: [{ judul: "", deskripsi: "", link: "" }],
+          kontak: [{ label: "Email", value: "", url: "" }],
+          foto: ""
+        };
+        downloadBlob(new Blob([JSON.stringify(tpl, null, 2)], { type: "application/json;charset=utf-8" }), "template-cv.json");
+      });
+
+      // Aksi CV tersimpan
+      document.getElementById("btnViewCv").addEventListener("click", openCvPreview);
+      document.getElementById("btnDownloadCv").addEventListener("click", downloadStoredCv);
+      document.getElementById("btnModalDownloadCv").addEventListener("click", downloadStoredCv);
+      document.getElementById("btnDeleteCv").addEventListener("click", async () => {
+        state.cvFile = null;
+        await saveStateToDatabase();
+        renderAll();
+        closeModal("modalPreviewCv");
+        showToast("File CV dihapus dari database.");
+      });
+
+      // SQLite inspector actions
+      document.querySelectorAll(".sql-preset").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("sqlQueryInput").value = btn.dataset.sql;
+          runSqlInspectorQuery(btn.dataset.sql);
+        });
+      });
+      document.getElementById("btnRunSql").addEventListener("click", () => {
+        runSqlInspectorQuery(document.getElementById("sqlQueryInput").value);
+      });
+
+      document.getElementById("btnExportSqlite").addEventListener("click", () => {
+        if (state.engineMode !== "sqlite-wasm" || !state.db) {
+          showToast("SQLite WASM belum aktif.", true);
+          return;
+        }
+        const binary = state.db.export();
+        downloadBlob(new Blob([binary], { type: "application/x-sqlite3" }), "profil.sqlite");
+        showToast("Database profil.sqlite berhasil diekspor.");
+      });
+
+      document.getElementById("btnImportSqlite").addEventListener("click", () => {
+        document.getElementById("sqliteFileInput").click();
+      });
+
+      document.getElementById("sqliteFileInput").addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (state.engineMode !== "sqlite-wasm" || !state.SQL) {
+          showToast("SQLite WASM belum aktif untuk memuat file .sqlite.", true);
+          return;
+        }
+        try {
+          const buf = await readFileAsArrayBuffer(file);
+          const importedDb = new state.SQL.Database(new Uint8Array(buf));
+          importedDb.run(SCHEMA_SQL);
+          state.db = importedDb;
+          const loaded = readStateFromSqlite();
+          applyDataToProfilObject(loaded.profil);
+          state.cvFile = loaded.cvFile;
+          await idbSet(IDB_KEY, state.db.export());
+          renderAll();
+          refreshDbInspector();
+          showToast("File database " + file.name + " berhasil dimuat.");
+        } catch (err) {
+          showToast("File .sqlite tidak valid: " + (err.message || err), true);
+        }
+        e.target.value = "";
+      });
+
+      document.getElementById("btnResetDb").addEventListener("click", async () => {
+        if (!window.confirm("Hapus seluruh data profil, timeline, dan CV dari database SQLite lokal?")) return;
+        applyDataToProfilObject({});
+        state.cvFile = null;
+        if (state.engineMode === "sqlite-wasm" && state.SQL) {
+          state.db = new state.SQL.Database();
+          state.db.run(SCHEMA_SQL);
+        }
+        await idbDelete(IDB_KEY);
+        try { localStorage.removeItem(FALLBACK_KEY); } catch (e) {}
+        renderAll();
+        refreshDbInspector();
+        showToast("Database berhasil direset.");
+      });
+    }
+
+    // Inisialisasi saat DOM siap
+    document.addEventListener("DOMContentLoaded", () => {
+      bindEvents();
+      renderAll();
+      initDatabase();
+    });
+  </script>
+</body>
+</html>
