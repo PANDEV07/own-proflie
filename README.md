@@ -1,14 +1,14 @@
-# Portofolio — I Nyoman Rangga Pandy Aria
+# Portfolio — I Nyoman Rangga Pandy Aria
 
-Website portofolio pribadi bergaya **kartu identitas biru-kuning** yang dibangun dengan **HTML, CSS, dan JavaScript murni dalam satu file (`index.html`)** tanpa framework, terhubung ke GitHub (`PANDEV07`), SQLite WASM, dan Vercel.
+A personal portfolio website styled as a **blue-yellow digital ID card**, built with **pure single-file HTML, CSS, and JavaScript (`index.html`)** with zero frameworks, connected to GitHub (`PANDEV07`), SQLite WASM, and Vercel.
 
 - **Live Website:** https://own-proflie.vercel.app
 - **GitHub:** https://github.com/PANDEV07/own-proflie
 
-## Fitur Utama
-- **Kartu Identitas Portofolio (Biru-Kuning):** Foto profil, ringkasan peran, lokasi, statistik karir, dan akses cepat ke GitHub, LinkedIn, serta CV.
-- **Showcase Repositori GitHub (`@PANDEV07`):** Menampilkan repositori publik lengkap dengan tombol **Live Demo** & **Kode GitHub**, filter bahasa pemrograman, pencarian, dan sinkronisasi langsung dari GitHub API.
-- **Timeline Pendidikan, Pengalaman Kerja & Organisasi:** Riwayat karir profesional, pendidikan di ITB STIKOM Bali, serta pengalaman organisasi dengan tab filter.
-- **Pratinjau & Unduh CV PDF:** Menampilkan langsung `assets/I-Nyoman-Rangga-Pandy-Aria-resume.pdf` di halaman, lengkap dengan tombol unduh, layar penuh, dan fitur **Import CV Baru** (PDF/TXT/JSON).
-- **Mode Terang & Gelap Persisten:** Pilihan tema tersimpan otomatis di `localStorage` dan SQLite.
-- **Database SQLite (`sqlite/sqlite` via WASM):** Menyimpan profil, cache repositori GitHub, timeline, dan CV di IndexedDB browser dengan SQL Inspector serta export/import file `.sqlite`.
+## Key Features
+- **Blue-Yellow Portfolio ID Card:** Profile photo, role, location, career highlights, and quick links to GitHub, LinkedIn, and CV.
+- **GitHub Repository Showcase (`@PANDEV07`):** Displays public repositories with **Live Demo** & **GitHub Code** links, language filters, live search, and one-click sync with the GitHub API.
+- **Education & Experience Timeline:** Filterable timeline covering Work Experience, Education (ITB STIKOM Bali), and Organizational Leadership.
+- **Inline PDF CV Viewer & Importer:** Displays `assets/I-Nyoman-Rangga-Pandy-Aria-resume.pdf` directly on the page with Download PDF, Fullscreen view, and **Import New CV** (PDF/TXT/JSON).
+- **Persistent Light & Dark Mode:** Theme preference is saved across reloads in `localStorage` and SQLite.
+- **SQLite Database (`sqlite/sqlite` via WASM):** Stores profile data, GitHub repo cache, timeline, and imported CVs in browser IndexedDB with a built-in SQL Inspector and `.sqlite` export/import.
