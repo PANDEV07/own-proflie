@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kartu Identitas Profil</title>
-  <meta name="description" content="Website profil diri bergaya kartu identitas dengan palet biru-kuning, timeline pendidikan & pengalaman, SQLite, dan fitur import CV." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Crect x='8' y='12' width='48' height='8' rx='4' fill='%23facc15'/%3E%3Ccircle cx='22' cy='38' r='8' fill='%23ffffff'/%3E%3Crect x='35' y='32' width='20' height='4' rx='2' fill='%23ffffff'/%3E%3Crect x='35' y='40' width='14' height='4' rx='2' fill='%23fde047'/%3E%3C/svg%3E" />
+  <title>I Nyoman Rangga Pandy Aria — Portofolio &amp; CV</title>
+  <meta name="description" content="Portofolio resmi I Nyoman Rangga Pandy Aria — IT Administration, Technical Support, OTA Management, & Web Developer. Menampilkan repositori GitHub PANDEV07, timeline karir, dan CV." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Crect x='8' y='10' width='48' height='8' rx='4' fill='%23facc15'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='system-ui,sans-serif' font-size='24' font-weight='800' fill='%23ffffff'%3ERP%3C/text%3E%3C/svg%3E" />
 
-  <!-- Anti-FOUC: muat tema tersimpan sebelum halaman dirender -->
+  <!-- Anti-FOUC: terapkan tema tersimpan sebelum halaman dirender -->
   <script>
     (function () {
       try {
@@ -23,10 +23,10 @@
 
   <style>
     /* =====================================================================
-       PALET WARNA BIRU-KUNING (MODE TERANG & GELAP)
+       PALET BIRU-KUNING PORTOFOLIO (MODE TERANG & GELAP)
        ===================================================================== */
     :root {
-      --blue-950: #172554;
+      --blue-950: #0f1f4b;
       --blue-900: #1e3a8a;
       --blue-800: #1e40af;
       --blue-700: #1d4ed8;
@@ -44,10 +44,10 @@
       --yellow-950: #422006;
 
       --bg-page: #edf3fc;
-      --bg-pattern: rgba(29, 78, 216, 0.06);
+      --bg-dots: rgba(29, 78, 216, 0.06);
+      --nav-bg: rgba(255, 255, 255, 0.85);
       --surface: #ffffff;
       --surface-soft: #f8fafc;
-      --surface-elevated: #ffffff;
       --border: #dbe4f3;
       --border-strong: #bfdbfe;
 
@@ -55,50 +55,51 @@
       --text-secondary: #334155;
       --text-muted: #64748b;
 
-      --card-header-bg: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #2563eb 100%);
-      --card-shadow: 0 20px 50px -15px rgba(30, 58, 138, 0.22), 0 4px 16px -4px rgba(15, 23, 42, 0.08);
+      --hero-bg: linear-gradient(135deg, #172554 0%, #1e3a8a 48%, #1d4ed8 100%);
+      --card-shadow: 0 22px 52px -18px rgba(30, 58, 138, 0.22), 0 4px 16px -4px rgba(15, 23, 42, 0.06);
+      --soft-shadow: 0 10px 26px -14px rgba(30, 58, 138, 0.2);
+
       --pill-blue-bg: #dbeafe;
       --pill-blue-text: #1e40af;
       --pill-yellow-bg: #fef9c3;
       --pill-yellow-text: #854d0e;
       --danger: #dc2626;
       --danger-soft: #fee2e2;
-      --success: #15803d;
-      --success-soft: #dcfce7;
 
-      --radius-lg: 22px;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
       --radius-md: 14px;
       --radius-sm: 10px;
       --transition: 0.22s ease;
     }
 
     [data-theme="dark"] {
-      --bg-page: #091022;
-      --bg-pattern: rgba(96, 165, 250, 0.07);
-      --surface: #111b33;
-      --surface-soft: #162341;
-      --surface-elevated: #19284a;
-      --border: #24365e;
-      --border-strong: #324a7d;
+      --bg-page: #080f20;
+      --bg-dots: rgba(96, 165, 250, 0.07);
+      --nav-bg: rgba(12, 21, 42, 0.84);
+      --surface: #101b34;
+      --surface-soft: #162444;
+      --border: #233660;
+      --border-strong: #324c85;
 
       --text-primary: #f1f5f9;
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
 
-      --card-header-bg: linear-gradient(135deg, #0f1d45 0%, #1e3a8a 58%, #1d4ed8 100%);
-      --card-shadow: 0 24px 60px -16px rgba(2, 6, 23, 0.78), 0 6px 20px -4px rgba(2, 6, 23, 0.5);
+      --hero-bg: linear-gradient(135deg, #0b1533 0%, #172c69 52%, #1d4ed8 100%);
+      --card-shadow: 0 26px 64px -18px rgba(2, 6, 23, 0.8), 0 6px 22px -4px rgba(2, 6, 23, 0.55);
+      --soft-shadow: 0 14px 30px -16px rgba(2, 6, 23, 0.72);
+
       --pill-blue-bg: rgba(59, 130, 246, 0.2);
       --pill-blue-text: #93c5fd;
       --pill-yellow-bg: rgba(250, 204, 21, 0.16);
       --pill-yellow-text: #fde047;
       --danger: #f87171;
       --danger-soft: rgba(239, 68, 68, 0.16);
-      --success: #4ade80;
-      --success-soft: rgba(34, 197, 94, 0.16);
     }
 
     /* =====================================================================
-       RESET & BASE
+       BASE & RESET
        ===================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -106,6 +107,7 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 84px;
     }
 
     body {
@@ -114,14 +116,13 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background-color: var(--bg-page);
       background-image:
-        radial-gradient(circle at 12% 10%, rgba(250, 204, 21, 0.16), transparent 34%),
-        radial-gradient(circle at 88% 18%, rgba(37, 99, 235, 0.16), transparent 38%),
-        radial-gradient(var(--bg-pattern) 1.2px, transparent 1.2px);
+        radial-gradient(circle at 8% 6%, rgba(250, 204, 21, 0.16), transparent 30%),
+        radial-gradient(circle at 92% 14%, rgba(37, 99, 235, 0.18), transparent 36%),
+        radial-gradient(var(--bg-dots) 1.2px, transparent 1.2px);
       background-size: 100% 100%, 100% 100%, 24px 24px;
       color: var(--text-primary);
       line-height: 1.6;
       transition: background-color var(--transition), color var(--transition);
-      padding: 18px 16px 48px;
     }
 
     a {
@@ -154,76 +155,93 @@
     }
 
     /* =====================================================================
-       TOP ACTION BAR
+       STICKY PORTFOLIO NAVBAR
        ===================================================================== */
-    .page-shell {
-      width: 100%;
-      max-width: 940px;
-      margin: 0 auto;
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color var(--transition), border-color var(--transition);
     }
 
-    .topbar {
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 20px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 14px;
     }
 
-    .topbar-left,
-    .topbar-right {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .db-pill {
+    .brand {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      transition: border-color var(--transition), transform var(--transition), background-color var(--transition);
-    }
-
-    .db-pill:hover {
-      border-color: var(--blue-500);
-      transform: translateY(-1px);
-    }
-
-    .db-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--yellow-400);
-      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.28);
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 1rem;
+      color: var(--text-primary);
       flex-shrink: 0;
     }
 
-    .db-dot.ready {
-      background: #22c55e;
-      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.24);
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--hero-bg);
+      color: var(--yellow-300);
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 900;
+      border: 2px solid var(--yellow-400);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.26);
     }
 
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-link {
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .nav-link:hover {
+      background: var(--pill-blue-bg);
+      color: var(--pill-blue-text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      padding: 8px 14px;
+      padding: 9px 15px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-primary);
-      font-size: 0.875rem;
-      font-weight: 600;
+      font-size: 0.86rem;
+      font-weight: 700;
       transition: transform var(--transition), background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
       white-space: nowrap;
     }
@@ -234,9 +252,9 @@
     }
 
     .btn:focus-visible,
-    .db-pill:focus-visible,
-    .tab-btn:focus-visible,
-    .timeline-filter-btn:focus-visible {
+    .nav-link:focus-visible,
+    .filter-pill:focus-visible,
+    .tab-btn:focus-visible {
       outline: 2px solid var(--yellow-400);
       outline-offset: 2px;
     }
@@ -263,6 +281,18 @@
       border-color: var(--yellow-400);
     }
 
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.24);
+      border-color: var(--yellow-400);
+    }
+
     .btn-danger {
       background: var(--danger-soft);
       border-color: transparent;
@@ -274,91 +304,115 @@
     }
 
     .btn-sm {
-      padding: 6px 11px;
+      padding: 6px 12px;
       font-size: 0.8rem;
       border-radius: 8px;
     }
 
     /* =====================================================================
-       KARTU IDENTITAS (ID CARD)
+       MAIN CONTAINER
        ===================================================================== */
-    .id-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 26px 20px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* =====================================================================
+       HERO — KARTU IDENTITAS PORTOFOLIO (BIRU-KUNING)
+       ===================================================================== */
+    .id-hero-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      background: var(--hero-bg);
+      color: #ffffff;
       box-shadow: var(--card-shadow);
       overflow: hidden;
-      transition: background-color var(--transition), border-color var(--transition);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    .id-card-header {
-      position: relative;
-      background: var(--card-header-bg);
-      color: #ffffff;
-      padding: 20px 28px 28px;
-      overflow: hidden;
-    }
-
-    .id-card-header::before {
+    .id-hero-card::before {
       content: "";
       position: absolute;
       inset: 0;
       background-image:
-        radial-gradient(circle at 92% 16%, rgba(250, 204, 21, 0.28), transparent 34%),
-        radial-gradient(circle at 12% 95%, rgba(96, 165, 250, 0.25), transparent 36%);
+        radial-gradient(circle at 92% 14%, rgba(250, 204, 21, 0.26), transparent 32%),
+        radial-gradient(circle at 12% 90%, rgba(96, 165, 250, 0.25), transparent 38%),
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
       pointer-events: none;
     }
 
-    .id-card-header::after {
+    .id-hero-card::after {
       content: "";
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
       height: 5px;
-      background: linear-gradient(90deg, var(--yellow-400) 0%, var(--yellow-300) 50%, var(--yellow-500) 100%);
+      background: linear-gradient(90deg, var(--yellow-400), var(--yellow-300), var(--yellow-500));
     }
 
-    .lanyard-row {
+    .id-hero-inner {
       position: relative;
       z-index: 1;
+      padding: 22px 30px 30px;
+    }
+
+    .lanyard-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
-    .id-badge-label {
+    .badge-kicker {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       font-size: 0.72rem;
       font-weight: 800;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--yellow-300);
     }
 
     .lanyard-slot {
-      width: 66px;
+      width: 72px;
       height: 11px;
       border-radius: 999px;
-      background: rgba(9, 16, 34, 0.42);
+      background: rgba(8, 15, 32, 0.45);
       border: 1.5px solid rgba(255, 255, 255, 0.28);
       box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
       flex-shrink: 0;
     }
 
+    .id-chip-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .id-serial {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.76);
+      letter-spacing: 0.08em;
+    }
+
     .id-chip {
-      width: 34px;
-      height: 24px;
+      width: 36px;
+      height: 25px;
       border-radius: 6px;
       background: linear-gradient(135deg, #fde047 0%, #eab308 55%, #ca8a04 100%);
-      border: 1px solid rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.5);
       position: relative;
-      flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
 
     .id-chip::before,
@@ -377,26 +431,23 @@
       left: 0;
       right: 0;
       top: 50%;
-      height: 0;
       border-width: 1px 0 0 0;
     }
 
-    .identity-hero {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-wrap: wrap;
+    .hero-main {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 28px;
       align-items: center;
-      gap: 22px;
     }
 
     .photo-frame {
-      width: 112px;
-      height: 112px;
-      border-radius: 18px;
+      width: 150px;
+      height: 150px;
+      border-radius: 22px;
       padding: 4px;
-      background: linear-gradient(135deg, var(--yellow-400), #ffffff);
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.32);
+      background: linear-gradient(135deg, var(--yellow-400) 0%, #ffffff 55%, var(--yellow-500) 100%);
+      box-shadow: 0 16px 36px rgba(8, 15, 32, 0.42);
       flex-shrink: 0;
     }
 
@@ -404,37 +455,35 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 14px;
+      object-position: top center;
+      border-radius: 18px;
       display: block;
       background: var(--blue-900);
     }
 
-    .identity-meta {
-      flex: 1;
-      min-width: 220px;
+    .hero-copy {
+      min-width: 0;
     }
 
-    .name-row {
+    .hero-name-row {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       gap: 10px;
-      margin-bottom: 6px;
     }
 
-    .identity-name {
+    .hero-name {
       margin: 0;
-      font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+      font-size: clamp(1.65rem, 3.4vw, 2.35rem);
       font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.18;
-      color: #ffffff;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
     }
 
-    .nickname-badge {
+    .nickname-tag {
       display: inline-flex;
       align-items: center;
-      padding: 3px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       background: var(--yellow-400);
       color: var(--yellow-950);
@@ -442,122 +491,81 @@
       font-weight: 800;
     }
 
-    .meta-chips {
+    .hero-meta-row {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
-    .meta-chip {
+    .hero-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.24);
-      backdrop-filter: blur(6px);
       font-size: 0.84rem;
       font-weight: 600;
       color: #f8fafc;
     }
 
-    .identity-tagline {
-      margin: 12px 0 0;
+    .hero-tagline {
+      margin: 13px 0 0;
       font-size: 0.98rem;
       color: rgba(241, 245, 249, 0.92);
       max-width: 64ch;
     }
 
-    .cv-banner {
-      position: relative;
-      z-index: 1;
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-top: 18px;
+    }
+
+    .hero-stats {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat-box {
       padding: 10px 14px;
       border-radius: 12px;
-      background: rgba(15, 23, 42, 0.28);
-      border: 1px solid rgba(250, 204, 21, 0.4);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      background: rgba(8, 15, 32, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .cv-banner-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.86rem;
-      color: #f8fafc;
-      min-width: 0;
-    }
-
-    .cv-banner-info strong {
+    .stat-value {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 800;
       color: var(--yellow-300);
-      word-break: break-word;
+      line-height: 1.25;
     }
 
-    .cv-banner-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+    .stat-label {
+      display: block;
+      font-size: 0.76rem;
+      color: rgba(226, 232, 240, 0.85);
+      margin-top: 2px;
     }
 
     /* =====================================================================
-       BODY KARTU & SECTION
+       PORTFOLIO CONTENT CARDS
        ===================================================================== */
-    .id-card-body {
-      padding: 26px 28px 30px;
-      display: flex;
-      flex-direction: column;
-      gap: 26px;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 36px 20px;
-      border-radius: var(--radius-md);
-      background: var(--surface-soft);
-      border: 2px dashed var(--border-strong);
-    }
-
-    .empty-icon {
-      width: 56px;
-      height: 56px;
-      margin: 0 auto 14px;
-      border-radius: 16px;
-      background: var(--pill-blue-bg);
-      color: var(--pill-blue-text);
-      display: grid;
-      place-items: center;
-    }
-
-    .empty-state h2 {
-      margin: 0 0 8px;
-      font-size: 1.25rem;
-    }
-
-    .empty-state p {
-      margin: 0 auto 20px;
-      max-width: 52ch;
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-    }
-
-    .empty-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .section-block {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      box-shadow: var(--soft-shadow);
+      transition: background-color var(--transition), border-color var(--transition);
     }
 
     .section-head {
@@ -565,9 +573,16 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 10px;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
+    }
+
+    .section-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
 
     .section-title {
@@ -575,39 +590,65 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-size: 1.08rem;
+      font-size: 1.22rem;
       font-weight: 800;
-      color: var(--text-primary);
+      letter-spacing: -0.015em;
     }
 
-    .section-accent-bar {
+    .section-bar {
       width: 6px;
-      height: 20px;
+      height: 22px;
       border-radius: 999px;
       background: linear-gradient(180deg, var(--blue-600) 0%, var(--yellow-400) 100%);
       flex-shrink: 0;
     }
 
+    .section-subtitle {
+      margin: 0 0 0 16px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* About + Skills Grid */
+    .about-skills-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+    }
+
     .about-text {
       margin: 0;
+      font-size: 0.96rem;
       color: var(--text-secondary);
-      font-size: 0.97rem;
       white-space: pre-line;
     }
 
-    /* Keahlian */
-    .skills-grid {
+    .skills-group-title {
+      margin: 0 0 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .skills-wrap {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .skills-wrap:last-child {
+      margin-bottom: 0;
     }
 
     .skill-chip {
       display: inline-flex;
       align-items: center;
-      padding: 6px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 700;
       background: var(--pill-blue-bg);
       color: var(--pill-blue-text);
@@ -615,7 +656,7 @@
       transition: transform var(--transition), border-color var(--transition);
     }
 
-    .skill-chip:nth-child(3n) {
+    .skill-chip.soft {
       background: var(--pill-yellow-bg);
       color: var(--pill-yellow-text);
     }
@@ -625,36 +666,165 @@
       border-color: var(--blue-500);
     }
 
-    /* Timeline Pendidikan & Pengalaman */
-    .timeline-filters {
-      display: inline-flex;
-      gap: 6px;
-      background: var(--surface-soft);
-      padding: 4px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+    /* =====================================================================
+       GITHUB REPOSITORY SHOWCASE
+       ===================================================================== */
+    .repo-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
-    .timeline-filter-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      padding: 5px 11px;
-      border-radius: 7px;
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-secondary);
       font-size: 0.8rem;
       font-weight: 700;
-      transition: background-color var(--transition), color var(--transition);
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition);
     }
 
-    .timeline-filter-btn.active {
+    .filter-pill.active {
       background: var(--blue-700);
+      border-color: var(--blue-700);
       color: #ffffff;
     }
 
+    .repo-search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input,
+    .textarea,
+    .select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+    }
+
+    .input:focus,
+    .textarea:focus,
+    .select:focus {
+      outline: none;
+      border-color: var(--blue-500);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+    }
+
+    .repos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 14px;
+    }
+
+    .repo-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .repo-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--blue-500);
+      box-shadow: 0 14px 28px -18px rgba(29, 78, 216, 0.45);
+    }
+
+    .repo-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .repo-name {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .repo-slug {
+      display: block;
+      margin-top: 2px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .lang-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .lang-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .repo-desc {
+      margin: 10px 0 0;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .repo-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .repo-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    /* =====================================================================
+       TIMELINE PENDIDIKAN, PENGALAMAN & ORGANISASI
+       ===================================================================== */
     .timeline-list {
       position: relative;
       margin: 4px 0 0;
-      padding: 0 0 0 28px;
+      padding: 0 0 0 30px;
       list-style: none;
       display: flex;
       flex-direction: column;
@@ -664,7 +834,7 @@
     .timeline-list::before {
       content: "";
       position: absolute;
-      left: 9px;
+      left: 10px;
       top: 8px;
       bottom: 8px;
       width: 2.5px;
@@ -677,7 +847,7 @@
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 14px 16px;
+      padding: 16px 18px;
       transition: border-color var(--transition), transform var(--transition);
     }
 
@@ -688,8 +858,8 @@
 
     .timeline-dot {
       position: absolute;
-      left: -25px;
-      top: 18px;
+      left: -26px;
+      top: 20px;
       width: 14px;
       height: 14px;
       border-radius: 50%;
@@ -701,6 +871,11 @@
     .timeline-item.is-pengalaman .timeline-dot {
       background: var(--yellow-400);
       box-shadow: 0 0 0 2px var(--yellow-500);
+    }
+
+    .timeline-item.is-organisasi .timeline-dot {
+      background: #0ea5e9;
+      box-shadow: 0 0 0 2px #0284c7;
     }
 
     .timeline-top {
@@ -715,7 +890,6 @@
     .timeline-badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
       padding: 2px 9px;
       border-radius: 999px;
       font-size: 0.72rem;
@@ -732,23 +906,23 @@
     }
 
     .timeline-period {
-      font-size: 0.78rem;
+      font-size: 0.79rem;
       font-weight: 700;
       color: var(--text-muted);
     }
 
     .timeline-role {
       margin: 0;
-      font-size: 1rem;
+      font-size: 1.03rem;
       font-weight: 800;
       color: var(--text-primary);
     }
 
     .timeline-org {
       margin: 2px 0 0;
-      font-size: 0.88rem;
+      font-size: 0.89rem;
       font-weight: 600;
-      color: var(--blue-600);
+      color: var(--blue-700);
     }
 
     [data-theme="dark"] .timeline-org {
@@ -756,123 +930,150 @@
     }
 
     .timeline-desc {
-      margin: 8px 0 0;
+      margin: 10px 0 0;
       font-size: 0.9rem;
       color: var(--text-secondary);
       white-space: pre-line;
     }
 
-    /* Proyek */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-      gap: 14px;
+    /* =====================================================================
+       SECTION CV VIEWER (PRATINJAU PDF & UNDUH)
+       ===================================================================== */
+    .cv-viewer-wrap {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
     }
 
-    .project-card {
+    .cv-toolbar {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cv-file-meta {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .cv-frame {
+      width: 100%;
+      height: 680px;
+      border: 0;
+      display: block;
+      background: #1e293b;
+    }
+
+    .cv-text-fallback {
+      margin: 0;
+      padding: 18px;
+      max-height: 520px;
+      overflow: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      white-space: pre-wrap;
+      color: var(--text-primary);
+    }
+
+    /* =====================================================================
+       KONTAK
+       ===================================================================== */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
-      padding: 16px;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
       border-radius: var(--radius-md);
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      transition: transform var(--transition), border-color var(--transition), background-color var(--transition);
     }
 
-    .project-card:hover {
+    .contact-card:hover {
       transform: translateY(-2px);
-      border-color: var(--blue-500);
-      box-shadow: 0 10px 24px -14px rgba(29, 78, 216, 0.38);
-    }
-
-    .project-card h3 {
-      margin: 0 0 6px;
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--text-primary);
-    }
-
-    .project-card p {
-      margin: 0;
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-    }
-
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--blue-700);
-      width: fit-content;
-    }
-
-    [data-theme="dark"] .project-link {
-      color: var(--yellow-300);
-    }
-
-    .project-link:hover {
-      text-decoration: underline;
-    }
-
-    /* Kontak */
-    .contacts-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .contact-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 14px;
-      border-radius: 12px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      transition: border-color var(--transition), transform var(--transition), background-color var(--transition);
-    }
-
-    .contact-chip:hover {
       border-color: var(--yellow-500);
       background: var(--pill-blue-bg);
-      transform: translateY(-1px);
+    }
+
+    .contact-info {
+      min-width: 0;
     }
 
     .contact-label {
-      font-size: 0.74rem;
+      display: inline-block;
+      font-size: 0.7rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
       padding: 2px 7px;
       border-radius: 6px;
       background: var(--yellow-400);
       color: var(--yellow-950);
+      margin-bottom: 4px;
     }
 
-    /* Footer */
-    .page-footer {
-      margin-top: 18px;
+    .contact-value {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       FOOTER
+       ===================================================================== */
+    .site-footer {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px 36px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       font-size: 0.82rem;
       color: var(--text-muted);
-      padding: 0 4px;
     }
 
-    .footer-links {
+    .footer-tools {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 12px;
+    }
+
+    .db-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--yellow-400);
+      margin-right: 5px;
+    }
+
+    .db-dot.ready {
+      background: #22c55e;
     }
 
     .text-link-btn {
@@ -893,13 +1094,13 @@
     }
 
     /* =====================================================================
-       MODALS
+       MODALS (IMPORT CV, EDIT PROFIL, SQLITE INSPECTOR)
        ===================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 100;
-      background: rgba(9, 16, 34, 0.68);
+      z-index: 120;
+      background: rgba(8, 15, 32, 0.7);
       backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
@@ -909,19 +1110,15 @@
 
     .modal-dialog {
       width: 100%;
-      max-width: 680px;
+      max-width: 720px;
       max-height: 90vh;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
       display: flex;
       flex-direction: column;
       overflow: hidden;
-    }
-
-    .modal-dialog.wide {
-      max-width: 820px;
     }
 
     .modal-header {
@@ -930,13 +1127,13 @@
       justify-content: space-between;
       gap: 12px;
       padding: 16px 20px;
-      background: var(--card-header-bg);
+      background: var(--hero-bg);
       color: #ffffff;
     }
 
     .modal-header h2 {
       margin: 0;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 800;
     }
 
@@ -947,13 +1144,9 @@
       border: 1px solid rgba(255, 255, 255, 0.25);
       background: rgba(255, 255, 255, 0.12);
       color: #ffffff;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       display: grid;
       place-items: center;
-    }
-
-    .modal-close:hover {
-      background: rgba(255, 255, 255, 0.24);
     }
 
     .modal-body {
@@ -970,12 +1163,10 @@
       background: var(--surface-soft);
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: flex-end;
       gap: 10px;
     }
 
-    /* Tabs */
     .tabs-bar {
       display: flex;
       flex-wrap: wrap;
@@ -1000,7 +1191,6 @@
       color: #ffffff;
     }
 
-    /* Form Controls */
     .form-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1021,26 +1211,6 @@
       font-size: 0.8rem;
       font-weight: 700;
       color: var(--text-secondary);
-    }
-
-    .input,
-    .textarea,
-    .select {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text-primary);
-      font-size: 0.9rem;
-    }
-
-    .input:focus,
-    .textarea:focus,
-    .select:focus {
-      outline: none;
-      border-color: var(--blue-500);
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
     }
 
     .textarea {
@@ -1068,20 +1238,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
       font-size: 0.82rem;
       font-weight: 800;
       color: var(--text-secondary);
     }
 
-    /* Dropzone Import CV */
     .dropzone {
       border: 2px dashed var(--blue-500);
-      border-radius: 16px;
-      padding: 28px 18px;
+      border-radius: 14px;
+      padding: 26px 16px;
       text-align: center;
       background: var(--surface-soft);
-      transition: background-color var(--transition), border-color var(--transition);
       cursor: pointer;
     }
 
@@ -1092,12 +1259,12 @@
 
     .dropzone h3 {
       margin: 8px 0 4px;
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
     .dropzone p {
       margin: 0;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
     }
 
@@ -1105,7 +1272,7 @@
       display: flex;
       align-items: flex-start;
       gap: 9px;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       color: var(--text-secondary);
     }
 
@@ -1138,29 +1305,6 @@
       word-break: break-word;
     }
 
-    .cv-preview-frame {
-      width: 100%;
-      height: 62vh;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface-soft);
-    }
-
-    .cv-preview-text {
-      width: 100%;
-      max-height: 62vh;
-      overflow: auto;
-      margin: 0;
-      padding: 16px;
-      border-radius: 12px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.84rem;
-      white-space: pre-wrap;
-      color: var(--text-primary);
-    }
-
     /* Toast */
     .toast-stack {
       position: fixed;
@@ -1179,247 +1323,360 @@
       background: var(--blue-950);
       color: #ffffff;
       border-left: 4px solid var(--yellow-400);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
       font-size: 0.86rem;
       font-weight: 600;
-      animation: slideUp 0.22s ease;
     }
 
     .toast.error {
       border-left-color: #f87171;
     }
 
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* =====================================================================
+       RESPONSIVE MOBILE & TABLET
+       ===================================================================== */
+    @media (max-width: 860px) {
+      .about-skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nav-links {
+        display: none;
+      }
     }
 
-    /* =====================================================================
-       RESPONSIVE MOBILE
-       ===================================================================== */
     @media (max-width: 640px) {
-      body {
-        padding: 12px 10px 36px;
+      .nav-inner {
+        padding: 10px 14px;
       }
 
-      .id-card-header {
-        padding: 16px 18px 22px;
+      .container {
+        padding: 16px 12px 44px;
+        gap: 20px;
       }
 
-      .id-card-body {
-        padding: 20px 18px 24px;
-        gap: 22px;
+      .id-hero-inner {
+        padding: 18px 18px 24px;
+      }
+
+      .hero-main {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .photo-frame {
+        width: 116px;
+        height: 116px;
       }
 
       .lanyard-slot {
         display: none;
       }
 
-      .photo-frame {
-        width: 88px;
-        height: 88px;
+      .panel {
+        padding: 20px 16px;
+      }
+
+      .cv-frame {
+        height: 480px;
       }
 
       .form-grid {
         grid-template-columns: 1fr;
       }
 
-      .topbar {
-        justify-content: center;
-      }
-
-      .topbar-left,
-      .topbar-right {
-        justify-content: center;
+      .btn-hide-mobile-text span {
+        display: none;
       }
     }
   </style>
 </head>
 <body>
-  <div class="page-shell">
-    <!-- TOP BAR -->
-    <header class="topbar" aria-label="Navigasi utilitas">
-      <div class="topbar-left">
-        <button type="button" id="btnOpenDb" class="db-pill" title="Buka inspector & ekspor database SQLite">
-          <span id="dbStatusDot" class="db-dot" aria-hidden="true"></span>
-          <span id="dbStatusText">Memuat SQLite...</span>
-        </button>
-      </div>
-      <div class="topbar-right">
-        <button type="button" id="btnOpenImportCv" class="btn btn-accent">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          <span>Import CV</span>
-        </button>
-        <button type="button" id="btnOpenEdit" class="btn btn-primary">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
-          <span>Edit Profil</span>
-        </button>
-        <button type="button" id="btnToggleTheme" class="btn" aria-pressed="false" title="Ganti mode terang / gelap">
+  <!-- =====================================================================
+       NAVBAR PORTOFOLIO
+       ===================================================================== -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">RP</span>
+        <span id="navBrandName">Rangga Pandy</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi portofolio">
+        <a class="nav-link" href="#tentang">Tentang</a>
+        <a class="nav-link" href="#github">GitHub</a>
+        <a class="nav-link" href="#timeline">Timeline</a>
+        <a class="nav-link" href="#cv">CV</a>
+        <a class="nav-link" href="#kontak">Kontak</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a id="navDownloadCv" href="assets/I-Nyoman-Rangga-Pandy-Aria-resume.pdf" download="I-Nyoman-Rangga-Pandy-Aria-resume.pdf" class="btn btn-sm btn-accent">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Unduh CV</span>
+        </a>
+        <button type="button" id="btnToggleTheme" class="btn btn-sm btn-hide-mobile-text" aria-pressed="false" title="Ganti mode terang / gelap">
           <span id="themeIcon" aria-hidden="true"></span>
           <span id="themeLabel">Mode Gelap</span>
         </button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <!-- KARTU IDENTITAS UTAMA -->
-    <main class="id-card" aria-label="Kartu Identitas Profil">
-      <section class="id-card-header">
-        <div class="lanyard-row">
-          <span class="id-badge-label">
+  <main id="top" class="container">
+    <!-- ===================================================================
+         HERO — KARTU IDENTITAS DIGITAL (BIRU-KUNING)
+         =================================================================== -->
+    <section class="id-hero-card" aria-label="Kartu Identitas Portofolio">
+      <div class="id-hero-inner">
+        <div class="lanyard-bar">
+          <span class="badge-kicker">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M15 9h3"/><path d="M15 13h3"/><path d="M6.5 16c.8-1.4 2-2 2.5-2s1.7.6 2.5 2"/></svg>
-            <span>KARTU IDENTITAS</span>
+            <span>PORTFOLIO ID CARD</span>
           </span>
           <span class="lanyard-slot" aria-hidden="true"></span>
-          <span class="id-chip" title="Smart ID Badge" aria-hidden="true"></span>
+          <span class="id-chip-wrap">
+            <span class="id-serial" id="idSerialText">ID · PANDEV07</span>
+            <span class="id-chip" aria-hidden="true"></span>
+          </span>
         </div>
 
-        <div id="identityHero" class="identity-hero">
+        <div class="hero-main">
           <div id="photoWrap" class="photo-frame hidden">
-            <img id="profilePhoto" alt="Foto profil" />
+            <img id="profilePhoto" alt="Foto profil I Nyoman Rangga Pandy Aria" />
           </div>
-          <div class="identity-meta">
-            <div id="nameRow" class="name-row hidden">
-              <h1 id="profileFullName" class="identity-name"></h1>
-              <span id="profileNickName" class="nickname-badge hidden"></span>
+
+          <div class="hero-copy">
+            <div id="nameRow" class="hero-name-row hidden">
+              <h1 id="profileFullName" class="hero-name"></h1>
+              <span id="profileNickName" class="nickname-tag hidden"></span>
             </div>
-            <div id="metaChips" class="meta-chips hidden">
-              <span id="profileRole" class="meta-chip hidden"></span>
-              <span id="profileLocation" class="meta-chip hidden"></span>
+
+            <div id="metaChips" class="hero-meta-row hidden">
+              <span id="profileRole" class="hero-pill hidden"></span>
+              <span id="profileLocation" class="hero-pill hidden"></span>
             </div>
-            <p id="profileTagline" class="identity-tagline hidden"></p>
+
+            <p id="profileTagline" class="hero-tagline hidden"></p>
+
+            <div class="hero-cta-row">
+              <a href="#github" class="btn btn-accent">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                <span>Lihat Repositori GitHub</span>
+              </a>
+              <a href="#cv" class="btn btn-glass">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <span>Lihat CV</span>
+              </a>
+              <a id="heroLinkedinBtn" href="https://www.linkedin.com/in/pandy-aria-a02a57265" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
+                <span>LinkedIn</span>
+              </a>
+              <a id="heroGithubBtn" href="https://github.com/PANDEV07" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
+                <span>@PANDEV07</span>
+              </a>
+            </div>
           </div>
         </div>
 
-        <!-- Banner CV tersimpan di SQLite -->
-        <div id="cvBanner" class="cv-banner hidden">
-          <div class="cv-banner-info">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-            <div>
-              <span>CV Tersimpan: </span>
-              <strong id="cvFileName"></strong>
-              <span id="cvFileMeta"></span>
-            </div>
+        <div class="hero-stats" aria-label="Ringkasan profil">
+          <div class="stat-box">
+            <span class="stat-value" id="statRepos">8</span>
+            <span class="stat-label">Repositori Publik GitHub</span>
           </div>
-          <div class="cv-banner-actions">
-            <button type="button" id="btnViewCv" class="btn btn-sm btn-accent">Lihat CV</button>
-            <button type="button" id="btnDownloadCv" class="btn btn-sm">Unduh CV</button>
+          <div class="stat-box">
+            <span class="stat-value" id="statExp">3</span>
+            <span class="stat-label">Pengalaman Kerja</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="statOrg">4</span>
+            <span class="stat-label">Pengalaman Organisasi</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="statEdu">3.49</span>
+            <span class="stat-label">IPK · ITB STIKOM Bali</span>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <div class="id-card-body">
-        <!-- Empty state saat seluruh objek profil masih kosong -->
-        <section id="emptyState" class="empty-state hidden" aria-live="polite">
-          <div class="empty-icon" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          </div>
-          <h2>Belum Ada Data Profil</h2>
-          <p>
-            Sesuai aturan, bagian yang kosong disembunyikan tanpa data karangan.
-            Mulai dengan mengimpor file CV (PDF, TXT, atau JSON), mengisi form profil,
-            atau memuat file database <code>.sqlite</code> Anda.
-          </p>
-          <div class="empty-actions">
-            <button type="button" id="btnEmptyImportCv" class="btn btn-accent">Import CV (PDF / TXT / JSON)</button>
-            <button type="button" id="btnEmptyEdit" class="btn btn-primary">Isi Data Profil</button>
-            <button type="button" id="btnEmptyLoadDb" class="btn">Muat File .sqlite</button>
-          </div>
-        </section>
+    <!-- ===================================================================
+         SECTION 1: TENTANG SAYA & KEAHLIAN
+         =================================================================== -->
+    <section id="tentang" class="panel">
+      <div class="section-head">
+        <div class="section-title-group">
+          <h2 class="section-title"><span class="section-bar" aria-hidden="true"></span>Tentang Saya &amp; Keahlian</h2>
+          <p class="section-subtitle">Ringkasan profil profesional dan kompetensi utama dari CV</p>
+        </div>
+      </div>
 
-        <!-- Tentang Saya -->
-        <section id="sectionAbout" class="section-block hidden">
-          <div class="section-head">
-            <h2 class="section-title"><span class="section-accent-bar" aria-hidden="true"></span>Tentang Saya</h2>
-          </div>
+      <div class="about-skills-grid">
+        <div id="aboutCol">
           <p id="profileAbout" class="about-text"></p>
-        </section>
+        </div>
 
-        <!-- Keahlian -->
-        <section id="sectionSkills" class="section-block hidden">
-          <div class="section-head">
-            <h2 class="section-title"><span class="section-accent-bar" aria-hidden="true"></span>Keahlian</h2>
+        <div id="skillsCol">
+          <div id="hardSkillsBlock" class="hidden">
+            <h3 class="skills-group-title">Hard Skills</h3>
+            <div id="hardSkillsList" class="skills-wrap"></div>
           </div>
-          <div id="skillsList" class="skills-grid"></div>
-        </section>
-
-        <!-- Timeline Riwayat Pendidikan & Pengalaman -->
-        <section id="sectionTimeline" class="section-block hidden">
-          <div class="section-head">
-            <h2 class="section-title"><span class="section-accent-bar" aria-hidden="true"></span>Riwayat Pendidikan &amp; Pengalaman</h2>
-            <div id="timelineFilters" class="timeline-filters hidden" role="tablist" aria-label="Filter timeline">
-              <button type="button" class="timeline-filter-btn active" data-filter="all" role="tab" aria-selected="true">Semua</button>
-              <button type="button" class="timeline-filter-btn" data-filter="pendidikan" role="tab" aria-selected="false">Pendidikan</button>
-              <button type="button" class="timeline-filter-btn" data-filter="pengalaman" role="tab" aria-selected="false">Pengalaman</button>
-            </div>
+          <div id="softSkillsBlock" class="hidden">
+            <h3 class="skills-group-title">Soft Skills</h3>
+            <div id="softSkillsList" class="skills-wrap"></div>
           </div>
-          <ol id="timelineList" class="timeline-list"></ol>
-        </section>
-
-        <!-- Proyek -->
-        <section id="sectionProjects" class="section-block hidden">
-          <div class="section-head">
-            <h2 class="section-title"><span class="section-accent-bar" aria-hidden="true"></span>Proyek</h2>
-          </div>
-          <div id="projectsGrid" class="projects-grid"></div>
-        </section>
-
-        <!-- Kontak -->
-        <section id="sectionContacts" class="section-block hidden">
-          <div class="section-head">
-            <h2 class="section-title"><span class="section-accent-bar" aria-hidden="true"></span>Kontak</h2>
-          </div>
-          <div id="contactsList" class="contacts-grid"></div>
-        </section>
+        </div>
       </div>
-    </main>
+    </section>
 
-    <!-- FOOTER -->
-    <footer class="page-footer">
-      <span id="footerSummary">Kartu Identitas Profil • SQLite WASM</span>
-      <div class="footer-links">
-        <button type="button" id="btnFooterDb" class="text-link-btn">Database SQLite</button>
-        <button type="button" id="btnFooterCopyProfil" class="text-link-btn">Salin Objek profil</button>
+    <!-- ===================================================================
+         SECTION 2: REPOSITORI GITHUB (@PANDEV07)
+         =================================================================== -->
+    <section id="github" class="panel">
+      <div class="section-head">
+        <div class="section-title-group">
+          <h2 class="section-title"><span class="section-bar" aria-hidden="true"></span>Repositori GitHub</h2>
+          <p class="section-subtitle" id="githubSyncSubtitle">Menampilkan proyek publik dari github.com/PANDEV07</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" id="btnSyncGithub" class="btn btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            <span>Sinkronkan GitHub</span>
+          </button>
+          <a id="btnOpenGithubProfile" href="https://github.com/PANDEV07?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+            <span>Buka Semua di GitHub</span>
+          </a>
+        </div>
       </div>
-    </footer>
-  </div>
+
+      <div class="repo-toolbar">
+        <div id="repoLangFilters" class="filter-pills" role="tablist" aria-label="Filter bahasa pemrograman"></div>
+        <div class="repo-search-box">
+          <label for="repoSearchInput" class="sr-only">Cari repositori</label>
+          <input id="repoSearchInput" class="input" type="search" placeholder="Cari repositori..." />
+        </div>
+      </div>
+
+      <div id="reposGrid" class="repos-grid"></div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 3: TIMELINE PENDIDIKAN, PENGALAMAN & ORGANISASI
+         =================================================================== -->
+    <section id="timeline" class="panel hidden">
+      <div class="section-head">
+        <div class="section-title-group">
+          <h2 class="section-title"><span class="section-bar" aria-hidden="true"></span>Riwayat Pendidikan &amp; Pengalaman</h2>
+          <p class="section-subtitle">Perjalanan karir profesional, pendidikan, dan organisasi</p>
+        </div>
+        <div id="timelineFilters" class="filter-pills" role="tablist" aria-label="Filter timeline">
+          <button type="button" class="filter-pill active" data-tfilter="all" role="tab" aria-selected="true">Semua</button>
+          <button type="button" class="filter-pill" data-tfilter="pengalaman" role="tab" aria-selected="false">Pengalaman Kerja</button>
+          <button type="button" class="filter-pill" data-tfilter="pendidikan" role="tab" aria-selected="false">Pendidikan</button>
+          <button type="button" class="filter-pill" data-tfilter="organisasi" role="tab" aria-selected="false">Organisasi</button>
+        </div>
+      </div>
+
+      <ol id="timelineList" class="timeline-list"></ol>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 4: CURRICULUM VITAE (PRATINJAU PDF, UNDUH, & IMPORT CV)
+         =================================================================== -->
+    <section id="cv" class="panel">
+      <div class="section-head">
+        <div class="section-title-group">
+          <h2 class="section-title"><span class="section-bar" aria-hidden="true"></span>Curriculum Vitae (CV)</h2>
+          <p class="section-subtitle">Pratinjau langsung dokumen CV PDF, unduh, atau perbarui melalui Import CV</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" id="btnOpenImportCv" class="btn btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Import CV Baru</span>
+          </button>
+          <a id="btnOpenCvNewTab" href="assets/I-Nyoman-Rangga-Pandy-Aria-resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+            <span>Buka Layar Penuh</span>
+          </a>
+          <a id="btnDownloadCvMain" href="assets/I-Nyoman-Rangga-Pandy-Aria-resume.pdf" download="I-Nyoman-Rangga-Pandy-Aria-resume.pdf" class="btn btn-sm btn-accent">
+            <span>Unduh PDF</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="cv-viewer-wrap">
+        <div class="cv-toolbar">
+          <div class="cv-file-meta">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span id="cvFileTitle">I-Nyoman-Rangga-Pandy-Aria-resume.pdf</span>
+          </div>
+          <span id="cvSourceTag" style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">Dokumen CV Resmi</span>
+        </div>
+        <div id="cvPreviewContainer"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 5: KONTAK
+         =================================================================== -->
+    <section id="kontak" class="panel hidden">
+      <div class="section-head">
+        <div class="section-title-group">
+          <h2 class="section-title"><span class="section-bar" aria-hidden="true"></span>Kontak &amp; Jejaring</h2>
+          <p class="section-subtitle">Terbuka untuk kolaborasi, diskusi IT, dan peluang profesional</p>
+        </div>
+      </div>
+      <div id="contactsGrid" class="contacts-grid"></div>
+    </section>
+  </main>
 
   <!-- =====================================================================
-       MODAL 1: IMPORT CV
+       FOOTER & UTILITAS SQLITE / EDIT
+       ===================================================================== -->
+  <footer class="site-footer">
+    <span id="footerCopyright">&copy; 2026 I Nyoman Rangga Pandy Aria · Portofolio Kartu Identitas</span>
+    <div class="footer-tools">
+      <button type="button" id="btnOpenDb" class="text-link-btn" title="Buka SQLite Inspector & Export .sqlite">
+        <span id="dbStatusDot" class="db-dot" aria-hidden="true"></span>
+        <span id="dbStatusText">SQLite WASM</span>
+      </button>
+      <button type="button" id="btnOpenEdit" class="text-link-btn">Edit Profil</button>
+      <button type="button" id="btnFooterImportCv" class="text-link-btn">Import CV</button>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL 1: IMPORT CV (PDF / TXT / JSON)
        ===================================================================== -->
   <div id="modalImportCv" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalImportCvTitle">
     <div class="modal-dialog">
       <div class="modal-header">
-        <h2 id="modalImportCvTitle">Import CV (PDF / TXT / JSON)</h2>
+        <h2 id="modalImportCvTitle">Import CV Baru (PDF / TXT / JSON)</h2>
         <button type="button" class="modal-close" data-close-modal="modalImportCv" aria-label="Tutup">&times;</button>
       </div>
       <div class="modal-body">
         <div id="cvDropzone" class="dropzone" tabindex="0" role="button" aria-label="Pilih atau jatuhkan file CV">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          <h3>Klik untuk memilih atau tarik file CV ke sini</h3>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <h3>Klik atau tarik file CV terbaru Anda ke sini</h3>
           <p>Mendukung <strong>.pdf</strong>, <strong>.txt</strong>, <strong>.md</strong>, dan <strong>.json</strong> (maks. 8 MB)</p>
           <input type="file" id="cvFileInput" class="sr-only" accept=".pdf,.txt,.md,.json,application/pdf,text/plain,application/json" />
         </div>
 
         <label class="check-row">
           <input type="checkbox" id="chkAutoParseCv" checked />
-          <span>Otomatis ekstrak isi CV untuk mengisi data <code>profil</code>, keahlian, proyek, kontak, dan timeline pendidikan/pengalaman.</span>
+          <span>Otomatis ekstrak teks CV untuk memperbarui data profil &amp; timeline.</span>
         </label>
         <label class="check-row">
           <input type="checkbox" id="chkStoreCvFile" checked />
-          <span>Simpan file CV ke database SQLite agar bisa dilihat &amp; diunduh langsung dari kartu profil.</span>
+          <span>Simpan file CV ke database SQLite &amp; tampilkan langsung di bagian pratinjau CV.</span>
         </label>
 
         <div id="cvImportStatus" class="info-box hidden" aria-live="polite"></div>
-
-        <div class="info-box">
-          <strong>Tips format CV:</strong> Anda bisa mengunggah CV PDF asli Anda, atau mencoba format teks/JSON terstruktur.
-          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
-            <button type="button" id="btnDownloadTemplateTxt" class="btn btn-sm">Unduh Template CV (.txt)</button>
-            <button type="button" id="btnDownloadTemplateJson" class="btn btn-sm">Unduh Template CV (.json)</button>
-          </div>
-        </div>
       </div>
       <div class="modal-footer">
+        <button type="button" id="btnRestoreDefaultCv" class="btn btn-sm">Kembalikan CV Bawaan</button>
         <button type="button" class="btn" data-close-modal="modalImportCv">Tutup</button>
       </div>
     </div>
@@ -1429,77 +1686,77 @@
        MODAL 2: EDIT PROFIL
        ===================================================================== -->
   <div id="modalEdit" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalEditTitle">
-    <div class="modal-dialog wide">
+    <div class="modal-dialog">
       <div class="modal-header">
-        <h2 id="modalEditTitle">Edit Data Profil (Simpan ke SQLite)</h2>
+        <h2 id="modalEditTitle">Edit Data Portofolio (Simpan ke SQLite)</h2>
         <button type="button" class="modal-close" data-close-modal="modalEdit" aria-label="Tutup">&times;</button>
       </div>
       <form id="editProfileForm" class="modal-body">
         <div class="tabs-bar" role="tablist">
           <button type="button" class="tab-btn active" data-edit-tab="tabIdentitas">Identitas &amp; Keahlian</button>
-          <button type="button" class="tab-btn" data-edit-tab="tabTimeline">Timeline (Pendidikan &amp; Pengalaman)</button>
-          <button type="button" class="tab-btn" data-edit-tab="tabProyekKontak">Proyek &amp; Kontak</button>
+          <button type="button" class="tab-btn" data-edit-tab="tabTimeline">Timeline</button>
+          <button type="button" class="tab-btn" data-edit-tab="tabKontak">Kontak &amp; GitHub</button>
         </div>
 
-        <!-- TAB 1: IDENTITAS -->
         <div id="tabIdentitas" class="edit-tab-panel">
           <div class="form-grid">
             <div class="field">
               <label for="inNamaLengkap">Nama Lengkap</label>
-              <input id="inNamaLengkap" class="input" type="text" placeholder="Contoh: Budi Santoso" />
+              <input id="inNamaLengkap" class="input" type="text" />
             </div>
             <div class="field">
               <label for="inNamaPanggilan">Nama Panggilan</label>
-              <input id="inNamaPanggilan" class="input" type="text" placeholder="Contoh: Budi" />
+              <input id="inNamaPanggilan" class="input" type="text" />
             </div>
             <div class="field">
               <label for="inPeran">Peran / Status</label>
-              <input id="inPeran" class="input" type="text" placeholder="Contoh: Mahasiswa, Web Developer" />
+              <input id="inPeran" class="input" type="text" />
             </div>
             <div class="field">
               <label for="inLokasi">Lokasi</label>
-              <input id="inLokasi" class="input" type="text" placeholder="Contoh: Jakarta, Indonesia" />
+              <input id="inLokasi" class="input" type="text" />
             </div>
             <div class="field full">
-              <label for="inTagline">Tagline (1 kalimat)</label>
-              <input id="inTagline" class="input" type="text" placeholder="Kalimat singkat tentang fokus atau misi Anda" />
+              <label for="inTagline">Tagline</label>
+              <input id="inTagline" class="input" type="text" />
             </div>
             <div class="field full">
-              <label for="inTentang">Tentang Saya (2–3 kalimat)</label>
-              <textarea id="inTentang" class="textarea" placeholder="Ceritakan secara singkat latar belakang dan minat Anda"></textarea>
+              <label for="inTentang">Tentang Saya</label>
+              <textarea id="inTentang" class="textarea"></textarea>
             </div>
             <div class="field full">
-              <label for="inKeahlian">Keahlian (pisahkan dengan koma)</label>
-              <input id="inKeahlian" class="input" type="text" placeholder="Contoh: HTML, CSS, JavaScript, SQLite, UI Design" />
+              <label for="inHardSkills">Hard Skills (pisahkan dengan koma)</label>
+              <input id="inHardSkills" class="input" type="text" />
+            </div>
+            <div class="field full">
+              <label for="inSoftSkills">Soft Skills (pisahkan dengan koma)</label>
+              <input id="inSoftSkills" class="input" type="text" />
             </div>
             <div class="field">
-              <label for="inFoto">Foto (nama file lokal atau URL, opsional)</label>
-              <input id="inFoto" class="input" type="text" placeholder="Contoh: foto.jpg atau https://..." />
+              <label for="inFoto">Foto (path / URL)</label>
+              <input id="inFoto" class="input" type="text" />
             </div>
             <div class="field">
-              <label for="inFotoUpload">Atau unggah file foto (opsional)</label>
+              <label for="inFotoUpload">Atau unggah foto baru</label>
               <input id="inFotoUpload" class="input" type="file" accept="image/*" />
             </div>
           </div>
         </div>
 
-        <!-- TAB 2: TIMELINE -->
         <div id="tabTimeline" class="edit-tab-panel hidden">
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-            <button type="button" id="btnAddPendidikan" class="btn btn-sm btn-primary">+ Tambah Pendidikan</button>
-            <button type="button" id="btnAddPengalaman" class="btn btn-sm btn-accent">+ Tambah Pengalaman</button>
+            <button type="button" id="btnAddPengalaman" class="btn btn-sm btn-accent">+ Pengalaman Kerja</button>
+            <button type="button" id="btnAddPendidikan" class="btn btn-sm btn-primary">+ Pendidikan</button>
+            <button type="button" id="btnAddOrganisasi" class="btn btn-sm">+ Organisasi</button>
           </div>
           <div id="timelineRepeater" class="repeater-list"></div>
         </div>
 
-        <!-- TAB 3: PROYEK & KONTAK -->
-        <div id="tabProyekKontak" class="edit-tab-panel hidden">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-            <strong>Daftar Proyek</strong>
-            <button type="button" id="btnAddProyek" class="btn btn-sm btn-primary">+ Tambah Proyek</button>
+        <div id="tabKontak" class="edit-tab-panel hidden">
+          <div class="field" style="margin-bottom:14px;">
+            <label for="inGithubUser">Username GitHub (untuk sinkronisasi repositori)</label>
+            <input id="inGithubUser" class="input" type="text" placeholder="PANDEV07" />
           </div>
-          <div id="projectsRepeater" class="repeater-list" style="margin-bottom:18px;"></div>
-
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
             <strong>Daftar Kontak</strong>
             <button type="button" id="btnAddKontak" class="btn btn-sm btn-accent">+ Tambah Kontak</button>
@@ -1518,7 +1775,7 @@
        MODAL 3: DATABASE SQLITE INSPECTOR
        ===================================================================== -->
   <div id="modalDb" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalDbTitle">
-    <div class="modal-dialog wide">
+    <div class="modal-dialog">
       <div class="modal-header">
         <h2 id="modalDbTitle">Database SQLite (sqlite/sqlite via WASM)</h2>
         <button type="button" class="modal-close" data-close-modal="modalDb" aria-label="Tutup">&times;</button>
@@ -1527,25 +1784,24 @@
         <div id="dbInfoBox" class="info-box">Memeriksa status SQLite...</div>
 
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <button type="button" id="btnExportSqlite" class="btn btn-sm btn-primary">Export File .sqlite</button>
-          <button type="button" id="btnImportSqlite" class="btn btn-sm btn-accent">Import File .sqlite</button>
+          <button type="button" id="btnExportSqlite" class="btn btn-sm btn-primary">Export .sqlite</button>
+          <button type="button" id="btnImportSqlite" class="btn btn-sm btn-accent">Import .sqlite</button>
           <input type="file" id="sqliteFileInput" class="sr-only" accept=".sqlite,.db,.sqlite3" />
           <button type="button" id="btnCopyProfilCode" class="btn btn-sm">Salin Kode const profil</button>
-          <button type="button" id="btnResetDb" class="btn btn-sm btn-danger">Reset Data</button>
+          <button type="button" id="btnResetDb" class="btn btn-sm btn-danger">Reset ke Data Bawaan</button>
         </div>
 
         <div class="field">
-          <label for="sqlQueryInput">SQL Inspector (SELECT untuk memeriksa isi tabel SQLite)</label>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <label for="sqlQueryInput">SQL Inspector (SELECT read-only)</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
             <button type="button" class="btn btn-sm sql-preset" data-sql="SELECT * FROM profile;">profile</button>
+            <button type="button" class="btn btn-sm sql-preset" data-sql="SELECT name, language, homepage FROM github_repos ORDER BY updated_at DESC;">github_repos</button>
+            <button type="button" class="btn btn-sm sql-preset" data-sql="SELECT kategori, judul, institusi, periode FROM timeline ORDER BY sort_order;">timeline</button>
             <button type="button" class="btn btn-sm sql-preset" data-sql="SELECT * FROM skills ORDER BY sort_order;">skills</button>
-            <button type="button" class="btn btn-sm sql-preset" data-sql="SELECT * FROM timeline ORDER BY sort_order;">timeline</button>
-            <button type="button" class="btn btn-sm sql-preset" data-sql="SELECT * FROM projects ORDER BY sort_order;">projects</button>
-            <button type="button" class="btn btn-sm sql-preset" data-sql="SELECT * FROM contacts ORDER BY sort_order;">contacts</button>
-            <button type="button" class="btn btn-sm sql-preset" data-sql="SELECT id, filename, mime_type, size_bytes, uploaded_at FROM cv_files;">cv_files</button>
+            <button type="button" class="btn btn-sm sql-preset" data-sql="SELECT id, filename, mime_type, size_bytes FROM cv_files;">cv_files</button>
           </div>
           <div style="display:flex;gap:8px;">
-            <input id="sqlQueryInput" class="input" type="text" value="SELECT sqlite_version() AS versi_sqlite;" />
+            <input id="sqlQueryInput" class="input" style="flex:1;" type="text" value="SELECT name, language, homepage FROM github_repos ORDER BY updated_at DESC;" />
             <button type="button" id="btnRunSql" class="btn btn-primary">Jalankan</button>
           </div>
         </div>
@@ -1557,74 +1813,222 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL 4: PRATINJAU CV
-       ===================================================================== -->
-  <div id="modalPreviewCv" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalPreviewCvTitle">
-    <div class="modal-dialog wide">
-      <div class="modal-header">
-        <h2 id="modalPreviewCvTitle">Pratinjau CV Tersimpan</h2>
-        <button type="button" class="modal-close" data-close-modal="modalPreviewCv" aria-label="Tutup">&times;</button>
-      </div>
-      <div class="modal-body" id="cvPreviewBody"></div>
-      <div class="modal-footer">
-        <button type="button" id="btnDeleteCv" class="btn btn-danger">Hapus CV</button>
-        <button type="button" id="btnModalDownloadCv" class="btn btn-accent">Unduh CV</button>
-        <button type="button" class="btn" data-close-modal="modalPreviewCv">Tutup</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- TOAST NOTIFICATIONS -->
+  <!-- TOASTS -->
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
   <!-- =====================================================================
-       SCRIPT UTAMA (VANILLA JS + SQLITE WASM + CV PARSER)
+       SCRIPT UTAMA (VANILLA JS + GITHUB API + SQLITE WASM + CV PARSER)
        ===================================================================== -->
   <script>
     /* =====================================================================
-       1. OBJEK PROFIL (Kosong secara default — tidak ada data karangan.
-          Anda dapat langsung mengisi objek ini di kode sebelum push ke GitHub,
-          atau mengisinya melalui tombol "Import CV" / "Edit Profil" yang
-          disimpan otomatis ke database SQLite.)
+       1. OBJEK PROFIL RESMI (Diisi langsung dari CV I Nyoman Rangga Pandy Aria
+          & repositori publik GitHub PANDEV07 — tanpa data karangan)
        ===================================================================== */
-    const profil = {
-      namaLengkap: "",
-      namaPanggilan: "",
-      peran: "",
-      lokasi: "",
-      tagline: "",
-      tentang: "",
-      keahlian: [],
-      pendidikan: [],
-      pengalaman: [],
-      proyek: [],
-      kontak: [],
-      foto: ""
+    const DEFAULT_CV_PATH = "assets/I-Nyoman-Rangga-Pandy-Aria-resume.pdf";
+    const DEFAULT_CV_NAME = "I-Nyoman-Rangga-Pandy-Aria-resume.pdf";
+
+    const DEFAULT_PROFIL = {
+      namaLengkap: "I Nyoman Rangga Pandy Aria",
+      namaPanggilan: "Rangga",
+      peran: "IT Administration & Web Developer",
+      lokasi: "Bali, Indonesia",
+      tagline: "IT professional berpengalaman di IT operations, system administration, technical support, OTA reservation management, serta pengembangan aplikasi web modern.",
+      tentang: "I am a motivated and adaptable IT professional with experience in IT operations, system administration, technical support, and OTA reservation management. I am a responsible, detail-oriented, and quick learner who enjoys solving problems and improving business processes through technology. I work well both independently and as part of a team, and I am always eager to learn new skills and take on new challenges to support the company's goals.",
+      foto: "assets/profile-photo.png",
+      githubUsername: "PANDEV07",
+      keahlian: [
+        "IT System Administration",
+        "Technical Support & Troubleshooting",
+        "Microsoft Office (Word, Excel, PowerPoint)",
+        "Basic Web Development / Web Coding",
+        "OTA Management (Airbnb, Booking.com, Hostfully)"
+      ],
+      softSkills: [
+        "Team Collaboration",
+        "Communication Skills",
+        "Time Management",
+        "English (Conversational)"
+      ],
+      pengalaman: [
+        {
+          judul: "IT Administration",
+          institusi: "Bali Realty · Badung, Bali, Indonesia",
+          periode: "Oct 2025 - Present",
+          deskripsi: "• Manage IT systems and provide technical support for operational activities.\n• Maintain and organize company data and digital platforms.\n• Assist internal teams with troubleshooting and system usage.\n• Manage online booking platforms and booking calendars across Booking.com, Airbnb, and Hostfully, ensuring accurate availability, pricing, and synchronization between systems."
+        },
+        {
+          judul: "PIC (Person In Charge)",
+          institusi: "ICS Travel Group · Denpasar, Bali, Indonesia",
+          periode: "Nov 2024 - Sep 2025",
+          deskripsi: "• Coordinated IT-related operations and continuously monitored overall system performance to ensure optimal functionality.\n• Provided dedicated technical support and troubleshooting assistance for internal teams.\n• Conducted system onboarding and user training, alongside developing comprehensive technical documentation and user manuals.\n• Analyzed business requirements, translated user needs into actionable technical specifications, and facilitated cross-functional alignment between business stakeholders and software engineers."
+        },
+        {
+          judul: "Teller",
+          institusi: "Bank Rakyat Indonesia · Karangasem, Bali, Indonesia",
+          periode: "Aug 2023 - Sep 2024",
+          deskripsi: "• Handled daily banking transactions (cash deposits, withdrawals, transfers) and customer service operations.\n• Ensured transaction accuracy and compliance with banking procedures.\n• Performed daily cash reconciliation, maintained accurate transaction records, and safeguarded customer data confidentiality."
+        }
+      ],
+      pendidikan: [
+        {
+          judul: "Bachelor (GPA 3.49 / 4.00)",
+          institusi: "Institut Teknologi Dan Bisnis STIKOM BALI · Denpasar, Bali, Indonesia",
+          periode: "Aug 2018 - Dec 2022",
+          deskripsi: "Lulusan Sarjana dari Institut Teknologi dan Bisnis STIKOM Bali dengan IPK 3.49/4.00 serta aktif dalam organisasi teknologi dan kemahasiswaan kampus."
+        }
+      ],
+      organisasi: [
+        {
+          judul: "Science and Technology Division",
+          institusi: "BEM (Badan Executive Mahasiswa) ITB STIKOM Bali · Denpasar, Bali",
+          periode: "Dec 2019 - Dec 2020",
+          deskripsi: "• Orchestrated 3 technical workshops and scientific competitions enhancing analytical & digital competencies for 400+ students.\n• Managed and optimized organizational digital infrastructure & data management systems, improving operational efficiency by 20% across 5 divisions."
+        },
+        {
+          judul: "Vice Chairperson",
+          institusi: "Gema Mahasiswa Teknologi Informasi (GMTI XVII) – ITB STIKOM Bali",
+          periode: "Dec 2019",
+          deskripsi: "• Co-directed strategic planning and execution of the university freshman orientation program for 1,100 new students.\n• Supervised 4 cross-functional committee divisions comprising 150 staff members and managed on-site risk mitigation."
+        },
+        {
+          judul: "Chairperson",
+          institusi: "Jalan Sehat Dies Natalis XVII – ITB STIKOM Bali",
+          periode: "Aug 2019",
+          deskripsi: "• Led a 50-member cross-functional committee from SENAT Mahasiswa delivering a large-scale event for over 1,500 participants.\n• Managed an event budget of IDR 25 million and secured sponsorships from 15 corporate partners."
+        },
+        {
+          judul: "Social and Religious Affairs Division",
+          institusi: "SENAT Mahasiswa ITB STIKOM Bali · Denpasar, Bali",
+          periode: "Dec 2018 - Dec 2019",
+          deskripsi: "• Organized 6 community service programs and charity drives, raising IDR 10 million and engaging 550 students."
+        }
+      ],
+      kontak: [
+        { label: "Email", value: "pandyaria2@gmail.com", url: "mailto:pandyaria2@gmail.com" },
+        { label: "WhatsApp / Telepon", value: "082236342749", url: "https://wa.me/6282236342749" },
+        { label: "LinkedIn", value: "linkedin.com/in/pandy-aria-a02a57265", url: "https://www.linkedin.com/in/pandy-aria-a02a57265" },
+        { label: "GitHub", value: "github.com/PANDEV07", url: "https://github.com/PANDEV07" }
+      ],
+      proyek: [
+        {
+          name: "own-proflie",
+          description: "",
+          html_url: "https://github.com/PANDEV07/own-proflie",
+          homepage: "https://own-proflie.vercel.app",
+          language: "HTML",
+          stargazers_count: 0,
+          forks_count: 0,
+          updated_at: "2026-12-09T04:14:03Z"
+        },
+        {
+          name: "modern-storage",
+          description: "",
+          html_url: "https://github.com/PANDEV07/modern-storage",
+          homepage: "https://modern-storage.vercel.app",
+          language: "TypeScript",
+          stargazers_count: 0,
+          forks_count: 0,
+          updated_at: "2026-12-09T02:56:37Z"
+        },
+        {
+          name: "chroma-atelier",
+          description: "Personal Color Analysis Studio (Selfie & Full Body) - Makeup Looks, Skin Products & Outfit Recommendations powered by SQLite & UI Stacks",
+          html_url: "https://github.com/PANDEV07/chroma-atelier",
+          homepage: "https://chroma-atelier-two.vercel.app",
+          language: "JavaScript",
+          stargazers_count: 0,
+          forks_count: 0,
+          updated_at: "2026-12-08T04:06:27Z"
+        },
+        {
+          name: "e-rapor-nusantara",
+          description: "",
+          html_url: "https://github.com/PANDEV07/e-rapor-nusantara",
+          homepage: "https://e-rapor-nusantara.vercel.app",
+          language: "TypeScript",
+          stargazers_count: 0,
+          forks_count: 0,
+          updated_at: "2026-12-05T03:11:54Z"
+        },
+        {
+          name: "hrd-apps",
+          description: "",
+          html_url: "https://github.com/PANDEV07/hrd-apps",
+          homepage: "https://hrd-apps-tan.vercel.app",
+          language: "TypeScript",
+          stargazers_count: 0,
+          forks_count: 0,
+          updated_at: "2026-12-03T04:23:37Z"
+        },
+        {
+          name: "dompet-cerdas",
+          description: "",
+          html_url: "https://github.com/PANDEV07/dompet-cerdas",
+          homepage: "https://myfinance-pandev1.vercel.app",
+          language: "TypeScript",
+          stargazers_count: 0,
+          forks_count: 0,
+          updated_at: "2026-12-03T04:21:35Z"
+        },
+        {
+          name: "modern-bill",
+          description: "",
+          html_url: "https://github.com/PANDEV07/modern-bill",
+          homepage: "https://modern-bill.vercel.app",
+          language: "TypeScript",
+          stargazers_count: 0,
+          forks_count: 0,
+          updated_at: "2026-12-03T02:09:42Z"
+        },
+        {
+          name: "mlbb-master-guide",
+          description: "",
+          html_url: "https://github.com/PANDEV07/mlbb-master-guide",
+          homepage: "https://mlbb-master-guide.vercel.app",
+          language: "TypeScript",
+          stargazers_count: 0,
+          forks_count: 0,
+          updated_at: "2026-11-26T02:45:30Z"
+        }
+      ]
     };
 
+    const profil = JSON.parse(JSON.stringify(DEFAULT_PROFIL));
+
     /* =====================================================================
-       2. STATE APLIKASI & KONFIGURASI SQLITE WASM
+       2. KONFIGURASI & STATE APLIKASI
        ===================================================================== */
     const SQL_JS_CDN = "https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3";
     const PDF_JS_CDN = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174";
-    const IDB_NAME = "own_profile_sqlite_store";
+    const IDB_NAME = "rangga_portfolio_sqlite_v2";
     const IDB_STORE = "db_files";
-    const IDB_KEY = "profile.sqlite";
-    const FALLBACK_KEY = "own_profile_fallback_state_v1";
+    const IDB_KEY = "portfolio.sqlite";
+    const FALLBACK_KEY = "rangga_portfolio_state_v2";
+
+    const LANG_COLORS = {
+      TypeScript: "#3178c6",
+      JavaScript: "#eab308",
+      HTML: "#e34c26",
+      CSS: "#2563eb",
+      Python: "#3572a5",
+      PHP: "#4f5d95",
+      SQL: "#0ea5e9"
+    };
 
     const state = {
       SQL: null,
       db: null,
-      engineMode: "loading", // 'sqlite-wasm' | 'local-fallback'
+      engineMode: "loading",
       sqliteVersion: "",
-      cvFile: null, // { filename, mime_type, size_bytes, content_base64, extracted_text, uploaded_at }
+      cvFile: null, // custom imported CV stored in SQLite; null = use bundled PDF
+      activeLangFilter: "Semua",
+      repoSearch: "",
       activeTimelineFilter: "all",
-      previewBlobUrl: null
+      cvBlobUrl: null
     };
 
     /* =====================================================================
-       3. UTILITAS AMAN (XSS, URL, FORMAT, TOAST)
+       3. UTILITAS AMAN
        ===================================================================== */
     function cleanStr(val) {
       return typeof val === "string" ? val.trim() : "";
@@ -1644,10 +2048,27 @@
       if (!url) return "";
       if (/^(https?:|mailto:|tel:)/i.test(url)) return url;
       if (/^data:image\/(png|jpeg|jpg|webp|gif|svg\+xml);base64,/i.test(url)) return url;
-      if (/^[a-zA-Z0-9._/-]+\.(png|jpe?g|webp|gif|svg)$/i.test(url)) return url;
+      if (/^[a-zA-Z0-9._/-]+\.(png|jpe?g|webp|gif|svg|pdf)$/i.test(url)) return url;
       if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(url)) return "mailto:" + url;
       if (/^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}(\/.*)?$/.test(url)) return "https://" + url;
       return "";
+    }
+
+    function formatRepoTitle(slug) {
+      return cleanStr(slug)
+        .replace(/[-_]+/g, " ")
+        .replace(/\b\w/g, (ch) => ch.toUpperCase());
+    }
+
+    function formatDateId(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return "";
+      try {
+        return d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+      } catch (e) {
+        return iso.slice(0, 10);
+      }
     }
 
     function formatBytes(bytes) {
@@ -1686,19 +2107,15 @@
     }
 
     /* =====================================================================
-       4. INDEXEDDB PERSISTENCE UNTUK BINARY FILE SQLITE
+       4. INDEXEDDB PERSISTENCE
        ===================================================================== */
     function openIdb() {
       return new Promise((resolve, reject) => {
-        if (!window.indexedDB) {
-          reject(new Error("IndexedDB tidak tersedia"));
-          return;
-        }
+        if (!window.indexedDB) { reject(new Error("IndexedDB tidak tersedia")); return; }
         const req = indexedDB.open(IDB_NAME, 1);
         req.onupgradeneeded = () => {
-          const db = req.result;
-          if (!db.objectStoreNames.contains(IDB_STORE)) {
-            db.createObjectStore(IDB_STORE);
+          if (!req.result.objectStoreNames.contains(IDB_STORE)) {
+            req.result.createObjectStore(IDB_STORE);
           }
         };
         req.onsuccess = () => resolve(req.result);
@@ -1710,14 +2127,11 @@
       try {
         const db = await openIdb();
         return await new Promise((resolve, reject) => {
-          const tx = db.transaction(IDB_STORE, "readonly");
-          const req = tx.objectStore(IDB_STORE).get(key);
+          const req = db.transaction(IDB_STORE, "readonly").objectStore(IDB_STORE).get(key);
           req.onsuccess = () => resolve(req.result || null);
           req.onerror = () => reject(req.error);
         });
-      } catch (e) {
-        return null;
-      }
+      } catch (e) { return null; }
     }
 
     async function idbSet(key, value) {
@@ -1729,9 +2143,7 @@
           tx.oncomplete = () => resolve(true);
           tx.onerror = () => reject(tx.error);
         });
-      } catch (e) {
-        return false;
-      }
+      } catch (e) { return false; }
     }
 
     async function idbDelete(key) {
@@ -1743,13 +2155,11 @@
           tx.oncomplete = () => resolve(true);
           tx.onerror = () => reject(tx.error);
         });
-      } catch (e) {
-        return false;
-      }
+      } catch (e) { return false; }
     }
 
     /* =====================================================================
-       5. LAYER DATABASE SQLITE (sqlite/sqlite via sql.js WASM)
+       5. DATABASE SQLITE (sqlite/sqlite via sql.js WASM)
        ===================================================================== */
     const SCHEMA_SQL = `
       CREATE TABLE IF NOT EXISTS profile (
@@ -1761,28 +2171,34 @@
         tagline TEXT DEFAULT '',
         tentang TEXT DEFAULT '',
         foto TEXT DEFAULT '',
+        github_username TEXT DEFAULT '',
         updated_at TEXT DEFAULT CURRENT_TIMESTAMP
       );
       CREATE TABLE IF NOT EXISTS skills (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
+        kategori TEXT DEFAULT 'hard',
         name TEXT NOT NULL,
         sort_order INTEGER DEFAULT 0
       );
       CREATE TABLE IF NOT EXISTS timeline (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
-        kategori TEXT NOT NULL CHECK (kategori IN ('pendidikan', 'pengalaman')),
+        kategori TEXT NOT NULL CHECK (kategori IN ('pendidikan', 'pengalaman', 'organisasi')),
         judul TEXT NOT NULL,
         institusi TEXT DEFAULT '',
         periode TEXT DEFAULT '',
         deskripsi TEXT DEFAULT '',
         sort_order INTEGER DEFAULT 0
       );
-      CREATE TABLE IF NOT EXISTS projects (
+      CREATE TABLE IF NOT EXISTS github_repos (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
-        judul TEXT NOT NULL,
-        deskripsi TEXT DEFAULT '',
-        link TEXT DEFAULT '',
-        sort_order INTEGER DEFAULT 0
+        name TEXT NOT NULL,
+        description TEXT DEFAULT '',
+        html_url TEXT NOT NULL,
+        homepage TEXT DEFAULT '',
+        language TEXT DEFAULT '',
+        stargazers_count INTEGER DEFAULT 0,
+        forks_count INTEGER DEFAULT 0,
+        updated_at TEXT DEFAULT ''
       );
       CREATE TABLE IF NOT EXISTS contacts (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -1806,22 +2222,16 @@
       );
     `;
 
-    function hasAnyProfileData(p) {
-      if (!p) return false;
-      return Boolean(
-        cleanStr(p.namaLengkap) ||
-        cleanStr(p.namaPanggilan) ||
-        cleanStr(p.peran) ||
-        cleanStr(p.lokasi) ||
-        cleanStr(p.tagline) ||
-        cleanStr(p.tentang) ||
-        cleanStr(p.foto) ||
-        (Array.isArray(p.keahlian) && p.keahlian.length > 0) ||
-        (Array.isArray(p.pendidikan) && p.pendidikan.length > 0) ||
-        (Array.isArray(p.pengalaman) && p.pengalaman.length > 0) ||
-        (Array.isArray(p.proyek) && p.proyek.length > 0) ||
-        (Array.isArray(p.kontak) && p.kontak.length > 0)
-      );
+    function queryAllObjects(sql) {
+      if (!state.db) return [];
+      const res = state.db.exec(sql);
+      if (!res.length) return [];
+      const { columns, values } = res[0];
+      return values.map((row) => {
+        const obj = {};
+        columns.forEach((col, i) => { obj[col] = row[i]; });
+        return obj;
+      });
     }
 
     function applyDataToProfilObject(data) {
@@ -1832,120 +2242,54 @@
       profil.tagline = cleanStr(data.tagline);
       profil.tentang = cleanStr(data.tentang);
       profil.foto = cleanStr(data.foto);
-      profil.keahlian = Array.isArray(data.keahlian)
-        ? data.keahlian.map(cleanStr).filter(Boolean)
-        : [];
-      profil.pendidikan = Array.isArray(data.pendidikan)
-        ? data.pendidikan
-            .map((item) => ({
-              judul: cleanStr(item.judul),
-              institusi: cleanStr(item.institusi),
-              periode: cleanStr(item.periode),
-              deskripsi: cleanStr(item.deskripsi)
-            }))
-            .filter((item) => item.judul || item.institusi)
-        : [];
-      profil.pengalaman = Array.isArray(data.pengalaman)
-        ? data.pengalaman
-            .map((item) => ({
-              judul: cleanStr(item.judul),
-              institusi: cleanStr(item.institusi),
-              periode: cleanStr(item.periode),
-              deskripsi: cleanStr(item.deskripsi)
-            }))
-            .filter((item) => item.judul || item.institusi)
-        : [];
-      profil.proyek = Array.isArray(data.proyek)
-        ? data.proyek
-            .map((item) => ({
-              judul: cleanStr(item.judul),
-              deskripsi: cleanStr(item.deskripsi),
-              link: cleanStr(item.link)
-            }))
-            .filter((item) => item.judul || item.deskripsi || item.link)
-        : [];
+      profil.githubUsername = cleanStr(data.githubUsername) || "PANDEV07";
+      profil.keahlian = Array.isArray(data.keahlian) ? data.keahlian.map(cleanStr).filter(Boolean) : [];
+      profil.softSkills = Array.isArray(data.softSkills) ? data.softSkills.map(cleanStr).filter(Boolean) : [];
+
+      const mapTimeline = (arr) =>
+        Array.isArray(arr)
+          ? arr
+              .map((i) => ({
+                judul: cleanStr(i.judul),
+                institusi: cleanStr(i.institusi),
+                periode: cleanStr(i.periode),
+                deskripsi: cleanStr(i.deskripsi)
+              }))
+              .filter((i) => i.judul || i.institusi)
+          : [];
+
+      profil.pengalaman = mapTimeline(data.pengalaman);
+      profil.pendidikan = mapTimeline(data.pendidikan);
+      profil.organisasi = mapTimeline(data.organisasi);
+
+      if (Array.isArray(data.proyek)) {
+        profil.proyek = data.proyek
+          .map((r) => ({
+            name: cleanStr(r.name || r.judul),
+            description: cleanStr(r.description || r.deskripsi),
+            html_url: cleanStr(r.html_url || r.link),
+            homepage: cleanStr(r.homepage),
+            language: cleanStr(r.language),
+            stargazers_count: Number(r.stargazers_count) || 0,
+            forks_count: Number(r.forks_count) || 0,
+            updated_at: cleanStr(r.updated_at)
+          }))
+          .filter((r) => r.name);
+      }
+
       profil.kontak = Array.isArray(data.kontak)
         ? data.kontak
-            .map((item) => ({
-              label: cleanStr(item.label) || "Kontak",
-              value: cleanStr(item.value),
-              url: cleanStr(item.url)
+            .map((c) => ({
+              label: cleanStr(c.label) || "Kontak",
+              value: cleanStr(c.value),
+              url: cleanStr(c.url)
             }))
-            .filter((item) => item.value || item.url)
+            .filter((c) => c.value || c.url)
         : [];
-    }
-
-    async function initDatabase() {
-      const savedBinary = await idbGet(IDB_KEY);
-      try {
-        await loadScript(SQL_JS_CDN + "/sql-wasm.js");
-        if (typeof window.initSqlJs !== "function") {
-          throw new Error("initSqlJs tidak tersedia");
-        }
-        state.SQL = await window.initSqlJs({
-          locateFile: (file) => SQL_JS_CDN + "/" + file
-        });
-        state.db = savedBinary
-          ? new state.SQL.Database(new Uint8Array(savedBinary))
-          : new state.SQL.Database();
-        state.db.run(SCHEMA_SQL);
-        const verRes = state.db.exec("SELECT sqlite_version();");
-        state.sqliteVersion = verRes[0] && verRes[0].values[0] ? verRes[0].values[0][0] : "3.x";
-        state.engineMode = "sqlite-wasm";
-
-        // Cek apakah database sudah berisi data; jika belum & objek profil di kode diisi, seed ke SQLite
-        const loaded = readStateFromSqlite();
-        if (hasAnyProfileData(loaded.profil) || loaded.cvFile) {
-          applyDataToProfilObject(loaded.profil);
-          state.cvFile = loaded.cvFile;
-        } else if (hasAnyProfileData(profil)) {
-          await saveStateToDatabase();
-        }
-
-        // Sinkron tema dari SQLite jika localStorage belum di-set
-        try {
-          const themeRes = state.db.exec("SELECT value FROM settings WHERE key = 'theme';");
-          if (themeRes[0] && themeRes[0].values[0] && !localStorage.getItem("profil_theme")) {
-            setTheme(themeRes[0].values[0][0], false);
-          }
-        } catch (e) {}
-      } catch (err) {
-        // Fallback offline bila CDN WASM tidak terjangkau
-        state.engineMode = "local-fallback";
-        state.sqliteVersion = "Offline Fallback";
-        try {
-          const raw = localStorage.getItem(FALLBACK_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed.profil && hasAnyProfileData(parsed.profil)) {
-              applyDataToProfilObject(parsed.profil);
-            }
-            if (parsed.cvFile) {
-              state.cvFile = parsed.cvFile;
-            }
-          }
-        } catch (e) {}
-      }
-      updateDbStatusUI();
-      renderAll();
-    }
-
-    function queryAllObjects(sql) {
-      if (!state.db) return [];
-      const res = state.db.exec(sql);
-      if (!res.length) return [];
-      const { columns, values } = res[0];
-      return values.map((row) => {
-        const obj = {};
-        columns.forEach((col, i) => {
-          obj[col] = row[i];
-        });
-        return obj;
-      });
     }
 
     function readStateFromSqlite() {
-      const empty = {
+      const out = {
         profil: {
           namaLengkap: "",
           namaPanggilan: "",
@@ -1954,51 +2298,50 @@
           tagline: "",
           tentang: "",
           foto: "",
+          githubUsername: "PANDEV07",
           keahlian: [],
-          pendidikan: [],
+          softSkills: [],
           pengalaman: [],
+          pendidikan: [],
+          organisasi: [],
           proyek: [],
           kontak: []
         },
         cvFile: null
       };
-      if (!state.db) return empty;
+      if (!state.db) return out;
 
       const pRows = queryAllObjects("SELECT * FROM profile WHERE id = 1;");
       if (pRows.length) {
         const p = pRows[0];
-        empty.profil.namaLengkap = p.nama_lengkap || "";
-        empty.profil.namaPanggilan = p.nama_panggilan || "";
-        empty.profil.peran = p.peran || "";
-        empty.profil.lokasi = p.lokasi || "";
-        empty.profil.tagline = p.tagline || "";
-        empty.profil.tentang = p.tentang || "";
-        empty.profil.foto = p.foto || "";
+        out.profil.namaLengkap = p.nama_lengkap || "";
+        out.profil.namaPanggilan = p.nama_panggilan || "";
+        out.profil.peran = p.peran || "";
+        out.profil.lokasi = p.lokasi || "";
+        out.profil.tagline = p.tagline || "";
+        out.profil.tentang = p.tentang || "";
+        out.profil.foto = p.foto || "";
+        out.profil.githubUsername = p.github_username || "PANDEV07";
       }
 
-      empty.profil.keahlian = queryAllObjects("SELECT name FROM skills ORDER BY sort_order ASC, id ASC;")
-        .map((r) => r.name);
-
-      const timelineRows = queryAllObjects("SELECT * FROM timeline ORDER BY sort_order ASC, id ASC;");
-      timelineRows.forEach((r) => {
-        const item = {
-          judul: r.judul || "",
-          institusi: r.institusi || "",
-          periode: r.periode || "",
-          deskripsi: r.deskripsi || ""
-        };
-        if (r.kategori === "pendidikan") empty.profil.pendidikan.push(item);
-        else empty.profil.pengalaman.push(item);
+      queryAllObjects("SELECT kategori, name FROM skills ORDER BY sort_order ASC, id ASC;").forEach((s) => {
+        if (s.kategori === "soft") out.profil.softSkills.push(s.name);
+        else out.profil.keahlian.push(s.name);
       });
 
-      empty.profil.proyek = queryAllObjects("SELECT judul, deskripsi, link FROM projects ORDER BY sort_order ASC, id ASC;");
-      empty.profil.kontak = queryAllObjects("SELECT label, value, url FROM contacts ORDER BY sort_order ASC, id ASC;");
+      queryAllObjects("SELECT * FROM timeline ORDER BY sort_order ASC, id ASC;").forEach((t) => {
+        const item = { judul: t.judul || "", institusi: t.institusi || "", periode: t.periode || "", deskripsi: t.deskripsi || "" };
+        if (t.kategori === "pendidikan") out.profil.pendidikan.push(item);
+        else if (t.kategori === "organisasi") out.profil.organisasi.push(item);
+        else out.profil.pengalaman.push(item);
+      });
+
+      out.profil.proyek = queryAllObjects("SELECT name, description, html_url, homepage, language, stargazers_count, forks_count, updated_at FROM github_repos ORDER BY updated_at DESC, id ASC;");
+      out.profil.kontak = queryAllObjects("SELECT label, value, url FROM contacts ORDER BY sort_order ASC, id ASC;");
 
       const cvRows = queryAllObjects("SELECT * FROM cv_files WHERE id = 1;");
-      if (cvRows.length) {
-        empty.cvFile = cvRows[0];
-      }
-      return empty;
+      if (cvRows.length) out.cvFile = cvRows[0];
+      return out;
     }
 
     async function saveStateToDatabase() {
@@ -2007,8 +2350,8 @@
         db.run("BEGIN TRANSACTION;");
         try {
           db.run(
-            `INSERT INTO profile (id, nama_lengkap, nama_panggilan, peran, lokasi, tagline, tentang, foto, updated_at)
-             VALUES (1, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+            `INSERT INTO profile (id, nama_lengkap, nama_panggilan, peran, lokasi, tagline, tentang, foto, github_username, updated_at)
+             VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
              ON CONFLICT(id) DO UPDATE SET
                nama_lengkap=excluded.nama_lengkap,
                nama_panggilan=excluded.nama_panggilan,
@@ -2017,6 +2360,7 @@
                tagline=excluded.tagline,
                tentang=excluded.tentang,
                foto=excluded.foto,
+               github_username=excluded.github_username,
                updated_at=CURRENT_TIMESTAMP;`,
             [
               profil.namaLengkap,
@@ -2025,109 +2369,156 @@
               profil.lokasi,
               profil.tagline,
               profil.tentang,
-              profil.foto
+              profil.foto,
+              profil.githubUsername
             ]
           );
 
           db.run("DELETE FROM skills;");
-          profil.keahlian.forEach((skill, idx) => {
-            db.run("INSERT INTO skills (name, sort_order) VALUES (?, ?);", [skill, idx]);
-          });
+          let sOrder = 0;
+          profil.keahlian.forEach((s) => db.run("INSERT INTO skills (kategori, name, sort_order) VALUES ('hard', ?, ?);", [s, sOrder++]));
+          profil.softSkills.forEach((s) => db.run("INSERT INTO skills (kategori, name, sort_order) VALUES ('soft', ?, ?);", [s, sOrder++]));
 
           db.run("DELETE FROM timeline;");
           let tOrder = 0;
-          profil.pendidikan.forEach((item) => {
-            db.run(
-              "INSERT INTO timeline (kategori, judul, institusi, periode, deskripsi, sort_order) VALUES ('pendidikan', ?, ?, ?, ?, ?);",
-              [item.judul, item.institusi, item.periode, item.deskripsi, tOrder++]
-            );
-          });
-          profil.pengalaman.forEach((item) => {
-            db.run(
-              "INSERT INTO timeline (kategori, judul, institusi, periode, deskripsi, sort_order) VALUES ('pengalaman', ?, ?, ?, ?, ?);",
-              [item.judul, item.institusi, item.periode, item.deskripsi, tOrder++]
-            );
-          });
+          profil.pengalaman.forEach((i) => db.run("INSERT INTO timeline (kategori, judul, institusi, periode, deskripsi, sort_order) VALUES ('pengalaman', ?, ?, ?, ?, ?);", [i.judul, i.institusi, i.periode, i.deskripsi, tOrder++]));
+          profil.pendidikan.forEach((i) => db.run("INSERT INTO timeline (kategori, judul, institusi, periode, deskripsi, sort_order) VALUES ('pendidikan', ?, ?, ?, ?, ?);", [i.judul, i.institusi, i.periode, i.deskripsi, tOrder++]));
+          profil.organisasi.forEach((i) => db.run("INSERT INTO timeline (kategori, judul, institusi, periode, deskripsi, sort_order) VALUES ('organisasi', ?, ?, ?, ?, ?);", [i.judul, i.institusi, i.periode, i.deskripsi, tOrder++]));
 
-          db.run("DELETE FROM projects;");
-          profil.proyek.forEach((item, idx) => {
+          db.run("DELETE FROM github_repos;");
+          profil.proyek.forEach((r) => {
             db.run(
-              "INSERT INTO projects (judul, deskripsi, link, sort_order) VALUES (?, ?, ?, ?);",
-              [item.judul, item.deskripsi, item.link, idx]
+              "INSERT INTO github_repos (name, description, html_url, homepage, language, stargazers_count, forks_count, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?);",
+              [r.name, r.description || "", r.html_url || "", r.homepage || "", r.language || "", r.stargazers_count || 0, r.forks_count || 0, r.updated_at || ""]
             );
           });
 
           db.run("DELETE FROM contacts;");
-          profil.kontak.forEach((item, idx) => {
-            db.run(
-              "INSERT INTO contacts (label, value, url, sort_order) VALUES (?, ?, ?, ?);",
-              [item.label, item.value, item.url, idx]
-            );
-          });
+          profil.kontak.forEach((c, idx) => db.run("INSERT INTO contacts (label, value, url, sort_order) VALUES (?, ?, ?, ?);", [c.label, c.value, c.url, idx]));
 
           db.run("DELETE FROM cv_files;");
           if (state.cvFile && state.cvFile.content_base64) {
             db.run(
-              `INSERT INTO cv_files (id, filename, mime_type, size_bytes, content_base64, extracted_text, uploaded_at)
-               VALUES (1, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP);`,
-              [
-                state.cvFile.filename,
-                state.cvFile.mime_type,
-                state.cvFile.size_bytes || 0,
-                state.cvFile.content_base64,
-                state.cvFile.extracted_text || ""
-              ]
+              "INSERT INTO cv_files (id, filename, mime_type, size_bytes, content_base64, extracted_text, uploaded_at) VALUES (1, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP);",
+              [state.cvFile.filename, state.cvFile.mime_type, state.cvFile.size_bytes || 0, state.cvFile.content_base64, state.cvFile.extracted_text || ""]
             );
           }
 
-          const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
-          db.run(
-            "INSERT INTO settings (key, value) VALUES ('theme', ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value;",
-            [currentTheme]
-          );
+          const theme = document.documentElement.getAttribute("data-theme") || "light";
+          db.run("INSERT INTO settings (key, value) VALUES ('theme', ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value;", [theme]);
 
           db.run("COMMIT;");
-          const binary = db.export();
-          await idbSet(IDB_KEY, binary);
+          await idbSet(IDB_KEY, db.export());
         } catch (err) {
           db.run("ROLLBACK;");
           throw err;
         }
       }
 
-      // Selalu simpan salinan ringan ke localStorage agar tetap aman saat offline
       try {
-        localStorage.setItem(
-          FALLBACK_KEY,
-          JSON.stringify({
-            profil,
-            cvFile: state.cvFile && (state.cvFile.size_bytes || 0) < 1500000 ? state.cvFile : null
-          })
-        );
+        localStorage.setItem(FALLBACK_KEY, JSON.stringify({
+          profil,
+          cvFile: state.cvFile && (state.cvFile.size_bytes || 0) < 1500000 ? state.cvFile : null
+        }));
       } catch (e) {}
       updateDbStatusUI();
+    }
+
+    async function initDatabase() {
+      const savedBinary = await idbGet(IDB_KEY);
+      try {
+        await loadScript(SQL_JS_CDN + "/sql-wasm.js");
+        if (typeof window.initSqlJs !== "function") throw new Error("initSqlJs tidak tersedia");
+        state.SQL = await window.initSqlJs({ locateFile: (file) => SQL_JS_CDN + "/" + file });
+        state.db = savedBinary ? new state.SQL.Database(new Uint8Array(savedBinary)) : new state.SQL.Database();
+        state.db.run(SCHEMA_SQL);
+        const ver = state.db.exec("SELECT sqlite_version();");
+        state.sqliteVersion = ver[0] && ver[0].values[0] ? ver[0].values[0][0] : "3.x";
+        state.engineMode = "sqlite-wasm";
+
+        const loaded = readStateFromSqlite();
+        if (loaded.profil.namaLengkap) {
+          applyDataToProfilObject(loaded.profil);
+          state.cvFile = loaded.cvFile;
+        } else {
+          await saveStateToDatabase();
+        }
+      } catch (err) {
+        state.engineMode = "local-fallback";
+        state.sqliteVersion = "Offline";
+        try {
+          const raw = localStorage.getItem(FALLBACK_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed.profil && parsed.profil.namaLengkap) applyDataToProfilObject(parsed.profil);
+            if (parsed.cvFile) state.cvFile = parsed.cvFile;
+          }
+        } catch (e) {}
+      }
+      updateDbStatusUI();
+      renderAll();
+      // Sinkronkan repositori GitHub terbaru di latar belakang
+      syncGithubRepos(true);
     }
 
     function updateDbStatusUI() {
       const dot = document.getElementById("dbStatusDot");
       const text = document.getElementById("dbStatusText");
-      const footer = document.getElementById("footerSummary");
       if (state.engineMode === "sqlite-wasm") {
         dot.classList.add("ready");
-        text.textContent = "SQLite " + state.sqliteVersion + " (Aktif)";
-        footer.textContent = "Kartu Identitas Profil • SQLite " + state.sqliteVersion + " (WASM + IndexedDB)";
+        text.textContent = "SQLite " + state.sqliteVersion;
       } else {
         dot.classList.remove("ready");
-        text.textContent = "Penyimpanan Lokal (Offline)";
-        footer.textContent = "Kartu Identitas Profil • Mode Offline (localStorage)";
+        text.textContent = "SQLite (Offline)";
       }
     }
 
     /* =====================================================================
-       6. TEMA TERANG / GELAP PERSISTEN
+       6. SINKRONISASI LIVE REPOSITORI GITHUB API
        ===================================================================== */
-    const SUN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
-    const MOON_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+    async function syncGithubRepos(silent) {
+      const user = cleanStr(profil.githubUsername) || "PANDEV07";
+      const sub = document.getElementById("githubSyncSubtitle");
+      const btn = document.getElementById("btnSyncGithub");
+      btn.disabled = true;
+      try {
+        const resp = await fetch("https://api.github.com/users/" + encodeURIComponent(user) + "/repos?sort=updated&per_page=100", {
+          headers: { Accept: "application/vnd.github+json" }
+        });
+        if (!resp.ok) throw new Error("GitHub API status " + resp.status);
+        const data = await resp.json();
+        if (Array.isArray(data) && data.length) {
+          profil.proyek = data
+            .filter((r) => !r.fork)
+            .map((r) => ({
+              name: cleanStr(r.name),
+              description: cleanStr(r.description),
+              html_url: cleanStr(r.html_url),
+              homepage: cleanStr(r.homepage),
+              language: cleanStr(r.language),
+              stargazers_count: Number(r.stargazers_count) || 0,
+              forks_count: Number(r.forks_count) || 0,
+              updated_at: cleanStr(r.updated_at)
+            }));
+          await saveStateToDatabase();
+          renderRepos();
+          renderStats();
+          sub.textContent = "Tersinkronisasi langsung dari github.com/" + user + " (" + profil.proyek.length + " repositori publik)";
+          if (!silent) showToast("Repositori GitHub @" + user + " berhasil diperbarui.");
+        }
+      } catch (err) {
+        sub.textContent = "Menampilkan " + profil.proyek.length + " repositori tersimpan dari github.com/" + user;
+        if (!silent) showToast("Menggunakan cache lokal SQLite (GitHub API sedang terbatas).", true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    /* =====================================================================
+       7. TEMA TERANG / GELAP PERSISTEN
+       ===================================================================== */
+    const SUN_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+    const MOON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
 
     function syncThemeButton() {
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
@@ -2137,54 +2528,53 @@
       btn.setAttribute("aria-pressed", String(isDark));
     }
 
-    function setTheme(theme, persistToDb = true) {
+    function setTheme(theme) {
       const normalized = theme === "dark" ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", normalized);
-      try {
-        localStorage.setItem("profil_theme", normalized);
-      } catch (e) {}
+      try { localStorage.setItem("profil_theme", normalized); } catch (e) {}
       syncThemeButton();
-      if (persistToDb && state.engineMode === "sqlite-wasm" && state.db) {
+      if (state.engineMode === "sqlite-wasm" && state.db) {
         try {
-          state.db.run(
-            "INSERT INTO settings (key, value) VALUES ('theme', ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value;",
-            [normalized]
-          );
+          state.db.run("INSERT INTO settings (key, value) VALUES ('theme', ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value;", [normalized]);
           idbSet(IDB_KEY, state.db.export());
         } catch (e) {}
       }
     }
 
     /* =====================================================================
-       7. RENDER UI KARTU IDENTITAS (SEMBUNYIKAN BAGIAN KOSONG)
+       8. RENDER SEMUA BAGIAN PORTOFOLIO (SEMBUNYIKAN BAGIAN KOSONG)
        ===================================================================== */
     function renderAll() {
-      const hasAny = hasAnyProfileData(profil);
       document.title = profil.namaLengkap
-        ? profil.namaLengkap + " — Kartu Identitas"
-        : "Kartu Identitas Profil";
+        ? profil.namaLengkap + " — Portofolio & CV"
+        : "Portofolio Profil";
 
-      // Foto (tampil hanya jika profil.foto diisi)
+      document.getElementById("navBrandName").textContent = profil.namaPanggilan || profil.namaLengkap || "Portofolio";
+      document.getElementById("idSerialText").textContent = "ID · " + (profil.githubUsername || "PROFILE");
+      document.getElementById("footerCopyright").textContent =
+        "© " + new Date().getFullYear() + " " + (profil.namaLengkap || "Portofolio") + " · Kartu Identitas & Portofolio";
+
+      // Foto profil
       const photoWrap = document.getElementById("photoWrap");
       const photoEl = document.getElementById("profilePhoto");
       const safePhoto = sanitizeUrl(profil.foto);
       if (safePhoto) {
         photoEl.src = safePhoto;
-        photoEl.alt = profil.namaLengkap ? "Foto " + profil.namaLengkap : "Foto profil";
+        photoEl.alt = "Foto " + (profil.namaLengkap || "profil");
         photoWrap.classList.remove("hidden");
       } else {
         photoEl.removeAttribute("src");
         photoWrap.classList.add("hidden");
       }
 
-      // Nama & Panggilan
+      // Nama & panggilan
       const nameRow = document.getElementById("nameRow");
       const fullNameEl = document.getElementById("profileFullName");
       const nickEl = document.getElementById("profileNickName");
       if (profil.namaLengkap || profil.namaPanggilan) {
         fullNameEl.textContent = profil.namaLengkap || profil.namaPanggilan;
         if (profil.namaPanggilan && profil.namaLengkap && profil.namaPanggilan !== profil.namaLengkap) {
-          nickEl.textContent = "@" + profil.namaPanggilan;
+          nickEl.textContent = profil.namaPanggilan;
           nickEl.classList.remove("hidden");
         } else {
           nickEl.classList.add("hidden");
@@ -2194,23 +2584,19 @@
         nameRow.classList.add("hidden");
       }
 
-      // Peran & Lokasi
+      // Peran & lokasi
       const metaChips = document.getElementById("metaChips");
       const roleEl = document.getElementById("profileRole");
       const locEl = document.getElementById("profileLocation");
       if (profil.peran) {
         roleEl.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span>' + escapeHtml(profil.peran) + "</span>";
         roleEl.classList.remove("hidden");
-      } else {
-        roleEl.classList.add("hidden");
-      }
+      } else roleEl.classList.add("hidden");
 
       if (profil.lokasi) {
         locEl.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>' + escapeHtml(profil.lokasi) + "</span>";
         locEl.classList.remove("hidden");
-      } else {
-        locEl.classList.add("hidden");
-      }
+      } else locEl.classList.add("hidden");
       metaChips.classList.toggle("hidden", !profil.peran && !profil.lokasi);
 
       // Tagline
@@ -2218,97 +2604,215 @@
       if (profil.tagline) {
         taglineEl.textContent = profil.tagline;
         taglineEl.classList.remove("hidden");
+      } else taglineEl.classList.add("hidden");
+
+      // Hero GitHub & LinkedIn links
+      const ghUser = profil.githubUsername || "PANDEV07";
+      const ghBtn = document.getElementById("heroGithubBtn");
+      ghBtn.href = "https://github.com/" + encodeURIComponent(ghUser);
+      ghBtn.querySelector("span").textContent = "@" + ghUser;
+      document.getElementById("btnOpenGithubProfile").href = "https://github.com/" + encodeURIComponent(ghUser) + "?tab=repositories";
+
+      const linkedinContact = profil.kontak.find((c) => /linkedin/i.test(c.label) || /linkedin\.com/i.test(c.url));
+      const liBtn = document.getElementById("heroLinkedinBtn");
+      if (linkedinContact && sanitizeUrl(linkedinContact.url || linkedinContact.value)) {
+        liBtn.href = sanitizeUrl(linkedinContact.url || linkedinContact.value);
+        liBtn.classList.remove("hidden");
       } else {
-        taglineEl.classList.add("hidden");
+        liBtn.classList.add("hidden");
       }
 
-      // CV Banner
-      const cvBanner = document.getElementById("cvBanner");
-      if (state.cvFile && state.cvFile.filename) {
-        document.getElementById("cvFileName").textContent = state.cvFile.filename;
-        document.getElementById("cvFileMeta").textContent = " (" + formatBytes(state.cvFile.size_bytes) + ")";
-        cvBanner.classList.remove("hidden");
-      } else {
-        cvBanner.classList.add("hidden");
-      }
+      // Tentang & Keahlian
+      const secTentang = document.getElementById("tentang");
+      const hasAbout = Boolean(profil.tentang);
+      const hasHard = profil.keahlian.length > 0;
+      const hasSoft = profil.softSkills.length > 0;
+      secTentang.classList.toggle("hidden", !hasAbout && !hasHard && !hasSoft);
 
-      // Empty State
-      document.getElementById("emptyState").classList.toggle("hidden", hasAny || Boolean(state.cvFile));
+      document.getElementById("aboutCol").classList.toggle("hidden", !hasAbout);
+      document.getElementById("profileAbout").textContent = profil.tentang;
 
-      // Tentang Saya
-      const secAbout = document.getElementById("sectionAbout");
-      if (profil.tentang) {
-        document.getElementById("profileAbout").textContent = profil.tentang;
-        secAbout.classList.remove("hidden");
-      } else {
-        secAbout.classList.add("hidden");
-      }
+      document.getElementById("skillsCol").classList.toggle("hidden", !hasHard && !hasSoft);
+      document.getElementById("hardSkillsBlock").classList.toggle("hidden", !hasHard);
+      document.getElementById("hardSkillsList").innerHTML = profil.keahlian
+        .map((s) => '<span class="skill-chip">' + escapeHtml(s) + "</span>")
+        .join("");
 
-      // Keahlian
-      const secSkills = document.getElementById("sectionSkills");
-      const skillsList = document.getElementById("skillsList");
-      if (profil.keahlian.length) {
-        skillsList.innerHTML = profil.keahlian
-          .map((skill) => '<span class="skill-chip">' + escapeHtml(skill) + "</span>")
-          .join("");
-        secSkills.classList.remove("hidden");
-      } else {
-        skillsList.innerHTML = "";
-        secSkills.classList.add("hidden");
-      }
+      document.getElementById("softSkillsBlock").classList.toggle("hidden", !hasSoft);
+      document.getElementById("softSkillsList").innerHTML = profil.softSkills
+        .map((s) => '<span class="skill-chip soft">' + escapeHtml(s) + "</span>")
+        .join("");
 
-      // Timeline Pendidikan & Pengalaman
+      renderStats();
+      renderRepos();
       renderTimeline();
+      renderCvViewer();
+      renderContacts();
+    }
 
-      // Proyek
-      const secProjects = document.getElementById("sectionProjects");
-      const projectsGrid = document.getElementById("projectsGrid");
-      if (profil.proyek.length) {
-        projectsGrid.innerHTML = profil.proyek
-          .map((proj) => {
-            const safeLink = sanitizeUrl(proj.link);
-            return (
-              '<article class="project-card">' +
-                "<div>" +
-                  "<h3>" + escapeHtml(proj.judul || "Proyek") + "</h3>" +
-                  (proj.deskripsi ? "<p>" + escapeHtml(proj.deskripsi) + "</p>" : "") +
-                "</div>" +
-                (safeLink
-                  ? '<a class="project-link" href="' + escapeHtml(safeLink) + '" target="_blank" rel="noopener noreferrer">' +
-                      '<span>Buka Proyek</span>' +
-                      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>' +
-                    "</a>"
-                  : "") +
-              "</article>"
-            );
-          })
-          .join("");
-        secProjects.classList.remove("hidden");
-      } else {
-        projectsGrid.innerHTML = "";
-        secProjects.classList.add("hidden");
+    function renderStats() {
+      document.getElementById("statRepos").textContent = String(profil.proyek.length);
+      document.getElementById("statExp").textContent = String(profil.pengalaman.length);
+      document.getElementById("statOrg").textContent = String(profil.organisasi.length);
+    }
+
+    function renderRepos() {
+      const filtersEl = document.getElementById("repoLangFilters");
+      const grid = document.getElementById("reposGrid");
+      const repos = profil.proyek || [];
+
+      const langs = ["Semua", ...new Set(repos.map((r) => r.language).filter(Boolean))];
+      if (!langs.includes(state.activeLangFilter)) state.activeLangFilter = "Semua";
+
+      filtersEl.innerHTML = langs
+        .map((lang) => {
+          const active = lang === state.activeLangFilter;
+          return '<button type="button" class="filter-pill' + (active ? " active" : "") + '" data-lang="' + escapeHtml(lang) + '" role="tab" aria-selected="' + active + '">' + escapeHtml(lang) + "</button>";
+        })
+        .join("");
+
+      const q = cleanStr(state.repoSearch).toLowerCase();
+      const filtered = repos.filter((r) => {
+        const matchLang = state.activeLangFilter === "Semua" || r.language === state.activeLangFilter;
+        const matchSearch = !q || r.name.toLowerCase().includes(q) || (r.description || "").toLowerCase().includes(q) || (r.language || "").toLowerCase().includes(q);
+        return matchLang && matchSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="info-box" style="grid-column:1/-1;text-align:center;">Tidak ada repositori yang cocok dengan filter pencarian.</div>';
+        return;
       }
 
-      // Kontak
-      const secContacts = document.getElementById("sectionContacts");
-      const contactsList = document.getElementById("contactsList");
-      if (profil.kontak.length) {
-        contactsList.innerHTML = profil.kontak
-          .map((item) => {
-            const href = inferContactUrl(item);
-            const labelHtml = '<span class="contact-label">' + escapeHtml(item.label || "Kontak") + "</span>";
-            const valueHtml = "<span>" + escapeHtml(item.value || item.url) + "</span>";
-            if (href) {
-              const target = /^https?:/i.test(href) ? ' target="_blank" rel="noopener noreferrer"' : "";
-              return '<a class="contact-chip" href="' + escapeHtml(href) + '"' + target + ">" + labelHtml + valueHtml + "</a>";
-            }
-            return '<button type="button" class="contact-chip" data-copy-contact="' + escapeHtml(item.value) + '">' + labelHtml + valueHtml + "</button>";
-          })
-          .join("");
-        secContacts.classList.remove("hidden");
+      grid.innerHTML = filtered
+        .map((r) => {
+          const safeRepoUrl = sanitizeUrl(r.html_url);
+          const safeDemoUrl = sanitizeUrl(r.homepage);
+          const dotColor = LANG_COLORS[r.language] || "#64748b";
+          const updatedLabel = formatDateId(r.updated_at);
+          return (
+            '<article class="repo-card">' +
+              "<div>" +
+                '<div class="repo-top">' +
+                  "<div>" +
+                    '<h3 class="repo-name">' + escapeHtml(formatRepoTitle(r.name)) + "</h3>" +
+                    '<span class="repo-slug">' + escapeHtml(r.name) + "</span>" +
+                  "</div>" +
+                  (r.language
+                    ? '<span class="lang-badge"><span class="lang-dot" style="background:' + dotColor + ';"></span>' + escapeHtml(r.language) + "</span>"
+                    : "") +
+                "</div>" +
+                (r.description ? '<p class="repo-desc">' + escapeHtml(r.description) + "</p>" : "") +
+              "</div>" +
+              "<div>" +
+                '<div class="repo-meta">' +
+                  (updatedLabel ? "<span>Diperbarui " + escapeHtml(updatedLabel) + "</span>" : "") +
+                  (r.stargazers_count > 0 ? "<span>★ " + r.stargazers_count + "</span>" : "") +
+                  (r.forks_count > 0 ? "<span>Fork " + r.forks_count + "</span>" : "") +
+                "</div>" +
+                '<div class="repo-actions">' +
+                  (safeDemoUrl
+                    ? '<a class="btn btn-sm btn-accent" href="' + escapeHtml(safeDemoUrl) + '" target="_blank" rel="noopener noreferrer">Live Demo</a>'
+                    : "") +
+                  (safeRepoUrl
+                    ? '<a class="btn btn-sm" href="' + escapeHtml(safeRepoUrl) + '" target="_blank" rel="noopener noreferrer">Kode GitHub</a>'
+                    : "") +
+                "</div>" +
+              "</div>" +
+            "</article>"
+          );
+        })
+        .join("");
+    }
+
+    function renderTimeline() {
+      const sec = document.getElementById("timeline");
+      const list = document.getElementById("timelineList");
+      const all = [
+        ...profil.pengalaman.map((i) => ({ ...i, kategori: "pengalaman", label: "Pengalaman Kerja" })),
+        ...profil.pendidikan.map((i) => ({ ...i, kategori: "pendidikan", label: "Pendidikan" })),
+        ...profil.organisasi.map((i) => ({ ...i, kategori: "organisasi", label: "Organisasi" }))
+      ];
+
+      if (!all.length) {
+        sec.classList.add("hidden");
+        list.innerHTML = "";
+        return;
+      }
+
+      sec.classList.remove("hidden");
+      document.querySelectorAll("[data-tfilter]").forEach((btn) => {
+        const active = btn.dataset.tfilter === state.activeTimelineFilter;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+
+      const filtered = all.filter((item) => state.activeTimelineFilter === "all" || item.kategori === state.activeTimelineFilter);
+      list.innerHTML = filtered
+        .map((item) => (
+          '<li class="timeline-item is-' + item.kategori + '">' +
+            '<span class="timeline-dot" aria-hidden="true"></span>' +
+            '<div class="timeline-top">' +
+              '<span class="timeline-badge">' + escapeHtml(item.label) + "</span>" +
+              (item.periode ? '<span class="timeline-period">' + escapeHtml(item.periode) + "</span>" : "") +
+            "</div>" +
+            (item.judul ? '<h3 class="timeline-role">' + escapeHtml(item.judul) + "</h3>" : "") +
+            (item.institusi ? '<p class="timeline-org">' + escapeHtml(item.institusi) + "</p>" : "") +
+            (item.deskripsi ? '<p class="timeline-desc">' + escapeHtml(item.deskripsi) + "</p>" : "") +
+          "</li>"
+        ))
+        .join("");
+    }
+
+    function base64ToBlob(base64, mimeType) {
+      const bin = atob(base64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return new Blob([arr], { type: mimeType || "application/octet-stream" });
+    }
+
+    function renderCvViewer() {
+      const container = document.getElementById("cvPreviewContainer");
+      const titleEl = document.getElementById("cvFileTitle");
+      const sourceTag = document.getElementById("cvSourceTag");
+      const dlMain = document.getElementById("btnDownloadCvMain");
+      const dlNav = document.getElementById("navDownloadCv");
+      const openTab = document.getElementById("btnOpenCvNewTab");
+
+      if (state.cvBlobUrl) {
+        URL.revokeObjectURL(state.cvBlobUrl);
+        state.cvBlobUrl = null;
+      }
+
+      if (state.cvFile && state.cvFile.content_base64) {
+        const isPdf = (state.cvFile.mime_type || "").includes("pdf") || state.cvFile.filename.toLowerCase().endsWith(".pdf");
+        const blob = base64ToBlob(state.cvFile.content_base64, state.cvFile.mime_type || "application/pdf");
+        state.cvBlobUrl = URL.createObjectURL(blob);
+
+        titleEl.textContent = state.cvFile.filename;
+        sourceTag.textContent = "CV di SQLite (" + formatBytes(state.cvFile.size_bytes) + ")";
+        dlMain.href = state.cvBlobUrl;
+        dlMain.download = state.cvFile.filename;
+        dlNav.href = state.cvBlobUrl;
+        dlNav.download = state.cvFile.filename;
+        openTab.href = state.cvBlobUrl;
+
+        if (isPdf) {
+          container.innerHTML = '<iframe class="cv-frame" title="Pratinjau CV PDF" src="' + state.cvBlobUrl + '#view=FitH"></iframe>';
+        } else {
+          container.innerHTML = '<pre class="cv-text-fallback">' + escapeHtml(state.cvFile.extracted_text || "") + "</pre>";
+        }
       } else {
-        contactsList.innerHTML = "";
-        secContacts.classList.add("hidden");
+        titleEl.textContent = DEFAULT_CV_NAME;
+        sourceTag.textContent = "Dokumen CV Resmi (PDF)";
+        dlMain.href = DEFAULT_CV_PATH;
+        dlMain.download = DEFAULT_CV_NAME;
+        dlNav.href = DEFAULT_CV_PATH;
+        dlNav.download = DEFAULT_CV_NAME;
+        openTab.href = DEFAULT_CV_PATH;
+        container.innerHTML =
+          '<object class="cv-frame" data="' + DEFAULT_CV_PATH + '#view=FitH" type="application/pdf">' +
+            '<div class="info-box" style="margin:18px;text-align:center;">Pratinjau PDF tidak didukung langsung di browser ini. <a href="' + DEFAULT_CV_PATH + '" target="_blank" rel="noopener noreferrer" style="color:var(--blue-600);font-weight:700;text-decoration:underline;">Klik di sini untuk membuka atau mengunduh CV PDF</a>.</div>' +
+          "</object>";
       }
     }
 
@@ -2323,100 +2827,69 @@
       if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) return "mailto:" + val;
       if (/^https?:\/\//i.test(val)) return sanitizeUrl(val);
       if (lbl.includes("github")) return "https://github.com/" + val.replace(/^@/, "");
-      if (lbl.includes("instagram") || lbl === "ig") return "https://instagram.com/" + val.replace(/^@/, "");
       if (lbl.includes("linkedin")) return val.includes("linkedin.com") ? sanitizeUrl(val) : "https://linkedin.com/in/" + val.replace(/^@/, "");
-      if (lbl.includes("twitter") || lbl === "x") return "https://x.com/" + val.replace(/^@/, "");
-      if (lbl.includes("whatsapp") || lbl === "wa") {
-        const digits = val.replace(/\D/g, "");
+      if (lbl.includes("instagram")) return "https://instagram.com/" + val.replace(/^@/, "");
+      if (lbl.includes("whatsapp") || lbl.includes("telepon") || lbl.includes("hp")) {
+        let digits = val.replace(/\D/g, "");
+        if (digits.startsWith("0")) digits = "62" + digits.slice(1);
         return digits ? "https://wa.me/" + digits : "";
-      }
-      if (lbl.includes("telp") || lbl.includes("phone") || lbl.includes("hp")) {
-        const digits = val.replace(/[^+\d]/g, "");
-        return digits ? "tel:" + digits : "";
       }
       return sanitizeUrl(val);
     }
 
-    function renderTimeline() {
-      const sec = document.getElementById("sectionTimeline");
-      const listEl = document.getElementById("timelineList");
-      const filtersEl = document.getElementById("timelineFilters");
-
-      const allItems = [
-        ...profil.pengalaman.map((x) => ({ ...x, kategori: "pengalaman" })),
-        ...profil.pendidikan.map((x) => ({ ...x, kategori: "pendidikan" }))
-      ];
-
-      if (!allItems.length) {
-        listEl.innerHTML = "";
+    function renderContacts() {
+      const sec = document.getElementById("kontak");
+      const grid = document.getElementById("contactsGrid");
+      if (!profil.kontak.length) {
         sec.classList.add("hidden");
+        grid.innerHTML = "";
         return;
       }
-
       sec.classList.remove("hidden");
-      const hasBoth = profil.pendidikan.length > 0 && profil.pengalaman.length > 0;
-      filtersEl.classList.toggle("hidden", !hasBoth);
-      if (!hasBoth) {
-        state.activeTimelineFilter = "all";
-      }
-
-      document.querySelectorAll(".timeline-filter-btn").forEach((btn) => {
-        const isActive = btn.dataset.filter === state.activeTimelineFilter;
-        btn.classList.toggle("active", isActive);
-        btn.setAttribute("aria-selected", String(isActive));
-      });
-
-      const filtered = allItems.filter((item) => {
-        if (state.activeTimelineFilter === "all") return true;
-        return item.kategori === state.activeTimelineFilter;
-      });
-
-      listEl.innerHTML = filtered
-        .map((item) => {
-          const isExp = item.kategori === "pengalaman";
+      grid.innerHTML = profil.kontak
+        .map((c) => {
+          const href = inferContactUrl(c);
+          const target = /^https?:/i.test(href) ? ' target="_blank" rel="noopener noreferrer"' : "";
           return (
-            '<li class="timeline-item ' + (isExp ? "is-pengalaman" : "is-pendidikan") + '">' +
-              '<span class="timeline-dot" aria-hidden="true"></span>' +
-              '<div class="timeline-top">' +
-                '<span class="timeline-badge">' + (isExp ? "Pengalaman" : "Pendidikan") + "</span>" +
-                (item.periode ? '<span class="timeline-period">' + escapeHtml(item.periode) + "</span>" : "") +
+            '<a class="contact-card" href="' + escapeHtml(href || "#kontak") + '"' + target + ">" +
+              '<div class="contact-info">' +
+                '<span class="contact-label">' + escapeHtml(c.label) + "</span>" +
+                '<span class="contact-value">' + escapeHtml(c.value || c.url) + "</span>" +
               "</div>" +
-              (item.judul ? '<h3 class="timeline-role">' + escapeHtml(item.judul) + "</h3>" : "") +
-              (item.institusi ? '<p class="timeline-org">' + escapeHtml(item.institusi) + "</p>" : "") +
-              (item.deskripsi ? '<p class="timeline-desc">' + escapeHtml(item.deskripsi) + "</p>" : "") +
-            "</li>"
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>' +
+            "</a>"
           );
         })
         .join("");
     }
 
     /* =====================================================================
-       8. PARSER IMPORT CV (PDF / TXT / MD / JSON)
+       9. IMPORT CV (PDF / TXT / JSON)
        ===================================================================== */
     function readFileAsDataURL(file) {
       return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result || ""));
-        reader.onerror = () => reject(reader.error);
-        reader.readAsDataURL(file);
+        const r = new FileReader();
+        r.onload = () => resolve(String(r.result || ""));
+        r.onerror = () => reject(r.error);
+        r.readAsDataURL(file);
       });
     }
 
     function readFileAsText(file) {
       return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result || ""));
-        reader.onerror = () => reject(reader.error);
-        reader.readAsText(file);
+        const r = new FileReader();
+        r.onload = () => resolve(String(r.result || ""));
+        r.onerror = () => reject(r.error);
+        r.readAsText(file);
       });
     }
 
     function readFileAsArrayBuffer(file) {
       return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = () => reject(reader.error);
-        reader.readAsArrayBuffer(file);
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = () => reject(r.error);
+        r.readAsArrayBuffer(file);
       });
     }
 
@@ -2433,322 +2906,39 @@
             const content = await page.getTextContent();
             const lines = [];
             let currentY = null;
-            let lineBuf = [];
+            let buf = [];
             content.items.forEach((item) => {
               const y = Math.round(item.transform ? item.transform[5] : 0);
               if (currentY !== null && Math.abs(y - currentY) > 6) {
-                lines.push(lineBuf.join(" ").trim());
-                lineBuf = [];
+                lines.push(buf.join(" ").trim());
+                buf = [];
               }
               currentY = y;
-              if (item.str) lineBuf.push(item.str);
+              if (item.str) buf.push(item.str);
             });
-            if (lineBuf.length) lines.push(lineBuf.join(" ").trim());
+            if (buf.length) lines.push(buf.join(" ").trim());
             pages.push(lines.filter(Boolean).join("\n"));
           }
-          const fullText = pages.join("\n\n").trim();
-          if (fullText) return fullText;
+          return pages.join("\n\n").trim();
         }
       } catch (e) {}
-
-      // Fallback ekstraksi teks sederhana dari stream PDF uncompressed
-      const rawText = new TextDecoder("latin1").decode(new Uint8Array(buffer));
-      const chunks = [];
-      const regex = /\(([^()\\]*(?:\\.[^()\\]*)*)\)\s*Tj/g;
-      let m;
-      while ((m = regex.exec(rawText)) !== null) {
-        const cleaned = m[1].replace(/\\([()\\])/g, "$1").trim();
-        if (cleaned) chunks.push(cleaned);
-      }
-      return chunks.join("\n").trim();
-    }
-
-    function parseJsonCv(text) {
-      const raw = JSON.parse(text);
-      // Mendukung format objek profil lokal maupun JSON Resume standar
-      const basics = raw.basics || {};
-      const parsed = {
-        namaLengkap: cleanStr(raw.namaLengkap || raw.nama || basics.name),
-        namaPanggilan: cleanStr(raw.namaPanggilan || raw.panggilan || ""),
-        peran: cleanStr(raw.peran || raw.status || basics.label),
-        lokasi: cleanStr(raw.lokasi || (basics.location && (basics.location.city || basics.location.region)) || ""),
-        tagline: cleanStr(raw.tagline || ""),
-        tentang: cleanStr(raw.tentang || raw.summary || basics.summary),
-        foto: cleanStr(raw.foto || basics.image || ""),
-        keahlian: [],
-        pendidikan: [],
-        pengalaman: [],
-        proyek: [],
-        kontak: []
-      };
-
-      const rawSkills = raw.keahlian || raw.skills || [];
-      if (typeof rawSkills === "string") {
-        parsed.keahlian = rawSkills.split(/[,;\n|]/).map(cleanStr).filter(Boolean);
-      } else if (Array.isArray(rawSkills)) {
-        rawSkills.forEach((s) => {
-          if (typeof s === "string") parsed.keahlian.push(cleanStr(s));
-          else if (s && typeof s === "object") {
-            if (s.name) parsed.keahlian.push(cleanStr(s.name));
-            if (Array.isArray(s.keywords)) s.keywords.forEach((k) => parsed.keahlian.push(cleanStr(k)));
-          }
-        });
-      }
-      parsed.keahlian = [...new Set(parsed.keahlian.filter(Boolean))];
-
-      const rawEdu = raw.pendidikan || raw.education || [];
-      if (Array.isArray(rawEdu)) {
-        parsed.pendidikan = rawEdu.map((e) => ({
-          judul: cleanStr(e.judul || e.studyType || e.area || e.degree),
-          institusi: cleanStr(e.institusi || e.institution || e.school),
-          periode: cleanStr(e.periode || [e.startDate, e.endDate].filter(Boolean).join(" - ")),
-          deskripsi: cleanStr(e.deskripsi || e.description || e.score)
-        })).filter((e) => e.judul || e.institusi);
-      }
-
-      const rawExp = raw.pengalaman || raw.experience || raw.work || [];
-      if (Array.isArray(rawExp)) {
-        parsed.pengalaman = rawExp.map((w) => ({
-          judul: cleanStr(w.judul || w.position || w.role),
-          institusi: cleanStr(w.institusi || w.company || w.name),
-          periode: cleanStr(w.periode || [w.startDate, w.endDate].filter(Boolean).join(" - ")),
-          deskripsi: cleanStr(w.deskripsi || w.summary || (Array.isArray(w.highlights) ? w.highlights.join("; ") : ""))
-        })).filter((w) => w.judul || w.institusi);
-      }
-
-      const rawProj = raw.proyek || raw.projects || [];
-      if (Array.isArray(rawProj)) {
-        parsed.proyek = rawProj.map((p) => ({
-          judul: cleanStr(p.judul || p.name || p.title),
-          deskripsi: cleanStr(p.deskripsi || p.description),
-          link: cleanStr(p.link || p.url)
-        })).filter((p) => p.judul || p.deskripsi);
-      }
-
-      const rawContacts = raw.kontak || raw.contacts || [];
-      if (Array.isArray(rawContacts)) {
-        parsed.kontak = rawContacts.map((c) => ({
-          label: cleanStr(c.label || c.network || "Kontak"),
-          value: cleanStr(c.value || c.username || c.url),
-          url: cleanStr(c.url || "")
-        })).filter((c) => c.value || c.url);
-      } else if (rawContacts && typeof rawContacts === "object") {
-        Object.entries(rawContacts).forEach(([k, v]) => {
-          if (cleanStr(v)) parsed.kontak.push({ label: k, value: cleanStr(v), url: "" });
-        });
-      }
-
-      if (basics.email) parsed.kontak.push({ label: "Email", value: cleanStr(basics.email), url: "mailto:" + cleanStr(basics.email) });
-      if (basics.url) parsed.kontak.push({ label: "Website", value: cleanStr(basics.url), url: cleanStr(basics.url) });
-      if (Array.isArray(basics.profiles)) {
-        basics.profiles.forEach((pf) => {
-          if (pf.url || pf.username) {
-            parsed.kontak.push({ label: cleanStr(pf.network || "Sosial"), value: cleanStr(pf.username || pf.url), url: cleanStr(pf.url || "") });
-          }
-        });
-      }
-
-      return parsed;
+      return "";
     }
 
     function parsePlainTextCv(text) {
       const lines = text.replace(/\r\n/g, "\n").split("\n").map((l) => l.trim()).filter(Boolean);
-      const result = {
-        namaLengkap: "",
-        namaPanggilan: "",
-        peran: "",
-        lokasi: "",
-        tagline: "",
-        tentang: "",
-        foto: "",
-        keahlian: [],
-        pendidikan: [],
-        pengalaman: [],
-        proyek: [],
-        kontak: []
-      };
-
-      const sections = { header: [], tentang: [], keahlian: [], pendidikan: [], pengalaman: [], proyek: [], kontak: [] };
-      let currentSec = "header";
-
-      const headingMap = [
-        { key: "tentang", re: /^(tentang(\s+saya)?|profil|ringkasan|about(\s+me)?|summary|objective)$/i },
-        { key: "keahlian", re: /^(keahlian|keterampilan|skills?|technical\s+skills?|kompetensi)$/i },
-        { key: "pendidikan", re: /^(pendidikan|riwayat\s+pendidikan|education|academic)$/i },
-        { key: "pengalaman", re: /^(pengalaman(\s+kerja)?|riwayat\s+pengalaman|experience|work\s+experience|employment)$/i },
-        { key: "proyek", re: /^(proyek|projects?|portofolio|portfolio)$/i },
-        { key: "kontak", re: /^(kontak|contact(\s+info)?|hubungi)$/i }
-      ];
-
-      lines.forEach((line) => {
-        const strippedHeading = line.replace(/^#+\s*/, "").replace(/:$/, "").trim();
-        const matchedHeading = headingMap.find((h) => h.re.test(strippedHeading));
-        if (matchedHeading) {
-          currentSec = matchedHeading.key;
-          return;
-        }
-
-        // Cek pola key: value eksplisit (misal "Nama Lengkap: ...")
-        const kv = line.match(/^([A-Za-z\s/]+):\s*(.+)$/);
-        if (kv && currentSec === "header") {
-          const k = kv[1].trim().toLowerCase();
-          const v = kv[2].trim();
-          if (k === "nama lengkap" || k === "nama" || k === "name") { result.namaLengkap = v; return; }
-          if (k === "nama panggilan" || k === "panggilan" || k === "nickname") { result.namaPanggilan = v; return; }
-          if (k === "peran" || k === "status" || k === "peran/status" || k === "role" || k === "jabatan") { result.peran = v; return; }
-          if (k === "lokasi" || k === "alamat" || k === "location" || k === "domisili") { result.lokasi = v; return; }
-          if (k === "tagline" || k === "headline") { result.tagline = v; return; }
-          if (k === "tentang" || k === "tentang saya" || k === "about") { result.tentang = v; return; }
-          if (k === "keahlian" || k === "skills") {
-            result.keahlian.push(...v.split(/[,;|•]/).map(cleanStr).filter(Boolean));
-            return;
-          }
-          if (["email", "github", "instagram", "linkedin", "website", "portfolio", "telepon", "phone", "whatsapp"].includes(k)) {
-            result.kontak.push({ label: kv[1].trim(), value: v, url: "" });
-            return;
-          }
-        }
-
-        sections[currentSec].push(line);
-      });
-
-      // Ekstrak kontak dari seluruh teks (email, github, linkedin, instagram)
-      const fullText = lines.join("\n");
-      const seenContacts = new Set(result.kontak.map((c) => c.value.toLowerCase()));
-      function addContactUnique(label, value, url) {
-        const key = (value || url).toLowerCase();
-        if (!key || seenContacts.has(key)) return;
-        seenContacts.add(key);
-        result.kontak.push({ label, value, url: url || "" });
+      const out = { namaLengkap: "", tentang: "", keahlian: [], kontak: [] };
+      if (lines.length && lines[0].length <= 60 && !lines[0].includes("@")) {
+        out.namaLengkap = lines[0];
       }
-
-      const emailMatch = fullText.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
-      if (emailMatch) addContactUnique("Email", emailMatch[0], "mailto:" + emailMatch[0]);
-
-      const ghMatch = fullText.match(/https?:\/\/(?:www\.)?github\.com\/[A-Za-z0-9_.-]+/i);
-      if (ghMatch) addContactUnique("GitHub", ghMatch[0].replace(/^https?:\/\/(www\.)?/i, ""), ghMatch[0]);
-
-      const liMatch = fullText.match(/https?:\/\/(?:www\.)?linkedin\.com\/in\/[A-Za-z0-9_.-]+/i);
-      if (liMatch) addContactUnique("LinkedIn", liMatch[0].replace(/^https?:\/\/(www\.)?/i, ""), liMatch[0]);
-
-      const igMatch = fullText.match(/https?:\/\/(?:www\.)?instagram\.com\/[A-Za-z0-9_.-]+/i);
-      if (igMatch) addContactUnique("Instagram", igMatch[0].replace(/^https?:\/\/(www\.)?/i, ""), igMatch[0]);
-
-      // Jika header berisi baris non-kv (CV PDF biasa)
-      if (!result.namaLengkap && sections.header.length) {
-        const candidate = sections.header[0].replace(/^#+\s*/, "");
-        if (candidate.length <= 60 && !candidate.includes("@")) {
-          result.namaLengkap = candidate;
-        }
-      }
-      if (!result.peran && sections.header.length > 1) {
-        const second = sections.header[1];
-        if (!second.includes("@") && !second.startsWith("http") && second.length <= 80) {
-          result.peran = second;
-        }
-      }
-      if (!result.tagline && sections.header.length > 2) {
-        const third = sections.header[2];
-        if (!third.includes("@") && !third.startsWith("http") && third.length <= 140) {
-          result.tagline = third;
-        }
-      }
-
-      // Tentang
-      if (!result.tentang && sections.tentang.length) {
-        result.tentang = sections.tentang.join(" ");
-      }
-
-      // Keahlian
-      if (sections.keahlian.length) {
-        sections.keahlian.forEach((line) => {
-          line
-            .replace(/^[-•*]\s*/, "")
-            .split(/[,;|•]/)
-            .map(cleanStr)
-            .filter((s) => s && s.length <= 45)
-            .forEach((s) => result.keahlian.push(s));
-        });
-      }
-      result.keahlian = [...new Set(result.keahlian)];
-
-      // Helper parse timeline lines: "Judul | Institusi | Periode | Deskripsi" atau format bebas
-      function parseTimelineLines(arr) {
-        const items = [];
-        arr.forEach((rawLine) => {
-          const line = rawLine.replace(/^[-•*]\s*/, "").trim();
-          if (!line) return;
-          if (line.includes("|")) {
-            const parts = line.split("|").map(cleanStr);
-            items.push({
-              judul: parts[0] || "",
-              institusi: parts[1] || "",
-              periode: parts[2] || "",
-              deskripsi: parts.slice(3).join(" | ")
-            });
-            return;
-          }
-          const periodMatch = line.match(/((?:19|20)\d{2}\s*[-–—]\s*(?:(?:19|20)\d{2}|Sekarang|Present|Kini)|(?:19|20)\d{2})/i);
-          if (periodMatch) {
-            const periode = periodMatch[1].trim();
-            const rest = line.replace(periodMatch[0], "").replace(/^[\s(),-]+|[\s(),-]+$/g, "").trim();
-            const splitOrg = rest.split(/\s+[-–—@]\s+|\s+di\s+|\s+at\s+/i);
-            items.push({
-              judul: cleanStr(splitOrg[0]) || rest,
-              institusi: cleanStr(splitOrg[1] || ""),
-              periode,
-              deskripsi: ""
-            });
-          } else if (items.length && !items[items.length - 1].deskripsi) {
-            items[items.length - 1].deskripsi = line;
-          } else {
-            items.push({ judul: line, institusi: "", periode: "", deskripsi: "" });
-          }
-        });
-        return items.filter((i) => i.judul || i.institusi);
-      }
-
-      result.pendidikan = parseTimelineLines(sections.pendidikan);
-      result.pengalaman = parseTimelineLines(sections.pengalaman);
-
-      // Proyek
-      sections.proyek.forEach((rawLine) => {
-        const line = rawLine.replace(/^[-•*]\s*/, "").trim();
-        if (!line) return;
-        if (line.includes("|")) {
-          const parts = line.split("|").map(cleanStr);
-          result.proyek.push({
-            judul: parts[0] || "Proyek",
-            deskripsi: parts[1] || "",
-            link: parts[2] || ""
-          });
-        } else {
-          const urlMatch = line.match(/https?:\/\/\S+/i);
-          const link = urlMatch ? urlMatch[0] : "";
-          const cleaned = line.replace(link, "").replace(/[-–—:]\s*$/, "").trim();
-          const colonIdx = cleaned.indexOf(":");
-          if (colonIdx > 0 && colonIdx < 50) {
-            result.proyek.push({
-              judul: cleaned.slice(0, colonIdx).trim(),
-              deskripsi: cleaned.slice(colonIdx + 1).trim(),
-              link
-            });
-          } else {
-            result.proyek.push({ judul: cleaned || "Proyek", deskripsi: "", link });
-          }
-        }
-      });
-
-      // Kontak tambahan di section kontak
-      sections.kontak.forEach((rawLine) => {
-        const line = rawLine.replace(/^[-•*]\s*/, "").trim();
-        const kv = line.match(/^([^:]{2,25}):\s*(.+)$/);
-        if (kv) {
-          addContactUnique(kv[1].trim(), kv[2].trim(), "");
-        }
-      });
-
-      return result;
+      const full = lines.join("\n");
+      const email = full.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
+      if (email) out.kontak.push({ label: "Email", value: email[0], url: "mailto:" + email[0] });
+      const li = full.match(/(?:https?:\/\/)?(?:www\.)?linkedin\.com\/in\/[A-Za-z0-9_.-]+/i);
+      if (li) out.kontak.push({ label: "LinkedIn", value: li[0].replace(/^https?:\/\//i, ""), url: li[0].startsWith("http") ? li[0] : "https://" + li[0] });
+      const gh = full.match(/(?:https?:\/\/)?(?:www\.)?github\.com\/[A-Za-z0-9_.-]+/i);
+      if (gh) out.kontak.push({ label: "GitHub", value: gh[0].replace(/^https?:\/\//i, ""), url: gh[0].startsWith("http") ? gh[0] : "https://" + gh[0] });
+      return out;
     }
 
     async function handleCvFile(file) {
@@ -2757,10 +2947,9 @@
         showToast("Ukuran file CV maksimal 8 MB.", true);
         return;
       }
-
       const statusBox = document.getElementById("cvImportStatus");
       statusBox.classList.remove("hidden");
-      statusBox.textContent = "Memproses file CV: " + file.name + "...";
+      statusBox.textContent = "Memproses CV: " + file.name + "...";
 
       const autoParse = document.getElementById("chkAutoParseCv").checked;
       const storeFile = document.getElementById("chkStoreCvFile").checked;
@@ -2768,17 +2957,24 @@
 
       try {
         let extractedText = "";
-        let parsedData = null;
-
         if (ext === "json" || file.type === "application/json") {
           extractedText = await readFileAsText(file);
-          if (autoParse) parsedData = parseJsonCv(extractedText);
+          if (autoParse) {
+            const parsed = JSON.parse(extractedText);
+            applyDataToProfilObject({ ...profil, ...parsed });
+          }
         } else if (ext === "pdf" || file.type === "application/pdf") {
           extractedText = await extractTextFromPdf(file);
-          if (autoParse && extractedText) parsedData = parsePlainTextCv(extractedText);
+          if (autoParse && extractedText) {
+            const parsed = parsePlainTextCv(extractedText);
+            if (parsed.namaLengkap) profil.namaLengkap = parsed.namaLengkap;
+          }
         } else {
           extractedText = await readFileAsText(file);
-          if (autoParse) parsedData = parsePlainTextCv(extractedText);
+          if (autoParse) {
+            const parsed = parsePlainTextCv(extractedText);
+            if (parsed.namaLengkap) profil.namaLengkap = parsed.namaLengkap;
+          }
         }
 
         if (storeFile) {
@@ -2786,7 +2982,7 @@
           const base64 = dataUrl.includes(",") ? dataUrl.split(",")[1] : dataUrl;
           state.cvFile = {
             filename: file.name,
-            mime_type: file.type || (ext === "pdf" ? "application/pdf" : ext === "json" ? "application/json" : "text/plain"),
+            mime_type: file.type || (ext === "pdf" ? "application/pdf" : "text/plain"),
             size_bytes: file.size,
             content_base64: base64,
             extracted_text: extractedText,
@@ -2794,47 +2990,116 @@
           };
         }
 
-        let filledCount = 0;
-        if (autoParse && parsedData) {
-          // Gabungkan hanya field yang berhasil ditemukan (tanpa mengarang data kosong)
-          const merged = {
-            namaLengkap: parsedData.namaLengkap || profil.namaLengkap,
-            namaPanggilan: parsedData.namaPanggilan || profil.namaPanggilan,
-            peran: parsedData.peran || profil.peran,
-            lokasi: parsedData.lokasi || profil.lokasi,
-            tagline: parsedData.tagline || profil.tagline,
-            tentang: parsedData.tentang || profil.tentang,
-            foto: parsedData.foto || profil.foto,
-            keahlian: parsedData.keahlian.length ? parsedData.keahlian : profil.keahlian,
-            pendidikan: parsedData.pendidikan.length ? parsedData.pendidikan : profil.pendidikan,
-            pengalaman: parsedData.pengalaman.length ? parsedData.pengalaman : profil.pengalaman,
-            proyek: parsedData.proyek.length ? parsedData.proyek : profil.proyek,
-            kontak: parsedData.kontak.length ? parsedData.kontak : profil.kontak
-          };
-          Object.keys(parsedData).forEach((k) => {
-            const v = parsedData[k];
-            if ((typeof v === "string" && v) || (Array.isArray(v) && v.length)) filledCount++;
-          });
-          applyDataToProfilObject(merged);
-        }
-
         await saveStateToDatabase();
         renderAll();
-
-        const summary = [
-          storeFile ? "File CV disimpan ke SQLite (" + formatBytes(file.size) + ")." : "",
-          autoParse
-            ? filledCount > 0
-              ? "Berhasil mengekstrak " + filledCount + " bagian data ke profil."
-              : "File CV tersimpan, namun teks terstruktur tidak terdeteksi — Anda bisa melengkapi detailnya di tombol Edit Profil."
-            : ""
-        ].filter(Boolean).join(" ");
-
-        statusBox.textContent = summary;
-        showToast("Import CV berhasil disimpan ke SQLite.");
+        statusBox.textContent = "CV " + file.name + " berhasil disimpan ke SQLite dan ditampilkan di bagian CV.";
+        showToast("CV baru berhasil diimpor ke SQLite.");
       } catch (err) {
-        statusBox.textContent = "Gagal memproses CV: " + (err.message || err);
-        showToast("Gagal memproses file CV.", true);
+        statusBox.textContent = "Gagal memproses file CV: " + (err.message || err);
+        showToast("Gagal memproses CV.", true);
+      }
+    }
+
+    /* =====================================================================
+       10. EDIT MODAL & SQLITE INSPECTOR
+       ===================================================================== */
+    function populateEditModal() {
+      document.getElementById("inNamaLengkap").value = profil.namaLengkap;
+      document.getElementById("inNamaPanggilan").value = profil.namaPanggilan;
+      document.getElementById("inPeran").value = profil.peran;
+      document.getElementById("inLokasi").value = profil.lokasi;
+      document.getElementById("inTagline").value = profil.tagline;
+      document.getElementById("inTentang").value = profil.tentang;
+      document.getElementById("inHardSkills").value = profil.keahlian.join(", ");
+      document.getElementById("inSoftSkills").value = profil.softSkills.join(", ");
+      document.getElementById("inFoto").value = profil.foto;
+      document.getElementById("inFotoUpload").value = "";
+      document.getElementById("inGithubUser").value = profil.githubUsername;
+
+      const tWrap = document.getElementById("timelineRepeater");
+      tWrap.innerHTML = "";
+      profil.pengalaman.forEach((i) => appendTimelineRow({ ...i, kategori: "pengalaman" }));
+      profil.pendidikan.forEach((i) => appendTimelineRow({ ...i, kategori: "pendidikan" }));
+      profil.organisasi.forEach((i) => appendTimelineRow({ ...i, kategori: "organisasi" }));
+
+      const cWrap = document.getElementById("contactsRepeater");
+      cWrap.innerHTML = "";
+      profil.kontak.forEach((c) => appendContactRow(c));
+    }
+
+    function appendTimelineRow(item) {
+      const wrap = document.getElementById("timelineRepeater");
+      const card = document.createElement("div");
+      card.className = "repeater-card";
+      card.innerHTML =
+        '<div class="repeater-head"><span>Item Timeline</span><button type="button" class="btn btn-sm btn-danger btn-remove-row">Hapus</button></div>' +
+        '<div class="form-grid">' +
+          '<div class="field"><label>Kategori</label><select class="select f-kategori">' +
+            '<option value="pengalaman"' + (item.kategori === "pengalaman" ? " selected" : "") + ">Pengalaman Kerja</option>" +
+            '<option value="pendidikan"' + (item.kategori === "pendidikan" ? " selected" : "") + ">Pendidikan</option>" +
+            '<option value="organisasi"' + (item.kategori === "organisasi" ? " selected" : "") + ">Organisasi</option>" +
+          "</select></div>" +
+          '<div class="field"><label>Periode</label><input class="input f-periode" type="text" value="' + escapeHtml(item.periode || "") + '" /></div>' +
+          '<div class="field"><label>Posisi / Gelar</label><input class="input f-judul" type="text" value="' + escapeHtml(item.judul || "") + '" /></div>' +
+          '<div class="field"><label>Perusahaan / Institusi</label><input class="input f-institusi" type="text" value="' + escapeHtml(item.institusi || "") + '" /></div>' +
+          '<div class="field full"><label>Deskripsi</label><textarea class="textarea f-deskripsi" style="min-height:66px;">' + escapeHtml(item.deskripsi || "") + "</textarea></div>" +
+        "</div>";
+      card.querySelector(".btn-remove-row").addEventListener("click", () => card.remove());
+      wrap.appendChild(card);
+    }
+
+    function appendContactRow(item) {
+      const wrap = document.getElementById("contactsRepeater");
+      const card = document.createElement("div");
+      card.className = "repeater-card";
+      card.innerHTML =
+        '<div class="repeater-head"><span>Kontak</span><button type="button" class="btn btn-sm btn-danger btn-remove-row">Hapus</button></div>' +
+        '<div class="form-grid">' +
+          '<div class="field"><label>Label</label><input class="input f-label" type="text" value="' + escapeHtml(item.label || "") + '" /></div>' +
+          '<div class="field"><label>Alamat / Username</label><input class="input f-value" type="text" value="' + escapeHtml(item.value || "") + '" /></div>' +
+          '<div class="field full"><label>URL</label><input class="input f-url" type="text" value="' + escapeHtml(item.url || "") + '" /></div>' +
+        "</div>";
+      card.querySelector(".btn-remove-row").addEventListener("click", () => card.remove());
+      wrap.appendChild(card);
+    }
+
+    function refreshDbInspector() {
+      const info = document.getElementById("dbInfoBox");
+      if (state.engineMode === "sqlite-wasm" && state.db) {
+        const repoCnt = queryAllObjects("SELECT COUNT(*) AS c FROM github_repos;")[0]?.c || 0;
+        const tlCnt = queryAllObjects("SELECT COUNT(*) AS c FROM timeline;")[0]?.c || 0;
+        const skCnt = queryAllObjects("SELECT COUNT(*) AS c FROM skills;")[0]?.c || 0;
+        info.innerHTML =
+          "<strong>Engine:</strong> SQLite " + escapeHtml(state.sqliteVersion) + " (WebAssembly, sumber: <code>github.com/sqlite/sqlite</code>)<br>" +
+          "<strong>Penyimpanan:</strong> Persisten di IndexedDB browser<br>" +
+          "<strong>Ringkasan:</strong> " + repoCnt + " repositori GitHub, " + tlCnt + " item timeline, " + skCnt + " keahlian.";
+      } else {
+        info.innerHTML = "<strong>Mode Offline:</strong> Data tersimpan di <code>localStorage</code>.";
+      }
+    }
+
+    function runSqlInspectorQuery(sqlText) {
+      const output = document.getElementById("sqlOutput");
+      if (state.engineMode !== "sqlite-wasm" || !state.db) {
+        output.textContent = "SQLite WASM belum aktif.";
+        return;
+      }
+      const trimmed = cleanStr(sqlText);
+      if (!/^select\b/i.test(trimmed)) {
+        output.textContent = "Inspector hanya menjalankan query SELECT (read-only).";
+        return;
+      }
+      try {
+        const res = state.db.exec(trimmed);
+        if (!res.length) { output.textContent = "(0 baris)"; return; }
+        const rows = res[0].values.map((row) => {
+          const obj = {};
+          res[0].columns.forEach((col, i) => { obj[col] = row[i]; });
+          return obj;
+        });
+        output.textContent = JSON.stringify(rows, null, 2);
+      } catch (err) {
+        output.textContent = "SQL Error: " + (err.message || err);
       }
     }
 
@@ -2849,236 +3114,8 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    function base64ToBlob(base64, mimeType) {
-      const bin = atob(base64);
-      const arr = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-      return new Blob([arr], { type: mimeType || "application/octet-stream" });
-    }
-
-    function downloadStoredCv() {
-      if (!state.cvFile || !state.cvFile.content_base64) {
-        showToast("Belum ada file CV yang tersimpan.", true);
-        return;
-      }
-      const blob = base64ToBlob(state.cvFile.content_base64, state.cvFile.mime_type);
-      downloadBlob(blob, state.cvFile.filename || "CV");
-    }
-
-    function openCvPreview() {
-      if (!state.cvFile || !state.cvFile.content_base64) return;
-      const body = document.getElementById("cvPreviewBody");
-      document.getElementById("modalPreviewCvTitle").textContent = "Pratinjau CV — " + state.cvFile.filename;
-      if (state.previewBlobUrl) {
-        URL.revokeObjectURL(state.previewBlobUrl);
-        state.previewBlobUrl = null;
-      }
-
-      if ((state.cvFile.mime_type || "").includes("pdf") || state.cvFile.filename.toLowerCase().endsWith(".pdf")) {
-        const blob = base64ToBlob(state.cvFile.content_base64, "application/pdf");
-        state.previewBlobUrl = URL.createObjectURL(blob);
-        body.innerHTML =
-          '<iframe class="cv-preview-frame" title="Pratinjau PDF CV" src="' + state.previewBlobUrl + '"></iframe>' +
-          (state.cvFile.extracted_text
-            ? '<details class="info-box"><summary style="cursor:pointer;font-weight:700;">Lihat Teks Hasil Ekstraksi</summary><pre class="cv-preview-text" style="margin-top:10px;max-height:220px;">' + escapeHtml(state.cvFile.extracted_text) + "</pre></details>"
-            : "");
-      } else {
-        let textContent = state.cvFile.extracted_text || "";
-        if (!textContent) {
-          try { textContent = atob(state.cvFile.content_base64); } catch (e) {}
-        }
-        body.innerHTML = '<pre class="cv-preview-text">' + escapeHtml(textContent) + "</pre>";
-      }
-      openModal("modalPreviewCv");
-    }
-
     /* =====================================================================
-       9. MODAL EDIT PROFIL (DYNAMIC FORM REPEATERS)
-       ===================================================================== */
-    function populateEditModal() {
-      document.getElementById("inNamaLengkap").value = profil.namaLengkap;
-      document.getElementById("inNamaPanggilan").value = profil.namaPanggilan;
-      document.getElementById("inPeran").value = profil.peran;
-      document.getElementById("inLokasi").value = profil.lokasi;
-      document.getElementById("inTagline").value = profil.tagline;
-      document.getElementById("inTentang").value = profil.tentang;
-      document.getElementById("inKeahlian").value = profil.keahlian.join(", ");
-      document.getElementById("inFoto").value = profil.foto;
-      document.getElementById("inFotoUpload").value = "";
-
-      const tWrap = document.getElementById("timelineRepeater");
-      tWrap.innerHTML = "";
-      profil.pengalaman.forEach((item) => appendTimelineRow({ ...item, kategori: "pengalaman" }));
-      profil.pendidikan.forEach((item) => appendTimelineRow({ ...item, kategori: "pendidikan" }));
-
-      const pWrap = document.getElementById("projectsRepeater");
-      pWrap.innerHTML = "";
-      profil.proyek.forEach((item) => appendProjectRow(item));
-
-      const cWrap = document.getElementById("contactsRepeater");
-      cWrap.innerHTML = "";
-      profil.kontak.forEach((item) => appendContactRow(item));
-    }
-
-    function appendTimelineRow(item) {
-      const wrap = document.getElementById("timelineRepeater");
-      const card = document.createElement("div");
-      card.className = "repeater-card";
-      card.innerHTML =
-        '<div class="repeater-head">' +
-          '<span>Item Timeline</span>' +
-          '<button type="button" class="btn btn-sm btn-danger btn-remove-row">Hapus</button>' +
-        "</div>" +
-        '<div class="form-grid">' +
-          '<div class="field">' +
-            "<label>Kategori</label>" +
-            '<select class="select f-kategori">' +
-              '<option value="pendidikan"' + (item.kategori === "pendidikan" ? " selected" : "") + ">Pendidikan</option>" +
-              '<option value="pengalaman"' + (item.kategori === "pengalaman" ? " selected" : "") + ">Pengalaman</option>" +
-            "</select>" +
-          "</div>" +
-          '<div class="field">' +
-            "<label>Periode</label>" +
-            '<input class="input f-periode" type="text" placeholder="Contoh: 2022 - 2026" value="' + escapeHtml(item.periode || "") + '" />' +
-          "</div>" +
-          '<div class="field">' +
-            "<label>Judul / Gelar / Posisi</label>" +
-            '<input class="input f-judul" type="text" placeholder="Contoh: S1 Teknik Informatika / Front-End Developer" value="' + escapeHtml(item.judul || "") + '" />' +
-          "</div>" +
-          '<div class="field">' +
-            "<label>Institusi / Perusahaan</label>" +
-            '<input class="input f-institusi" type="text" placeholder="Contoh: Universitas / Perusahaan" value="' + escapeHtml(item.institusi || "") + '" />' +
-          "</div>" +
-          '<div class="field full">' +
-            "<label>Deskripsi Singkat (opsional)</label>" +
-            '<textarea class="textarea f-deskripsi" style="min-height:60px;" placeholder="Pencapaian atau tanggung jawab utama">' + escapeHtml(item.deskripsi || "") + "</textarea>" +
-          "</div>" +
-        "</div>";
-      card.querySelector(".btn-remove-row").addEventListener("click", () => card.remove());
-      wrap.appendChild(card);
-    }
-
-    function appendProjectRow(item) {
-      const wrap = document.getElementById("projectsRepeater");
-      const card = document.createElement("div");
-      card.className = "repeater-card";
-      card.innerHTML =
-        '<div class="repeater-head">' +
-          "<span>Proyek</span>" +
-          '<button type="button" class="btn btn-sm btn-danger btn-remove-row">Hapus</button>' +
-        "</div>" +
-        '<div class="form-grid">' +
-          '<div class="field">' +
-            "<label>Judul Proyek</label>" +
-            '<input class="input f-judul" type="text" placeholder="Nama proyek" value="' + escapeHtml(item.judul || "") + '" />' +
-          "</div>" +
-          '<div class="field">' +
-            "<label>Link Proyek (opsional)</label>" +
-            '<input class="input f-link" type="text" placeholder="https://github.com/..." value="' + escapeHtml(item.link || "") + '" />' +
-          "</div>" +
-          '<div class="field full">' +
-            "<label>Deskripsi Singkat</label>" +
-            '<input class="input f-deskripsi" type="text" placeholder="Penjelasan singkat proyek" value="' + escapeHtml(item.deskripsi || "") + '" />' +
-          "</div>" +
-        "</div>";
-      card.querySelector(".btn-remove-row").addEventListener("click", () => card.remove());
-      wrap.appendChild(card);
-    }
-
-    function appendContactRow(item) {
-      const wrap = document.getElementById("contactsRepeater");
-      const card = document.createElement("div");
-      card.className = "repeater-card";
-      card.innerHTML =
-        '<div class="repeater-head">' +
-          "<span>Kontak</span>" +
-          '<button type="button" class="btn btn-sm btn-danger btn-remove-row">Hapus</button>' +
-        "</div>" +
-        '<div class="form-grid">' +
-          '<div class="field">' +
-            "<label>Platform / Label</label>" +
-            '<input class="input f-label" type="text" placeholder="Email, GitHub, Instagram, dll" value="' + escapeHtml(item.label || "") + '" />' +
-          "</div>" +
-          '<div class="field">' +
-            "<label>Username / Alamat</label>" +
-            '<input class="input f-value" type="text" placeholder="nama@email.com atau @username" value="' + escapeHtml(item.value || "") + '" />' +
-          "</div>" +
-          '<div class="field full">' +
-            "<label>URL Langsung (opsional)</label>" +
-            '<input class="input f-url" type="text" placeholder="https://... atau mailto:..." value="' + escapeHtml(item.url || "") + '" />' +
-          "</div>" +
-        "</div>";
-      card.querySelector(".btn-remove-row").addEventListener("click", () => card.remove());
-      wrap.appendChild(card);
-    }
-
-    /* =====================================================================
-       10. SQLITE INSPECTOR & EXPORT / IMPORT .SQLITE
-       ===================================================================== */
-    function refreshDbInspector() {
-      const info = document.getElementById("dbInfoBox");
-      if (state.engineMode === "sqlite-wasm" && state.db) {
-        const counts = {
-          skills: queryAllObjects("SELECT COUNT(*) AS c FROM skills;")[0]?.c || 0,
-          timeline: queryAllObjects("SELECT COUNT(*) AS c FROM timeline;")[0]?.c || 0,
-          projects: queryAllObjects("SELECT COUNT(*) AS c FROM projects;")[0]?.c || 0,
-          contacts: queryAllObjects("SELECT COUNT(*) AS c FROM contacts;")[0]?.c || 0,
-          cv: queryAllObjects("SELECT COUNT(*) AS c FROM cv_files;")[0]?.c || 0
-        };
-        info.innerHTML =
-          "<strong>Engine:</strong> SQLite " + escapeHtml(state.sqliteVersion) + " (WebAssembly, sumber: <code>github.com/sqlite/sqlite</code>)<br>" +
-          "<strong>Penyimpanan:</strong> Persisten otomatis di IndexedDB browser<br>" +
-          "<strong>Ringkasan Data:</strong> " + counts.skills + " keahlian, " + counts.timeline + " timeline, " + counts.projects + " proyek, " + counts.contacts + " kontak, " + counts.cv + " file CV.";
-      } else {
-        info.innerHTML =
-          "<strong>Mode Offline:</strong> CDN SQLite WASM tidak terjangkau saat ini, sehingga data disimpan di <code>localStorage</code>. Hubungkan ke internet untuk mengaktifkan engine SQLite WASM penuh.";
-      }
-    }
-
-    function runSqlInspectorQuery(sqlText) {
-      const output = document.getElementById("sqlOutput");
-      if (state.engineMode !== "sqlite-wasm" || !state.db) {
-        output.textContent = "SQLite WASM belum aktif (sedang dalam mode offline fallback).";
-        return;
-      }
-      const trimmed = cleanStr(sqlText);
-      if (!/^select\b/i.test(trimmed)) {
-        output.textContent = "Inspector hanya menjalankan query SELECT (read-only) untuk keamanan data.";
-        return;
-      }
-      try {
-        const res = state.db.exec(trimmed);
-        if (!res.length) {
-          output.textContent = "(0 baris)";
-          return;
-        }
-        const rows = res[0].values.map((row) => {
-          const obj = {};
-          res[0].columns.forEach((col, i) => {
-            obj[col] = row[i];
-          });
-          return obj;
-        });
-        output.textContent = JSON.stringify(rows, null, 2);
-      } catch (err) {
-        output.textContent = "SQL Error: " + (err.message || err);
-      }
-    }
-
-    function copyProfilCode() {
-      const code = "const profil = " + JSON.stringify(profil, null, 2) + ";";
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).then(
-          () => showToast("Kode const profil berhasil disalin ke clipboard."),
-          () => showToast("Gagal menyalin otomatis ke clipboard.", true)
-        );
-      } else {
-        showToast("Clipboard tidak didukung di browser ini.", true);
-      }
-    }
-
-    /* =====================================================================
-       11. MODAL HELPERS & EVENT LISTENERS
+       11. MODAL & EVENTS
        ===================================================================== */
     function openModal(id) {
       document.getElementById(id).classList.remove("hidden");
@@ -3095,46 +3132,52 @@
     function bindEvents() {
       syncThemeButton();
 
-      // Toggle tema
       document.getElementById("btnToggleTheme").addEventListener("click", () => {
         const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        setTheme(next, true);
+        setTheme(next);
       });
 
-      // Buka modal
-      document.getElementById("btnOpenImportCv").addEventListener("click", () => openModal("modalImportCv"));
-      document.getElementById("btnEmptyImportCv").addEventListener("click", () => openModal("modalImportCv"));
+      // GitHub filters & search
+      document.getElementById("repoLangFilters").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-lang]");
+        if (!btn) return;
+        state.activeLangFilter = btn.dataset.lang;
+        renderRepos();
+      });
 
-      function openEdit() {
+      document.getElementById("repoSearchInput").addEventListener("input", (e) => {
+        state.repoSearch = e.target.value;
+        renderRepos();
+      });
+
+      document.getElementById("btnSyncGithub").addEventListener("click", () => syncGithubRepos(false));
+
+      // Timeline filters
+      document.querySelectorAll("[data-tfilter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeTimelineFilter = btn.dataset.tfilter;
+          renderTimeline();
+        });
+      });
+
+      // Modals open/close
+      document.getElementById("btnOpenImportCv").addEventListener("click", () => openModal("modalImportCv"));
+      document.getElementById("btnFooterImportCv").addEventListener("click", () => openModal("modalImportCv"));
+      document.getElementById("btnOpenEdit").addEventListener("click", () => {
         populateEditModal();
         openModal("modalEdit");
-      }
-      document.getElementById("btnOpenEdit").addEventListener("click", openEdit);
-      document.getElementById("btnEmptyEdit").addEventListener("click", openEdit);
-
-      function openDb() {
+      });
+      document.getElementById("btnOpenDb").addEventListener("click", () => {
         refreshDbInspector();
         runSqlInspectorQuery(document.getElementById("sqlQueryInput").value);
         openModal("modalDb");
-      }
-      document.getElementById("btnOpenDb").addEventListener("click", openDb);
-      document.getElementById("btnFooterDb").addEventListener("click", openDb);
-      document.getElementById("btnEmptyLoadDb").addEventListener("click", () => {
-        openDb();
-        document.getElementById("sqliteFileInput").click();
       });
 
-      document.getElementById("btnFooterCopyProfil").addEventListener("click", copyProfilCode);
-      document.getElementById("btnCopyProfilCode").addEventListener("click", copyProfilCode);
-
-      // Tutup modal (tombol close, backdrop, tombol Escape)
       document.querySelectorAll("[data-close-modal]").forEach((btn) => {
         btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
       });
       document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
-        backdrop.addEventListener("click", (e) => {
-          if (e.target === backdrop) closeModal(backdrop.id);
-        });
+        backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeModal(backdrop.id); });
       });
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
@@ -3142,59 +3185,35 @@
         }
       });
 
-      // Filter timeline
-      document.querySelectorAll(".timeline-filter-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.activeTimelineFilter = btn.dataset.filter;
-          renderTimeline();
-        });
-      });
-
-      // Copy kontak non-link
-      document.getElementById("contactsList").addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-copy-contact]");
-        if (!btn) return;
-        const val = btn.getAttribute("data-copy-contact");
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(val).then(() => showToast("Disalin: " + val));
-        }
-      });
-
-      // Tab di modal edit
+      // Edit tabs & repeaters
       document.querySelectorAll("[data-edit-tab]").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.querySelectorAll("[data-edit-tab]").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
-          document.querySelectorAll(".edit-tab-panel").forEach((panel) => {
-            panel.classList.toggle("hidden", panel.id !== btn.dataset.editTab);
-          });
+          document.querySelectorAll(".edit-tab-panel").forEach((p) => p.classList.toggle("hidden", p.id !== btn.dataset.editTab));
         });
       });
 
-      // Upload foto sebagai Data URL
       document.getElementById("inFotoUpload").addEventListener("change", async (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
-        if (file.size > 2 * 1024 * 1024) {
-          showToast("Ukuran foto maksimal 2 MB.", true);
-          return;
-        }
-        const dataUrl = await readFileAsDataURL(file);
-        document.getElementById("inFoto").value = dataUrl;
-        showToast("Foto dimuat. Klik 'Simpan ke SQLite' untuk menyimpan.");
+        if (file.size > 2 * 1024 * 1024) { showToast("Ukuran foto maksimal 2 MB.", true); return; }
+        document.getElementById("inFoto").value = await readFileAsDataURL(file);
+        showToast("Foto dimuat. Klik Simpan ke SQLite.");
       });
 
-      // Tambah baris repeater
-      document.getElementById("btnAddPendidikan").addEventListener("click", () => appendTimelineRow({ kategori: "pendidikan" }));
       document.getElementById("btnAddPengalaman").addEventListener("click", () => appendTimelineRow({ kategori: "pengalaman" }));
-      document.getElementById("btnAddProyek").addEventListener("click", () => appendProjectRow({}));
+      document.getElementById("btnAddPendidikan").addEventListener("click", () => appendTimelineRow({ kategori: "pendidikan" }));
+      document.getElementById("btnAddOrganisasi").addEventListener("click", () => appendTimelineRow({ kategori: "organisasi" }));
       document.getElementById("btnAddKontak").addEventListener("click", () => appendContactRow({}));
 
-      // Submit form edit profil
       document.getElementById("editProfileForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const pendidikan = [];
+        const prevUser = profil.githubUsername;
         const pengalaman = [];
+        const pendidikan = [];
+        const organisasi = [];
+
         document.querySelectorAll("#timelineRepeater .repeater-card").forEach((card) => {
           const item = {
             judul: cleanStr(card.querySelector(".f-judul").value),
@@ -3203,18 +3222,10 @@
             deskripsi: cleanStr(card.querySelector(".f-deskripsi").value)
           };
           if (!item.judul && !item.institusi) return;
-          if (card.querySelector(".f-kategori").value === "pendidikan") pendidikan.push(item);
+          const cat = card.querySelector(".f-kategori").value;
+          if (cat === "pendidikan") pendidikan.push(item);
+          else if (cat === "organisasi") organisasi.push(item);
           else pengalaman.push(item);
-        });
-
-        const proyek = [];
-        document.querySelectorAll("#projectsRepeater .repeater-card").forEach((card) => {
-          const item = {
-            judul: cleanStr(card.querySelector(".f-judul").value),
-            deskripsi: cleanStr(card.querySelector(".f-deskripsi").value),
-            link: cleanStr(card.querySelector(".f-link").value)
-          };
-          if (item.judul || item.deskripsi || item.link) proyek.push(item);
         });
 
         const kontak = [];
@@ -3235,33 +3246,31 @@
           tagline: document.getElementById("inTagline").value,
           tentang: document.getElementById("inTentang").value,
           foto: document.getElementById("inFoto").value,
-          keahlian: document.getElementById("inKeahlian").value.split(",").map(cleanStr).filter(Boolean),
-          pendidikan,
+          githubUsername: document.getElementById("inGithubUser").value,
+          keahlian: document.getElementById("inHardSkills").value.split(",").map(cleanStr).filter(Boolean),
+          softSkills: document.getElementById("inSoftSkills").value.split(",").map(cleanStr).filter(Boolean),
           pengalaman,
-          proyek,
+          pendidikan,
+          organisasi,
+          proyek: profil.proyek,
           kontak
         });
 
         await saveStateToDatabase();
         renderAll();
         closeModal("modalEdit");
-        showToast("Profil berhasil disimpan ke SQLite.");
+        showToast("Perubahan profil disimpan ke SQLite.");
+        if (profil.githubUsername !== prevUser) syncGithubRepos(false);
       });
 
-      // Import CV dropzone & file input
+      // Import CV dropzone
       const dropzone = document.getElementById("cvDropzone");
       const cvInput = document.getElementById("cvFileInput");
       dropzone.addEventListener("click", () => cvInput.click());
       dropzone.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          cvInput.click();
-        }
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); cvInput.click(); }
       });
-      dropzone.addEventListener("dragover", (e) => {
-        e.preventDefault();
-        dropzone.classList.add("dragover");
-      });
+      dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
       dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
       dropzone.addEventListener("drop", (e) => {
         e.preventDefault();
@@ -3275,69 +3284,14 @@
         cvInput.value = "";
       });
 
-      // Template CV helper downloads
-      document.getElementById("btnDownloadTemplateTxt").addEventListener("click", () => {
-        const tpl = [
-          "Nama Lengkap: [Nama Lengkap Anda]",
-          "Nama Panggilan: [Panggilan]",
-          "Peran: [Peran / Status]",
-          "Lokasi: [Kota, Negara]",
-          "Tagline: [1 kalimat singkat tentang Anda]",
-          "",
-          "Tentang Saya",
-          "[Tulis 2-3 kalimat tentang latar belakang dan minat Anda.]",
-          "",
-          "Keahlian",
-          "HTML, CSS, JavaScript, SQLite",
-          "",
-          "Pendidikan",
-          "[Gelar / Jurusan] | [Nama Universitas / Sekolah] | [2021 - 2025] | [Deskripsi singkat]",
-          "",
-          "Pengalaman",
-          "[Posisi / Jabatan] | [Nama Perusahaan / Organisasi] | [2024 - Sekarang] | [Deskripsi singkat]",
-          "",
-          "Proyek",
-          "[Judul Proyek] | [Deskripsi singkat proyek] | [https://github.com/username/repo]",
-          "",
-          "Kontak",
-          "Email: [nama@email.com]",
-          "GitHub: [https://github.com/username]",
-          "Instagram: [@username]"
-        ].join("\n");
-        downloadBlob(new Blob([tpl], { type: "text/plain;charset=utf-8" }), "template-cv.txt");
-      });
-
-      document.getElementById("btnDownloadTemplateJson").addEventListener("click", () => {
-        const tpl = {
-          namaLengkap: "",
-          namaPanggilan: "",
-          peran: "",
-          lokasi: "",
-          tagline: "",
-          tentang: "",
-          keahlian: [],
-          pendidikan: [{ judul: "", institusi: "", periode: "", deskripsi: "" }],
-          pengalaman: [{ judul: "", institusi: "", periode: "", deskripsi: "" }],
-          proyek: [{ judul: "", deskripsi: "", link: "" }],
-          kontak: [{ label: "Email", value: "", url: "" }],
-          foto: ""
-        };
-        downloadBlob(new Blob([JSON.stringify(tpl, null, 2)], { type: "application/json;charset=utf-8" }), "template-cv.json");
-      });
-
-      // Aksi CV tersimpan
-      document.getElementById("btnViewCv").addEventListener("click", openCvPreview);
-      document.getElementById("btnDownloadCv").addEventListener("click", downloadStoredCv);
-      document.getElementById("btnModalDownloadCv").addEventListener("click", downloadStoredCv);
-      document.getElementById("btnDeleteCv").addEventListener("click", async () => {
+      document.getElementById("btnRestoreDefaultCv").addEventListener("click", async () => {
         state.cvFile = null;
         await saveStateToDatabase();
-        renderAll();
-        closeModal("modalPreviewCv");
-        showToast("File CV dihapus dari database.");
+        renderCvViewer();
+        showToast("CV bawaan PDF berhasil dikembalikan.");
       });
 
-      // SQLite inspector actions
+      // SQLite inspector
       document.querySelectorAll(".sql-preset").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.getElementById("sqlQueryInput").value = btn.dataset.sql;
@@ -3349,47 +3303,43 @@
       });
 
       document.getElementById("btnExportSqlite").addEventListener("click", () => {
-        if (state.engineMode !== "sqlite-wasm" || !state.db) {
-          showToast("SQLite WASM belum aktif.", true);
-          return;
-        }
-        const binary = state.db.export();
-        downloadBlob(new Blob([binary], { type: "application/x-sqlite3" }), "profil.sqlite");
-        showToast("Database profil.sqlite berhasil diekspor.");
+        if (state.engineMode !== "sqlite-wasm" || !state.db) { showToast("SQLite WASM belum aktif.", true); return; }
+        downloadBlob(new Blob([state.db.export()], { type: "application/x-sqlite3" }), "rangga-portfolio.sqlite");
+        showToast("Database rangga-portfolio.sqlite diekspor.");
       });
 
-      document.getElementById("btnImportSqlite").addEventListener("click", () => {
-        document.getElementById("sqliteFileInput").click();
-      });
-
+      document.getElementById("btnImportSqlite").addEventListener("click", () => document.getElementById("sqliteFileInput").click());
       document.getElementById("sqliteFileInput").addEventListener("change", async (e) => {
         const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        if (state.engineMode !== "sqlite-wasm" || !state.SQL) {
-          showToast("SQLite WASM belum aktif untuk memuat file .sqlite.", true);
-          return;
-        }
+        if (!file || state.engineMode !== "sqlite-wasm" || !state.SQL) return;
         try {
           const buf = await readFileAsArrayBuffer(file);
-          const importedDb = new state.SQL.Database(new Uint8Array(buf));
-          importedDb.run(SCHEMA_SQL);
-          state.db = importedDb;
+          const imported = new state.SQL.Database(new Uint8Array(buf));
+          imported.run(SCHEMA_SQL);
+          state.db = imported;
           const loaded = readStateFromSqlite();
           applyDataToProfilObject(loaded.profil);
           state.cvFile = loaded.cvFile;
           await idbSet(IDB_KEY, state.db.export());
           renderAll();
           refreshDbInspector();
-          showToast("File database " + file.name + " berhasil dimuat.");
+          showToast("Database " + file.name + " dimuat.");
         } catch (err) {
-          showToast("File .sqlite tidak valid: " + (err.message || err), true);
+          showToast("File .sqlite tidak valid.", true);
         }
         e.target.value = "";
       });
 
+      document.getElementById("btnCopyProfilCode").addEventListener("click", () => {
+        const code = "const profil = " + JSON.stringify(profil, null, 2) + ";";
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(code).then(() => showToast("Kode const profil disalin."));
+        }
+      });
+
       document.getElementById("btnResetDb").addEventListener("click", async () => {
-        if (!window.confirm("Hapus seluruh data profil, timeline, dan CV dari database SQLite lokal?")) return;
-        applyDataToProfilObject({});
+        if (!window.confirm("Reset database lokal ke data CV & GitHub bawaan?")) return;
+        applyDataToProfilObject(DEFAULT_PROFIL);
         state.cvFile = null;
         if (state.engineMode === "sqlite-wasm" && state.SQL) {
           state.db = new state.SQL.Database();
@@ -3397,13 +3347,13 @@
         }
         await idbDelete(IDB_KEY);
         try { localStorage.removeItem(FALLBACK_KEY); } catch (e) {}
+        await saveStateToDatabase();
         renderAll();
         refreshDbInspector();
-        showToast("Database berhasil direset.");
+        showToast("Database direset ke data bawaan.");
       });
     }
 
-    // Inisialisasi saat DOM siap
     document.addEventListener("DOMContentLoaded", () => {
       bindEvents();
       renderAll();
