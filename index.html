@@ -1912,7 +1912,7 @@
       proyek: [
         {
           name: "own-proflie",
-          description: "",
+          description: "Portofolio pribadi & Kartu Identitas digital (biru-kuning) dengan HTML/CSS/JS murni, SQLite WASM, pratinjau CV PDF, dan sinkronisasi GitHub.",
           html_url: "https://github.com/PANDEV07/own-proflie",
           homepage: "https://own-proflie.vercel.app",
           language: "HTML",
@@ -1922,7 +1922,7 @@
         },
         {
           name: "modern-storage",
-          description: "",
+          description: "Sistem Manajemen Stok & Gudang multi-modul berbasis Next.js, TypeScript, Tailwind CSS, Auth.js, Drizzle ORM (SQLite/Turso), dan TanStack Table.",
           html_url: "https://github.com/PANDEV07/modern-storage",
           homepage: "https://modern-storage.vercel.app",
           language: "TypeScript",
@@ -1942,7 +1942,7 @@
         },
         {
           name: "e-rapor-nusantara",
-          description: "",
+          description: "Aplikasi E-Rapor Digital Adaptif untuk SD, SMP, dan SMA — pencatatan nilai, capaian kompetensi otomatis, absensi, P5, dan cetak rapor PDF dengan Next.js & SQLite.",
           html_url: "https://github.com/PANDEV07/e-rapor-nusantara",
           homepage: "https://e-rapor-nusantara.vercel.app",
           language: "TypeScript",
@@ -1952,7 +1952,7 @@
         },
         {
           name: "hrd-apps",
-          description: "",
+          description: "NusantaraHR — Portal Absensi Online (GPS & kamera selfie) dan layanan HRD full-stack berbasis Next.js, TypeScript, Tailwind CSS, dan Neon Postgres.",
           html_url: "https://github.com/PANDEV07/hrd-apps",
           homepage: "https://hrd-apps-tan.vercel.app",
           language: "TypeScript",
@@ -1962,7 +1962,7 @@
         },
         {
           name: "dompet-cerdas",
-          description: "",
+          description: "Dompet Cerdas (MyFinance) — Aplikasi manajemen keuangan pribadi responsif untuk mencatat pemasukan, pengeluaran, laporan berkala, dan target tabungan (IDR).",
           html_url: "https://github.com/PANDEV07/dompet-cerdas",
           homepage: "https://myfinance-pandev1.vercel.app",
           language: "TypeScript",
@@ -1972,7 +1972,7 @@
         },
         {
           name: "modern-bill",
-          description: "",
+          description: "ModernBill — Aplikasi web mobile-first Smart Itinerary & AI Split-Bill liburan grup dengan scan struk Gemini AI, Next.js 15, TypeScript, dan Neon Postgres.",
           html_url: "https://github.com/PANDEV07/modern-bill",
           homepage: "https://modern-bill.vercel.app",
           language: "TypeScript",
@@ -1982,7 +1982,7 @@
         },
         {
           name: "mlbb-master-guide",
-          description: "",
+          description: "MLBB Master Guide — Platform intelijen pengetahuan, strategi ranked, draft/build, dan analisis esports Mobile Legends: Bang Bang berbasis Next.js & Drizzle ORM.",
           html_url: "https://github.com/PANDEV07/mlbb-master-guide",
           homepage: "https://mlbb-master-guide.vercel.app",
           language: "TypeScript",
@@ -2336,7 +2336,10 @@
         else out.profil.pengalaman.push(item);
       });
 
-      out.profil.proyek = queryAllObjects("SELECT name, description, html_url, homepage, language, stargazers_count, forks_count, updated_at FROM github_repos ORDER BY updated_at DESC, id ASC;");
+      out.profil.proyek = queryAllObjects("SELECT name, description, html_url, homepage, language, stargazers_count, forks_count, updated_at FROM github_repos ORDER BY updated_at DESC, id ASC;").map((r) => {
+        const fallback = DEFAULT_PROFIL.proyek.find((d) => d.name.toLowerCase() === (r.name || "").toLowerCase());
+        return { ...r, description: cleanStr(r.description) || (fallback ? fallback.description : "") };
+      });
       out.profil.kontak = queryAllObjects("SELECT label, value, url FROM contacts ORDER BY sort_order ASC, id ASC;");
 
       const cvRows = queryAllObjects("SELECT * FROM cv_files WHERE id = 1;");
@@ -2488,11 +2491,14 @@
         if (!resp.ok) throw new Error("GitHub API status " + resp.status);
         const data = await resp.json();
         if (Array.isArray(data) && data.length) {
+          const fallbackDescByName = Object.fromEntries(
+            DEFAULT_PROFIL.proyek.map((item) => [item.name.toLowerCase(), item.description])
+          );
           profil.proyek = data
             .filter((r) => !r.fork)
             .map((r) => ({
               name: cleanStr(r.name),
-              description: cleanStr(r.description),
+              description: cleanStr(r.description) || fallbackDescByName[cleanStr(r.name).toLowerCase()] || "",
               html_url: cleanStr(r.html_url),
               homepage: cleanStr(r.homepage),
               language: cleanStr(r.language),
