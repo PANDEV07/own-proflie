@@ -1,0 +1,12 @@
+{
+  "name": "own-proflie",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal Portfolio & ID Card with GitHub Showcase, Inline CV Viewer, Vercel Blob, and SQLite",
+  "dependencies": {
+    "@vercel/blob": "^2.0.0",
+    "@vercel/functions": "^3.9.0",
+    "sql.js": "^1.10.3"
+  }
+}

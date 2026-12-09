@@ -1640,8 +1640,9 @@
     <div class="footer-tools">
       <button type="button" id="btnOpenDb" class="text-link-btn" title="Open SQLite Inspector & Export .sqlite">
         <span id="dbStatusDot" class="db-dot" aria-hidden="true"></span>
-        <span id="dbStatusText">SQLite WASM</span>
+        <span id="dbStatusText">SQLite Cloud</span>
       </button>
+      <button type="button" id="btnAdminToggle" class="text-link-btn">Admin Login</button>
       <button type="button" id="btnOpenEdit" class="text-link-btn">Edit Profile</button>
       <button type="button" id="btnFooterImportCv" class="text-link-btn">Import CV</button>
     </div>
@@ -1660,17 +1661,17 @@
         <div id="cvDropzone" class="dropzone" tabindex="0" role="button" aria-label="Select or drop a CV file">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
           <h3>Click or drag your latest CV file here</h3>
-          <p>Supports <strong>.pdf</strong>, <strong>.txt</strong>, <strong>.md</strong>, and <strong>.json</strong> (max 8 MB)</p>
+          <p>Supports <strong>.pdf</strong>, <strong>.txt</strong>, <strong>.md</strong>, and <strong>.json</strong> (max 3.5 MB · publishes live to Vercel Blob &amp; SQLite)</p>
           <input type="file" id="cvFileInput" class="sr-only" accept=".pdf,.txt,.md,.json,application/pdf,text/plain,application/json" />
         </div>
 
         <label class="check-row">
           <input type="checkbox" id="chkAutoParseCv" checked />
-          <span>Automatically extract CV text to update profile &amp; timeline details.</span>
+          <span>Automatically extract CV text to update profile, skills, contacts &amp; timeline for all visitors.</span>
         </label>
         <label class="check-row">
           <input type="checkbox" id="chkStoreCvFile" checked />
-          <span>Store CV file in SQLite and render it directly in the CV preview section.</span>
+          <span>Upload CV file to Vercel Blob &amp; sync to Cloud SQLite so every visitor immediately sees the new CV.</span>
         </label>
 
         <div id="cvImportStatus" class="info-box hidden" aria-live="polite"></div>
@@ -1809,6 +1810,32 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn" data-close-modal="modalDb">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 4: ADMIN PIN AUTHENTICATION
+       ===================================================================== -->
+  <div id="modalAdminAuth" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalAdminAuthTitle">
+    <div class="modal-dialog" style="max-width:440px;">
+      <div class="modal-header">
+        <h2 id="modalAdminAuthTitle">Admin Unlock Required</h2>
+        <button type="button" class="modal-close" data-close-modal="modalAdminAuth" aria-label="Close">&times;</button>
+      </div>
+      <form id="adminAuthForm" class="modal-body">
+        <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">
+          Enter your <strong>Admin PIN</strong> to publish CV uploads or profile edits globally to Vercel Blob &amp; Cloud SQLite for all visitors.
+        </p>
+        <div class="field">
+          <label for="inAdminPin">Admin PIN</label>
+          <input id="inAdminPin" class="input" type="password" autocomplete="current-password" placeholder="Enter Admin PIN" required />
+        </div>
+        <div id="adminAuthError" class="info-box hidden" style="color:var(--danger);border-color:var(--danger);"></div>
+      </form>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal="modalAdminAuth">Cancel</button>
+        <button type="submit" form="adminAuthForm" id="btnVerifyAdminPin" class="btn btn-primary">Unlock Admin</button>
       </div>
     </div>
   </div>
@@ -2021,11 +2048,22 @@
       engineMode: "loading",
       sqliteVersion: "",
       cvFile: null,
+      cloudCv: null, // { filename, mimeType, sizeBytes, url, uploadedAt } from Vercel Blob
+      cloudEnabled: false,
+      cloudInitialized: false,
+      cloudSqliteUrl: null,
+      cloudUpdatedAt: null,
+      adminPin: "",
+      pendingAdminAction: null,
       activeLangFilter: "All",
       repoSearch: "",
       activeTimelineFilter: "all",
       cvBlobUrl: null
     };
+
+    try {
+      state.adminPin = sessionStorage.getItem("portfolio_admin_pin") || "";
+    } catch (e) {}
 
     /* =====================================================================
        3. SAFE UTILITIES
@@ -2400,7 +2438,27 @@
           profil.kontak.forEach((c, idx) => db.run("INSERT INTO contacts (label, value, url, sort_order) VALUES (?, ?, ?, ?);", [c.label, c.value, c.url, idx]));
 
           db.run("DELETE FROM cv_files;");
-          if (state.cvFile && state.cvFile.content_base64) {
+          if (state.cloudCv && state.cloudCv.url) {
+        const isPdf = (state.cloudCv.mimeType || "").includes("pdf") || (state.cloudCv.filename || "").toLowerCase().endsWith(".pdf");
+        const safeCloudUrl = sanitizeUrl(state.cloudCv.url);
+        titleEl.textContent = state.cloudCv.filename || "resume.pdf";
+        sourceTag.textContent = "Live CV on Vercel Blob (" + formatBytes(state.cloudCv.sizeBytes) + ")";
+        dlMain.href = safeCloudUrl;
+        dlMain.download = state.cloudCv.filename || "resume.pdf";
+        dlNav.href = safeCloudUrl;
+        dlNav.download = state.cloudCv.filename || "resume.pdf";
+        openTab.href = safeCloudUrl;
+
+        if (isPdf) {
+          container.innerHTML =
+            '<object class="cv-frame" data="' + escapeHtml(safeCloudUrl) + '#view=FitH" type="application/pdf">' +
+              '<iframe class="cv-frame" title="Live PDF CV Preview" src="' + escapeHtml(safeCloudUrl) + '#view=FitH"></iframe>' +
+            "</object>";
+        } else {
+          container.innerHTML =
+            '<div class="info-box" style="margin:18px;text-align:center;">Latest CV file uploaded to Vercel Blob: <strong>' + escapeHtml(state.cloudCv.filename) + '</strong>. <a href="' + escapeHtml(safeCloudUrl) + '" target="_blank" rel="noopener noreferrer" style="color:var(--blue-600);font-weight:700;text-decoration:underline;">Open / Download File</a>.</div>';
+        }
+      } else if (state.cvFile && state.cvFile.content_base64) {
             db.run(
               "INSERT INTO cv_files (id, filename, mime_type, size_bytes, content_base64, extracted_text, uploaded_at) VALUES (1, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP);",
               [state.cvFile.filename, state.cvFile.mime_type, state.cvFile.size_bytes || 0, state.cvFile.content_base64, state.cvFile.extracted_text || ""]
@@ -2427,6 +2485,30 @@
       updateDbStatusUI();
     }
 
+    async function loadCloudPortfolio() {
+      if (window.location.protocol === "file:") return false;
+      try {
+        const resp = await fetch("/api/portfolio", { cache: "no-store" });
+        if (!resp.ok) return false;
+        const data = await resp.json();
+        state.cloudEnabled = Boolean(data.cloudEnabled);
+        state.cloudInitialized = Boolean(data.initialized);
+        state.cloudSqliteUrl = data.sqliteUrl || null;
+        state.cloudUpdatedAt = data.updatedAt || null;
+        if (data.sqliteVersion && !state.sqliteVersion) {
+          state.sqliteVersion = data.sqliteVersion;
+        }
+        if (data.initialized && data.profil) {
+          applyDataToProfilObject(data.profil);
+          state.cloudCv = data.cv || null;
+          state.cvFile = null;
+          await saveStateToDatabase();
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
     async function initDatabase() {
       const savedBinary = await idbGet(IDB_KEY);
       try {
@@ -2439,26 +2521,23 @@
         state.sqliteVersion = ver[0] && ver[0].values[0] ? ver[0].values[0][0] : "3.x";
         state.engineMode = "sqlite-wasm";
 
-        const loaded = readStateFromSqlite();
-        if (loaded.profil.namaLengkap) {
-          applyDataToProfilObject(loaded.profil);
-          state.cvFile = loaded.cvFile;
-        } else {
-          await saveStateToDatabase();
+        const loadedFromCloud = await loadCloudPortfolio();
+        if (!loadedFromCloud) {
+          const loaded = readStateFromSqlite();
+          if (loaded.profil.namaLengkap) {
+            applyDataToProfilObject(loaded.profil);
+            state.cvFile = loaded.cvFile;
+          } else {
+            await saveStateToDatabase();
+          }
         }
       } catch (err) {
         state.engineMode = "local-fallback";
         state.sqliteVersion = "Offline";
-        try {
-          const raw = localStorage.getItem(FALLBACK_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed.profil && parsed.profil.namaLengkap) applyDataToProfilObject(parsed.profil);
-            if (parsed.cvFile) state.cvFile = parsed.cvFile;
-          }
-        } catch (e) {}
+        await loadCloudPortfolio();
       }
       updateDbStatusUI();
+      updateAdminUI();
       renderAll();
       syncGithubRepos(true);
     }
@@ -2466,13 +2545,34 @@
     function updateDbStatusUI() {
       const dot = document.getElementById("dbStatusDot");
       const text = document.getElementById("dbStatusText");
-      if (state.engineMode === "sqlite-wasm") {
+      if (state.cloudEnabled && state.cloudInitialized) {
         dot.classList.add("ready");
-        text.textContent = "SQLite " + state.sqliteVersion;
+        text.textContent = "Cloud SQLite " + (state.sqliteVersion || "3.x");
+      } else if (state.engineMode === "sqlite-wasm") {
+        dot.classList.add("ready");
+        text.textContent = "SQLite " + state.sqliteVersion + (state.cloudEnabled ? " · Cloud Ready" : "");
       } else {
         dot.classList.remove("ready");
         text.textContent = "SQLite (Offline)";
       }
+    }
+
+    function updateAdminUI() {
+      const btn = document.getElementById("btnAdminToggle");
+      if (!btn) return;
+      btn.textContent = state.adminPin ? "Admin Unlocked (Lock)" : "Admin Login";
+    }
+
+    function requireAdminAction(actionFn) {
+      if (state.adminPin) {
+        actionFn();
+        return;
+      }
+      state.pendingAdminAction = actionFn;
+      document.getElementById("inAdminPin").value = "";
+      document.getElementById("adminAuthError").classList.add("hidden");
+      openModal("modalAdminAuth");
+      setTimeout(() => document.getElementById("inAdminPin").focus(), 40);
     }
 
     /* =====================================================================
@@ -2788,7 +2888,27 @@
         state.cvBlobUrl = null;
       }
 
-      if (state.cvFile && state.cvFile.content_base64) {
+      if (state.cloudCv && state.cloudCv.url) {
+        const isPdf = (state.cloudCv.mimeType || "").includes("pdf") || (state.cloudCv.filename || "").toLowerCase().endsWith(".pdf");
+        const safeCloudUrl = sanitizeUrl(state.cloudCv.url);
+        titleEl.textContent = state.cloudCv.filename || "resume.pdf";
+        sourceTag.textContent = "Live CV on Vercel Blob (" + formatBytes(state.cloudCv.sizeBytes) + ")";
+        dlMain.href = safeCloudUrl;
+        dlMain.download = state.cloudCv.filename || "resume.pdf";
+        dlNav.href = safeCloudUrl;
+        dlNav.download = state.cloudCv.filename || "resume.pdf";
+        openTab.href = safeCloudUrl;
+
+        if (isPdf) {
+          container.innerHTML =
+            '<object class="cv-frame" data="' + escapeHtml(safeCloudUrl) + '#view=FitH" type="application/pdf">' +
+              '<iframe class="cv-frame" title="Live PDF CV Preview" src="' + escapeHtml(safeCloudUrl) + '#view=FitH"></iframe>' +
+            "</object>";
+        } else {
+          container.innerHTML =
+            '<div class="info-box" style="margin:18px;text-align:center;">Latest CV file uploaded to Vercel Blob: <strong>' + escapeHtml(state.cloudCv.filename) + '</strong>. <a href="' + escapeHtml(safeCloudUrl) + '" target="_blank" rel="noopener noreferrer" style="color:var(--blue-600);font-weight:700;text-decoration:underline;">Open / Download File</a>.</div>';
+        }
+      } else if (state.cvFile && state.cvFile.content_base64) {
         const isPdf = (state.cvFile.mime_type || "").includes("pdf") || state.cvFile.filename.toLowerCase().endsWith(".pdf");
         const blob = base64ToBlob(state.cvFile.content_base64, state.cvFile.mime_type || "application/pdf");
         state.cvBlobUrl = URL.createObjectURL(blob);
@@ -2948,13 +3068,13 @@
 
     async function handleCvFile(file) {
       if (!file) return;
-      if (file.size > 8 * 1024 * 1024) {
-        showToast("Maximum CV file size is 8 MB.", true);
+      if (file.size > 3.5 * 1024 * 1024) {
+        showToast("Maximum CV file size for global cloud upload is 3.5 MB.", true);
         return;
       }
       const statusBox = document.getElementById("cvImportStatus");
       statusBox.classList.remove("hidden");
-      statusBox.textContent = "Processing CV: " + file.name + "...";
+      statusBox.textContent = "Extracting & uploading CV (" + file.name + ") to Vercel Blob & Cloud SQLite...";
 
       const autoParse = document.getElementById("chkAutoParseCv").checked;
       const storeFile = document.getElementById("chkStoreCvFile").checked;
@@ -2962,32 +3082,74 @@
 
       try {
         let extractedText = "";
-        if (ext === "json" || file.type === "application/json") {
-          extractedText = await readFileAsText(file);
-          if (autoParse) {
-            const parsed = JSON.parse(extractedText);
-            applyDataToProfilObject({ ...profil, ...parsed });
-          }
-        } else if (ext === "pdf" || file.type === "application/pdf") {
+        if (ext === "pdf" || file.type === "application/pdf") {
           extractedText = await extractTextFromPdf(file);
-          if (autoParse && extractedText) {
-            const parsed = parsePlainTextCv(extractedText);
-            if (parsed.namaLengkap) profil.namaLengkap = parsed.namaLengkap;
-          }
         } else {
           extractedText = await readFileAsText(file);
-          if (autoParse) {
-            const parsed = parsePlainTextCv(extractedText);
-            if (parsed.namaLengkap) profil.namaLengkap = parsed.namaLengkap;
+        }
+
+        const dataUrl = await readFileAsDataURL(file);
+        const base64 = dataUrl.includes(",") ? dataUrl.split(",")[1] : dataUrl;
+        const mimeType = file.type || (ext === "pdf" ? "application/pdf" : ext === "json" ? "application/json" : "text/plain");
+
+        // Publish globally via Vercel Blob + Cloud SQLite API when online
+        if (window.location.protocol !== "file:" && state.adminPin && storeFile) {
+          const resp = await fetch("/api/cv", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Admin-Pin": state.adminPin
+            },
+            body: JSON.stringify({
+              filename: file.name,
+              mimeType,
+              contentBase64: base64,
+              extractedText,
+              autoParse,
+              currentProfil: profil
+            })
+          });
+          const data = await resp.json();
+          if (resp.status === 401) {
+            state.adminPin = "";
+            try { sessionStorage.removeItem("portfolio_admin_pin"); } catch (e) {}
+            updateAdminUI();
+            throw new Error("Admin PIN invalid or expired. Please unlock Admin again.");
           }
+          if (!resp.ok || !data.ok) {
+            throw new Error(data.error || "Cloud upload failed");
+          }
+
+          if (data.profil) applyDataToProfilObject(data.profil);
+          state.cloudCv = data.cv || null;
+          state.cvFile = null;
+          state.cloudEnabled = true;
+          state.cloudInitialized = true;
+          state.cloudSqliteUrl = data.sqliteUrl || state.cloudSqliteUrl;
+          state.cloudUpdatedAt = data.updatedAt || new Date().toISOString();
+          await saveStateToDatabase();
+          renderAll();
+
+          const fieldsMsg = Array.isArray(data.updatedFields) && data.updatedFields.length
+            ? " Auto-updated sections: " + data.updatedFields.join(", ") + "."
+            : "";
+          statusBox.textContent = "Published live globally for all visitors via Vercel Blob & Cloud SQLite!" + fieldsMsg;
+          showToast("New CV published live for all visitors!");
+          return;
+        }
+
+        // Local-only fallback when opened via file://
+        if (ext === "json" || file.type === "application/json") {
+          if (autoParse) applyDataToProfilObject({ ...profil, ...JSON.parse(extractedText) });
+        } else if (autoParse && extractedText) {
+          const parsed = parsePlainTextCv(extractedText);
+          if (parsed.namaLengkap) profil.namaLengkap = parsed.namaLengkap;
         }
 
         if (storeFile) {
-          const dataUrl = await readFileAsDataURL(file);
-          const base64 = dataUrl.includes(",") ? dataUrl.split(",")[1] : dataUrl;
           state.cvFile = {
             filename: file.name,
-            mime_type: file.type || (ext === "pdf" ? "application/pdf" : "text/plain"),
+            mime_type: mimeType,
             size_bytes: file.size,
             content_base64: base64,
             extracted_text: extractedText,
@@ -2997,11 +3159,11 @@
 
         await saveStateToDatabase();
         renderAll();
-        statusBox.textContent = "CV " + file.name + " saved to SQLite and displayed in the CV section.";
-        showToast("New CV imported to SQLite.");
+        statusBox.textContent = "CV " + file.name + " saved locally to SQLite.";
+        showToast("New CV saved locally.");
       } catch (err) {
-        statusBox.textContent = "Failed to process CV file: " + (err.message || err);
-        showToast("Failed to process CV file.", true);
+        statusBox.textContent = "Failed to publish CV: " + (err.message || err);
+        showToast("Failed to publish CV.", true);
       }
     }
 
@@ -3076,7 +3238,7 @@
         const skCnt = queryAllObjects("SELECT COUNT(*) AS c FROM skills;")[0]?.c || 0;
         info.innerHTML =
           "<strong>Engine:</strong> SQLite " + escapeHtml(state.sqliteVersion) + " (WebAssembly, source: <code>github.com/sqlite/sqlite</code>)<br>" +
-          "<strong>Storage:</strong> Persisted automatically in browser IndexedDB<br>" +
+          "<strong>Cloud Sync:</strong> " + (state.cloudEnabled ? (state.cloudInitialized ? "Active (Vercel Blob + Cloud SQLite · Updated " + escapeHtml(formatDateEn(state.cloudUpdatedAt) || "just now") + ")" : "Connected & ready (will publish on first Admin CV upload or profile edit)") : "Local browser IndexedDB") + "<br>" +
           "<strong>Summary:</strong> " + repoCnt + " GitHub repositories, " + tlCnt + " timeline entries, " + skCnt + " skills.";
       } else {
         info.innerHTML = "<strong>Offline Mode:</strong> Data is stored in <code>localStorage</code>.";
@@ -3165,12 +3327,69 @@
         });
       });
 
-      // Modals open/close
-      document.getElementById("btnOpenImportCv").addEventListener("click", () => openModal("modalImportCv"));
-      document.getElementById("btnFooterImportCv").addEventListener("click", () => openModal("modalImportCv"));
+      // Modals open/close (Admin PIN protected for global publishing)
+      document.getElementById("btnAdminToggle").addEventListener("click", () => {
+        if (state.adminPin) {
+          state.adminPin = "";
+          try { sessionStorage.removeItem("portfolio_admin_pin"); } catch (e) {}
+          updateAdminUI();
+          showToast("Admin mode locked.");
+        } else {
+          requireAdminAction(() => showToast("Admin mode unlocked for this session."));
+        }
+      });
+
+      document.getElementById("adminAuthForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const pin = document.getElementById("inAdminPin").value.trim();
+        const errBox = document.getElementById("adminAuthError");
+        const submitBtn = document.getElementById("btnVerifyAdminPin");
+        errBox.classList.add("hidden");
+        submitBtn.disabled = true;
+        try {
+          const resp = await fetch("/api/auth", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ pin })
+          });
+          const data = await resp.json();
+          if (!resp.ok || !data.ok) {
+            errBox.textContent = data.error || "Invalid Admin PIN.";
+            errBox.classList.remove("hidden");
+            return;
+          }
+          state.adminPin = pin;
+          try { sessionStorage.setItem("portfolio_admin_pin", pin); } catch (ex) {}
+          updateAdminUI();
+          closeModal("modalAdminAuth");
+          const next = state.pendingAdminAction;
+          state.pendingAdminAction = null;
+          if (typeof next === "function") next();
+        } catch (err) {
+          errBox.textContent = "Could not reach /api/auth server.";
+          errBox.classList.remove("hidden");
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+
+      const openImportCvGuarded = () => {
+        if (window.location.protocol === "file:") {
+          openModal("modalImportCv");
+        } else {
+          requireAdminAction(() => openModal("modalImportCv"));
+        }
+      };
+      document.getElementById("btnOpenImportCv").addEventListener("click", openImportCvGuarded);
+      document.getElementById("btnFooterImportCv").addEventListener("click", openImportCvGuarded);
+
       document.getElementById("btnOpenEdit").addEventListener("click", () => {
-        populateEditModal();
-        openModal("modalEdit");
+        const openIt = () => {
+          populateEditModal();
+          openModal("modalEdit");
+        };
+        if (window.location.protocol === "file:") openIt();
+        else requireAdminAction(openIt);
       });
       document.getElementById("btnOpenDb").addEventListener("click", () => {
         refreshDbInspector();
@@ -3262,9 +3481,39 @@
         });
 
         await saveStateToDatabase();
-        renderAll();
-        closeModal("modalEdit");
-        showToast("Profile changes saved to SQLite.");
+
+        if (window.location.protocol !== "file:" && state.adminPin) {
+          try {
+            const resp = await fetch("/api/portfolio", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "X-Admin-Pin": state.adminPin
+              },
+              body: JSON.stringify({ profil })
+            });
+            const data = await resp.json();
+            if (!resp.ok || !data.ok) {
+              showToast(data.error || "Cloud publish failed.", true);
+              return;
+            }
+            state.cloudEnabled = true;
+            state.cloudInitialized = true;
+            state.cloudSqliteUrl = data.sqliteUrl || state.cloudSqliteUrl;
+            state.cloudUpdatedAt = data.updatedAt || new Date().toISOString();
+            updateDbStatusUI();
+            renderAll();
+            closeModal("modalEdit");
+            showToast("Profile published live globally to Cloud SQLite!");
+          } catch (err) {
+            showToast("Failed to reach /api/portfolio.", true);
+            return;
+          }
+        } else {
+          renderAll();
+          closeModal("modalEdit");
+          showToast("Profile changes saved locally to SQLite.");
+        }
         if (profil.githubUsername !== prevUser) syncGithubRepos(false);
       });
 
@@ -3290,10 +3539,31 @@
       });
 
       document.getElementById("btnRestoreDefaultCv").addEventListener("click", async () => {
+        if (window.location.protocol !== "file:" && state.adminPin) {
+          try {
+            const resp = await fetch("/api/cv", {
+              method: "DELETE",
+              headers: {
+                "Content-Type": "application/json",
+                "X-Admin-Pin": state.adminPin
+              },
+              body: JSON.stringify({ currentProfil: profil })
+            });
+            const data = await resp.json();
+            if (!resp.ok || !data.ok) {
+              showToast(data.error || "Failed to restore default CV.", true);
+              return;
+            }
+          } catch (err) {
+            showToast("Failed to reach /api/cv.", true);
+            return;
+          }
+        }
+        state.cloudCv = null;
         state.cvFile = null;
         await saveStateToDatabase();
         renderCvViewer();
-        showToast("Default resume PDF restored.");
+        showToast("Default resume PDF restored globally.");
       });
 
       // SQLite inspector
@@ -3308,6 +3578,11 @@
       });
 
       document.getElementById("btnExportSqlite").addEventListener("click", () => {
+        if (state.cloudSqliteUrl && window.location.protocol !== "file:") {
+          window.open("/api/sqlite", "_blank", "noopener");
+          showToast("Downloading live Cloud SQLite database...");
+          return;
+        }
         if (state.engineMode !== "sqlite-wasm" || !state.db) { showToast("SQLite WASM is not active yet.", true); return; }
         downloadBlob(new Blob([state.db.export()], { type: "application/x-sqlite3" }), "rangga-portfolio.sqlite");
         showToast("Exported rangga-portfolio.sqlite.");
